@@ -4,6 +4,20 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Audit of multikueue against kueue@354e0027e
+
+Audit of multikueue against kueue@354e0027e: 40 claims checked, 9 fixed.
+
+- [multikueue](multikueue.md): The known limitation of issue #18115 (one ended watch disconnects the whole worker) was stale. PR #18125 fixed it. The page now says that each watch opens again in its goroutine, and that only the Workload watch decides the connection (without exec credentials).
+- [multikueue](multikueue.md): The `watch-ended` trigger said that the event comes each time a watch goroutine exits. It now lists the cases of PR #18125.
+- [multikueue](multikueue.md): `refreshed` no longer needs every adapter watcher. An adapter watcher that fails to open is retried in its goroutine.
+- [multikueue](multikueue.md): Added the second resync path: the Workload watch goroutine resyncs after it opens the watch again.
+- [multikueue](multikueue.md): `watchEstablishing` is now one flag for each watch kind, and `errWatchEstablishInProgress` on an adapter watch defers the connection only with exec credentials.
+- [multikueue](multikueue.md): The worker-lost time can now come from the pending loss that `recordPendingDisconnect` records when the Workload watch ends.
+- [multikueue](multikueue.md): The `Active` message of a connected cluster is not always `Connected`. It lists adapter watches that have failed for at least `workerLostTimeout`.
+- [multikueue](multikueue.md): `localJobHandler` now enqueues one Workload for each worker and skips finished, evicted and deleted Workloads (PR #19181).
+- [multikueue](multikueue.md): Step 5 of `reconcileGroup`: `isRemoteSpecOutOfSync` now ignores `spec.waitForPodsReady` (PR #20670).
+
 ### Audit of workload-lifecycle against kueue@354e0027e
 
 Audit of workload-lifecycle against kueue@354e0027e: 64 claims checked, 4 fixed.

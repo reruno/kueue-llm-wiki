@@ -325,8 +325,26 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/controller/jobframework/reconciler.go#L1056-L1078
   - id: pkg-features-kube_features.go-bb9d
     resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go#L1164
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-15T10:31:02Z" }
-x-code-commit: "bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe"
+  - id: pr-18125
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18125
+  - id: pr-19181
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19181
+  - id: pr-20670
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20670
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L408-L506
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watchloop-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L665-L791
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connstate-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L242-L309
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connmsg-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1444-L1465
+  - id: pkg-controller-admissionchecks-multikueue-workload.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/workload.go#L1223-L1239
+  - id: pkg-controller-admissionchecks-multikueue-workload.go-jobhandler-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/workload.go#L1752-L1795
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:38:51Z" }
+x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
 
 # MultiKueue
@@ -379,7 +397,7 @@ All links are at commit `272f3f31d`.
 2. If the local Workload is finished or has no quota reservation, delete the remote Workloads.
 3. If a remote Workload is finished, finish the local Workload.
 4. If a remote Workload is evicted, handle the eviction (`reconcileRemoteEviction`).
-5. Update a remote Workload that is out of sync in a field that Kueue can change in place (priority, priority boost, tolerations, elastic scale-down). Delete the other out-of-sync remote Workloads.
+5. Update a remote Workload that is out of sync in a field that Kueue can change in place (priority, priority boost, tolerations, elastic scale-down). Delete the other out-of-sync remote Workloads. Since [PR #20670](https://github.com/kubernetes-sigs/kueue/pull/20670), `isRemoteSpecOutOfSync` ignores a difference in `spec.waitForPodsReady`.[^pkg-controller-admissionchecks-multikueue-workload.go-354e][^pr-20670]
 6. If a remote Workload is admitted, converge on it (`reconcileAdmittingRemote`). If the check is `Ready` but no admitted remote is visible, handle the lost worker (`reconcileAdmittingRemoteLost`). Else reset the status that the manager job copied from an earlier remote. The reset runs only when every worker cluster is reachable. While a worker is unreachable, an evicted Workload is requeued after `workerLostTimeout`.[^pkg-controller-admissionchecks-multikueue-workload.go-d97b]
 7. Open the next preemption gate (`MultiKueueOrchestratedPreemption`).
 8. Skip the nomination while an eviction is in progress (`workload.ShouldSkipClusterNomination`).
@@ -428,7 +446,7 @@ When a worker cluster's apiserver becomes unreachable, the manager's `clustersRe
 
 **Trigger sources for a reconcile.** A retry can be queued by any of:
 - The `RequeueAfter` returned from the previous failed reconcile (this is the throttled path).
-- A `watch-ended` event when a previously running watch goroutine exits.
+- A `watch-ended` event. Since [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125), a watch goroutine sends it in these cases: the Workload watch cannot open again, any watch ends on a worker that uses exec credentials, or an adapter watch starts or stops failing. Without exec credentials, a watch that ends opens again in its own goroutine and does not send the event.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watchloop-354e][^pr-18125]
 - A deletion of the `MultiKueueCluster` object, or a change of its `metadata.generation` (a spec change). The `Update` predicate drops all other updates. The controller's own status write does not change the generation, so it does not enqueue a reconcile[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-631b].
 
 **Reconciles inside the backoff window.** A reconcile of a disconnected cluster inside the backoff window does not try to connect. It does not increment `failedConnAttempts`. It returns the remaining wait as `RequeueAfter`. `updateStatus` always calls `Status().Update`, also when the condition did not change (PR #20246)[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-631b].
@@ -441,10 +459,11 @@ A re-established watch does not replay events missed while it was down. Before [
 
 The code on `main` works like this[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]:
 
-- `updateConfigAndRefreshWatchers` now returns `(refreshed bool, retryAfter *time.Duration, err error)`. `refreshed` is true only when the client was rebuilt **and** every watcher was established: the Workload watcher, the adapter watchers and, with `DQOMultiKueueCapacityProvider` (Alpha, off), the remote ClusterQueue and LocalQueue watchers. (Before pr-18382 removed it, `MultiKueueManagerQuotaAutomation` controlled the queue watchers.) It is false on the no-op path (same config, still connected) and on every error or deferred attempt.
+- `updateConfigAndRefreshWatchers` now returns `(refreshed bool, retryAfter *time.Duration, err error)`. `refreshed` is true only when the client was rebuilt **and** the Workload watcher and, with `DQOMultiKueueCapacityProvider` (Alpha, off), the remote ClusterQueue and LocalQueue watchers were established. (Before pr-18382 removed it, `MultiKueueManagerQuotaAutomation` controlled the queue watchers.) Since [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125), an adapter watcher that fails to open does not fail the connection, unless the worker uses exec credentials. Its goroutine tries to open it again with the `retryAfter` backoff.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e] It is false on the no-op path (same config, still connected) and on every error or deferred attempt.
 - `setRemoteClientConfig` runs under the per-cluster `updateConfigLock`. It records `hadClientBefore := client.getClient() != nil` before the refresh. A resync runs only when `hadClientBefore && refreshed`, which means a reconnect or a kubeconfig change of an existing client. The first connection does not trigger one.
 - `requeueWorkloadsForCluster` lists the **manager** Workloads through the local client. Nothing is listed on the worker. It sends each Workload whose `status.clusterName` is the cluster, or whose `status.nominatedClusterNames` contains it, to `queueWorkloadEvent`, which resolves the active workload slice. It skips finished Workloads that are not being deleted (PR #18277)[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-631b]. The normal Workload reconcile then reads the remote state again. The List has no selector, so it covers every manager Workload.
 - If the List fails, `remoteClient.resyncPending` stays true and the reconcile returns `RequeueAfter: resyncRetryInterval` (5s) with no error, so the new watches are kept. The next reconcile sees `refreshed == false`, but `resyncPending` makes it retry the resync anyway.
+- Since [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125), the Workload watch goroutine also runs the resync each time it opens the Workload watch again after the watch ended. It retries a failed List every 5 seconds until the watch context is canceled.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watchloop-354e]
 - The PR description says it lists remote Workloads by origin label. The merged commit lists manager Workloads instead.
 
 Releases: on `main` as commit `bd6e48078` (part of kueue@966f00d21, committed 2026-10-27) and on release-0.20 via [PR #17845](https://github.com/kubernetes-sigs/kueue/pull/17845) (merged 2026-10-27). It shipped in v0.20.4 (#17845) and v0.19.11 (listed as #16175). [Issue #16172](https://github.com/kubernetes-sigs/kueue/issues/16172) is closed[^pr-16175][^pr-17845][^issue-16172][^CHANGELOG-CHANGELOG-0.20.md-631b][^CHANGELOG-CHANGELOG-0.19.md-631b].
@@ -466,8 +485,8 @@ Before [PR #14020](https://github.com/kubernetes-sigs/kueue/pull/14020), `establ
 Now `establishWatch` returns `errWatchEstablishTimeout` at once, and a cleanup function reads the late result and stops the watcher[^pr-14020][^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watch-a3b8]:
 
 - The cleanup runs in a goroutine only when the watch honors the cancel (`shouldWatchHonorsCancellation`). This is true when the `rest.Config` has no `ExecProvider`. With an exec credential plugin, the cleanup runs synchronously, as before.
-- The `remoteClient` has a `watchEstablishing` flag (`atomic.Bool`). `establishWatch` sets it with `CompareAndSwap`, and the cleanup clears it. A second call while a cleanup still runs returns `errWatchEstablishInProgress`.
-- For that error, `updateConfigAndRefreshWatchers` calls `deferConnAttempt(retryIncrement)` (5 seconds). It does not increase `failedConnAttempts`, so the establish timeout does not grow because of the overlap.
+- The `remoteClient` has a `watchEstablishing` flag (`atomic.Bool`) for each watch kind. Since [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125), it is a map, so that a slow open of one kind does not block the other kinds. `establishWatch` sets the flag with `CompareAndSwap`, and the cleanup clears it. A second call for the same kind while a cleanup still runs returns `errWatchEstablishInProgress`.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e]
+- For that error on the Workload watch, or on an adapter watch with exec credentials, `updateConfigAndRefreshWatchers` calls `deferConnAttempt(retryIncrement)` (5 seconds). It does not increase `failedConnAttempts`, so the establish timeout does not grow because of the overlap. Without exec credentials, an adapter watch with this error is retried in its goroutine.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e]
 
 ### Reconnect backoff guardrail
 
@@ -477,7 +496,7 @@ Now `establishWatch` returns `errWatchEstablishTimeout` at once, and a cleanup f
 
 Before [PR #12999](https://github.com/kubernetes-sigs/kueue/pull/12999), the manager measured the worker-lost grace from `LastTransitionTime` of the MultiKueue AdmissionCheck. That time changes only when the check state changes. A Workload that was `Ready` for more than `workerLostTimeout` (default 15 minutes) was therefore retried at once when a watch to its worker ended for a short time. The PR author saw RayClusters on a worker deleted and recreated with the message `Reserving remote lost` after a routine watch end[^pr-12999].
 
-On main, each remote client holds a `connectionState` with `connected` and `disconnectedSince`, under one lock. `markDisconnected` records the time only if no time is recorded yet. Repeated failed reconnects therefore keep the time of the first loss. A successful connection clears it[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
+On main, each remote client holds a `connectionState` with `connected` and `disconnectedSince`, under one lock. `markDisconnected` records the time only if no time is recorded yet. Repeated failed reconnects therefore keep the time of the first loss. A successful connection clears it[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8]. Since [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125), the end of the Workload watch does not disconnect the worker at once (without exec credentials). The client records the end time as a pending loss (`recordPendingDisconnect`). If the watch opens again, the pending time is cleared. If it cannot open, `markDisconnected` uses the pending time as the loss time.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connstate-354e]
 
 `reconcileAdmittingRemoteLost` runs when the check is `Ready` and no remote Workload is admitted. The result depends on the state of the admitting worker (`status.clusterName`)[^pkg-controller-admissionchecks-multikueue-workload.go-a3b8].
 
@@ -493,7 +512,7 @@ Known limitation on main: if the `MultiKueueCluster` of the admitting worker is 
 
 ### Reconnect progress in the `Active` condition (PR #13726)
 
-While a `MultiKueueCluster` is not active, `clustersReconciler.updateStatus` adds the reconnect state to the message of the `Active` condition: `; connection attempts: <n>, next connection attempt: <RFC3339 UTC time>`. It adds this text only when `failedConnAttempts` is more than 0. The message of a connected cluster does not change. [Issue #13091](https://github.com/kubernetes-sigs/kueue/issues/13091) asked for a separate `Connected` condition. The PR uses the `Active` condition instead, because a `Connected` condition would always have the same status[^pr-13726][^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
+While a `MultiKueueCluster` is not active, `clustersReconciler.updateStatus` adds the reconnect state to the message of the `Active` condition: `; connection attempts: <n>, next connection attempt: <RFC3339 UTC time>`. It adds this text only when `failedConnAttempts` is more than 0. The message of a connected cluster is `Connected`. Since [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125), `connectedMessage` adds `; unable to watch <kind> since <RFC3339 UTC time>` for each adapter watch that has failed for at least `workerLostTimeout`. The condition stays `True`.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connmsg-354e] [Issue #13091](https://github.com/kubernetes-sigs/kueue/issues/13091) asked for a separate `Connected` condition. The PR uses the `Active` condition instead, because a `Connected` condition would always have the same status[^pr-13726][^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-a3b8].
 
 ### `clustersReconciler` as an event-filter predicate
 
@@ -627,7 +646,7 @@ How it works ([PR #14036](https://github.com/kubernetes-sigs/kueue/pull/14036); 
 
 - Before this, a dispatched RayService was **create-once**. `SyncJob` copied status back but never re-applied the manager spec, so a `serveConfigV2` edit on the manager was silently dropped. KubeRay applies `serveConfigV2` *in place* to the existing RayCluster, moving deployments `UPDATING → HEALTHY`, with no new Pods.
 - `RemoteSpecSyncer[PtrT]` (`NeedsSync` / `Apply`) plus the `WithRemoteSpecSync` option on the shared Ray MultiKueue adapter. The adapter owns the mechanism (detect on reconcile, patch the remote in place, keep the MultiKueue metadata). Each job type owns the policy. RayService forwards **only `serveConfigV2`**. Changes to `rayClusterConfig` and `upgradeStrategy` (zero-downtime upgrade) are **not** propagated; issue-17099 is open for that.
-- Prompt trigger: the edit changes neither PodSets nor quota, so the Workload does not change and nothing would reconcile until the `workerLostTimeout` requeue (default 15 min). An optional adapter interface **`MultiKueueLocalJobWatcher`** (`NewEmptyLocalJob`; create-once adapters return `nil`) registers a watch on the manager job. `localJobHandler` enqueues the owning Workload, found through the owner-reference index, only when the job's `metadata.generation` changes, so status-only updates cannot cause a sync feedback loop.
+- Prompt trigger: the edit changes neither PodSets nor quota, so the Workload does not change and nothing would reconcile until the `workerLostTimeout` requeue (default 15 min). An optional adapter interface **`MultiKueueLocalJobWatcher`** (`NewEmptyLocalJob`; create-once adapters return `nil`) registers a watch on the manager job. `localJobHandler` acts only when the job's `metadata.generation` changes, so status-only updates cannot cause a sync feedback loop. It finds the Workloads of the job through the owner-reference index. Since [PR #19181](https://github.com/kubernetes-sigs/kueue/pull/19181), it enqueues one Workload for each worker. It skips Workloads without a worker, and finished, evicted or deleted Workloads.[^pkg-controller-admissionchecks-multikueue-workload.go-jobhandler-354e][^pr-19181]
 - If the RayService CRD is not installed, the informer must not crash the manager. This was found during review.
 - With worker-side autoscaling on, the spec sync now runs after the runtime-count sync instead of being skipped ([PR #17464](https://github.com/kubernetes-sigs/kueue/pull/17464); see [RayService worker autoscaling](#rayservice-worker-autoscaling)).
 - Versions: Beta/on in v0.20.0. Backported to v0.19.1 and v0.18.5[^CHANGELOG-CHANGELOG-0.19.md][^CHANGELOG-CHANGELOG-0.18.md].
@@ -762,7 +781,7 @@ Graduated to **Beta, on by default, in v0.20** (pr-16235, tracked by issue-13966
 3. **Low-priority requeues ([PR #18407](https://github.com/kubernetes-sigs/kueue/pull/18407)).** Each workload event carries a workqueue priority. The reconnect resync, the remote `ADDED` events of a re-established watch, and the periodic `RequeueAfter: workerLostTimeout` sync of an admitted Workload use `handler.LowPriority`; real events (including new Workloads) are handled first. The priority queue keeps the **highest** priority and **earliest** time of a queued item, so a real event on a resynced Workload still runs at normal priority. The periodic sync had to be low priority too, otherwise every admitted Workload's default-priority timer promoted its low-priority reconnect item. v0.20.7 / v0.19.14.
 4. **Initial-list AdmissionCheck events are low priority ([PR #18949](https://github.com/kubernetes-sigs/kueue/pull/18949)).** After a manager restart the AdmissionCheck informer reports every AC as created, and the old hand-written handler queued every Workload using the MultiKueue AC at default priority. The handler is now `handler.EnqueueRequestsFromMapFunc`, so initial-list events get `LowPriority` while a real AC creation or a MultiKueueConfig change still queues normally. AC events are now queued immediately instead of after `eventsBatchPeriod`. v0.20.7 only (release-0.19's workload controller does not watch AdmissionChecks). [PR #19098](https://github.com/kubernetes-sigs/kueue/pull/19098) does the same for the MultiKueueConfig handler (no priority change; filter drops resyncs)[^pr-18407][^pr-18949][^pr-19098][^CHANGELOG-CHANGELOG-0.20.md].
 
-Known limitation on `main`: the worker watch timeout is not configurable. One ended watch of any kind marks the whole worker disconnected and starts `workerLostTimeout` for every Workload on it ([issue #18115](https://github.com/kubernetes-sigs/kueue/issues/18115))[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-631b].
+The worker watch timeout is not configurable. Before [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125) (fixes [issue #18115](https://github.com/kubernetes-sigs/kueue/issues/18115), merged 2026-12-17, milestone v0.22), one ended watch of any kind marked the whole worker disconnected and started `workerLostTimeout` for every Workload on it[^issue-18115][^pr-18125]. On `main`, without exec credentials, each watch goroutine opens its watch again when it ends. A watch that ends less than 10 seconds after it opened is opened again after the `retryAfter` backoff. Only the Workload watch decides whether the worker is connected. An adapter watch that cannot open does not disconnect the worker. With exec credentials, the end of any watch still disconnects the worker, and the reconciler reconnects it.[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watchloop-354e] No `CHANGELOG/` file lists PR #18125 at kueue@354e0027e.
 
 ## No connected cluster: the Workload is retried ([PR #18320](https://github.com/kubernetes-sigs/kueue/pull/18320))
 
@@ -979,3 +998,12 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^issue-19572]: [Issue #19572](https://github.com/kubernetes-sigs/kueue/issues/19572)
 [^pkg-controller-jobframework-reconciler.go-bb9d]: [`pkg/controller/jobframework/reconciler.go` at `bb9d0e8ab`](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/controller/jobframework/reconciler.go#L1056-L1078)
 [^pkg-features-kube_features.go-bb9d]: [`pkg/features/kube_features.go` at `bb9d0e8ab`](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go#L1164)
+[^pr-18125]: [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125)
+[^pr-19181]: [PR #19181](https://github.com/kubernetes-sigs/kueue/pull/19181)
+[^pr-20670]: [PR #20670](https://github.com/kubernetes-sigs/kueue/pull/20670)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L408-L506)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watchloop-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L665-L791)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connstate-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L242-L309)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connmsg-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1444-L1465)
+[^pkg-controller-admissionchecks-multikueue-workload.go-354e]: [`pkg/controller/admissionchecks/multikueue/workload.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/workload.go#L1223-L1239)
+[^pkg-controller-admissionchecks-multikueue-workload.go-jobhandler-354e]: [`pkg/controller/admissionchecks/multikueue/workload.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/workload.go#L1752-L1795)
