@@ -1,5 +1,5 @@
 {
-  "high_water": "2026-12-20T20:39:19Z",
+  "high_water": "2026-12-21T09:20:13Z",
   "items": {
     "issue-10": {
       "state": "open",
@@ -1594,8 +1594,8 @@
       "updated_at": "2026-06-09T09:13:51Z"
     },
     "issue-11858": {
-      "state": "open",
-      "updated_at": "2026-11-20T21:51:02Z"
+      "state": "closed",
+      "updated_at": "2026-12-20T22:43:35Z"
     },
     "issue-11859": {
       "state": "closed",
@@ -2466,8 +2466,8 @@
       "updated_at": "2026-11-24T20:12:56Z"
     },
     "issue-12757": {
-      "state": "open",
-      "updated_at": "2026-11-20T21:51:04Z"
+      "state": "closed",
+      "updated_at": "2026-12-20T22:43:36Z"
     },
     "issue-1276": {
       "state": "closed",
@@ -2498,8 +2498,8 @@
       "updated_at": "2023-12-06T10:12:37Z"
     },
     "issue-12841": {
-      "state": "open",
-      "updated_at": "2026-11-21T03:52:01Z"
+      "state": "closed",
+      "updated_at": "2026-12-21T04:43:36Z"
     },
     "issue-12910": {
       "state": "open",
@@ -3222,7 +3222,7 @@
     },
     "issue-14386": {
       "state": "open",
-      "updated_at": "2026-12-20T16:58:37Z"
+      "updated_at": "2026-12-21T08:00:00Z"
     },
     "issue-1439": {
       "state": "closed",
@@ -4396,7 +4396,7 @@
     },
     "issue-15892": {
       "state": "open",
-      "updated_at": "2026-12-15T03:38:24Z"
+      "updated_at": "2026-12-21T09:14:34Z"
     },
     "issue-15893": {
       "state": "open",
@@ -7596,7 +7596,7 @@
     },
     "issue-19530": {
       "state": "open",
-      "updated_at": "2026-12-16T14:38:41Z"
+      "updated_at": "2026-12-21T09:06:09Z"
     },
     "issue-19531": {
       "state": "closed",
@@ -8444,7 +8444,7 @@
     },
     "issue-20440": {
       "state": "open",
-      "updated_at": "2026-12-18T04:00:19Z"
+      "updated_at": "2026-12-21T05:06:11Z"
     },
     "issue-20446": {
       "state": "closed",
@@ -8635,8 +8635,8 @@
       "updated_at": "2026-12-08T15:27:35Z"
     },
     "issue-20719": {
-      "state": "open",
-      "updated_at": "2026-12-08T13:02:51Z"
+      "state": "closed",
+      "updated_at": "2026-12-21T08:52:06Z"
     },
     "issue-2072": {
       "state": "closed",
@@ -8819,8 +8819,8 @@
       "updated_at": "2026-12-18T13:33:49Z"
     },
     "issue-20933": {
-      "state": "open",
-      "updated_at": "2026-12-10T14:48:22Z"
+      "state": "closed",
+      "updated_at": "2026-12-21T08:36:02Z"
     },
     "issue-20935": {
       "state": "closed",
@@ -8980,7 +8980,7 @@
     },
     "issue-21066": {
       "state": "open",
-      "updated_at": "2026-12-14T17:44:23Z"
+      "updated_at": "2026-12-21T08:34:09Z"
     },
     "issue-21071": {
       "state": "open",
@@ -9020,7 +9020,7 @@
     },
     "issue-21094": {
       "state": "open",
-      "updated_at": "2026-12-13T18:34:04Z"
+      "updated_at": "2026-12-21T08:34:45Z"
     },
     "issue-21114": {
       "state": "open",
@@ -9168,7 +9168,7 @@
     },
     "issue-21309": {
       "state": "open",
-      "updated_at": "2026-12-16T22:03:53Z"
+      "updated_at": "2026-12-21T03:53:13Z"
     },
     "issue-2132": {
       "state": "closed",
@@ -9183,8 +9183,8 @@
       "updated_at": "2024-05-13T00:33:17Z"
     },
     "issue-21339": {
-      "state": "open",
-      "updated_at": "2026-12-18T18:43:25Z"
+      "state": "closed",
+      "updated_at": "2026-12-21T08:36:11Z"
     },
     "issue-21341": {
       "state": "open",
@@ -9270,7 +9270,7 @@
     },
     "issue-21433": {
       "state": "open",
-      "updated_at": "2026-12-18T16:43:40Z"
+      "updated_at": "2026-12-21T08:33:13Z"
     },
     "issue-21434": {
       "state": "open",
@@ -9326,6 +9326,14 @@
     "issue-2148": {
       "state": "closed",
       "updated_at": "2024-05-07T11:22:07Z"
+    },
+    "issue-21486": {
+      "state": "open",
+      "updated_at": "2026-12-21T08:35:14Z"
+    },
+    "issue-21489": {
+      "state": "open",
+      "updated_at": "2026-12-21T09:02:41Z"
     },
     "issue-2149": {
       "state": "closed",
@@ -29725,7 +29733,7 @@
     },
     "pr-15247": {
       "state": "open",
-      "updated_at": "2026-12-20T19:09:52Z"
+      "updated_at": "2026-12-20T23:41:40Z"
     },
     "pr-15248": {
       "state": "merged",
@@ -31360,8 +31368,8 @@
       "updated_at": "2026-09-21T16:24:09Z"
     },
     "pr-15916": {
-      "state": "open",
-      "updated_at": "2026-11-21T08:19:12Z"
+      "state": "closed",
+      "updated_at": "2026-12-21T09:12:35Z"
     },
     "pr-15917": {
       "state": "merged",
@@ -36773,7 +36781,7 @@
     },
     "pr-17459": {
       "state": "open",
-      "updated_at": "2026-11-21T07:18:00Z"
+      "updated_at": "2026-12-21T08:10:38Z"
     },
     "pr-1746": {
       "state": "merged",
@@ -40679,7 +40687,7 @@
     },
     "pr-18565": {
       "state": "open",
-      "updated_at": "2026-12-19T03:41:11Z"
+      "updated_at": "2026-12-20T23:20:52Z"
     },
     "pr-18567": {
       "state": "merged",
@@ -42955,7 +42963,7 @@
     },
     "pr-19179": {
       "state": "open",
-      "updated_at": "2026-12-17T18:35:14Z"
+      "updated_at": "2026-12-21T04:51:07Z"
     },
     "pr-1918": {
       "state": "merged",
@@ -44701,7 +44709,7 @@
     },
     "pr-19659": {
       "state": "open",
-      "updated_at": "2026-12-19T12:27:30Z"
+      "updated_at": "2026-12-21T08:40:37Z"
     },
     "pr-1966": {
       "state": "merged",
@@ -46116,8 +46124,8 @@
       "updated_at": "2026-12-01T06:19:02Z"
     },
     "pr-20069": {
-      "state": "open",
-      "updated_at": "2026-12-18T08:38:58Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T09:10:10Z"
     },
     "pr-2007": {
       "state": "merged",
@@ -48161,7 +48169,7 @@
     },
     "pr-20671": {
       "state": "closed",
-      "updated_at": "2026-12-09T15:12:52Z"
+      "updated_at": "2026-12-21T07:25:02Z"
     },
     "pr-20672": {
       "state": "merged",
@@ -48716,8 +48724,8 @@
       "updated_at": "2026-12-09T14:05:22Z"
     },
     "pr-20829": {
-      "state": "open",
-      "updated_at": "2026-12-16T16:34:36Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:53:23Z"
     },
     "pr-2083": {
       "state": "merged",
@@ -49221,7 +49229,7 @@
     },
     "pr-20969": {
       "state": "open",
-      "updated_at": "2026-12-11T11:05:37Z"
+      "updated_at": "2026-12-21T03:57:50Z"
     },
     "pr-20970": {
       "state": "merged",
@@ -49553,7 +49561,7 @@
     },
     "pr-21067": {
       "state": "open",
-      "updated_at": "2026-12-19T13:57:39Z"
+      "updated_at": "2026-12-21T08:00:58Z"
     },
     "pr-21068": {
       "state": "merged",
@@ -49645,11 +49653,11 @@
     },
     "pr-21097": {
       "state": "open",
-      "updated_at": "2026-12-19T18:40:52Z"
+      "updated_at": "2026-12-21T07:05:59Z"
     },
     "pr-21098": {
       "state": "open",
-      "updated_at": "2026-12-20T10:38:56Z"
+      "updated_at": "2026-12-21T04:18:17Z"
     },
     "pr-21099": {
       "state": "merged",
@@ -50045,7 +50053,7 @@
     },
     "pr-21201": {
       "state": "open",
-      "updated_at": "2026-12-17T07:59:45Z"
+      "updated_at": "2026-12-21T03:55:33Z"
     },
     "pr-21203": {
       "state": "open",
@@ -50117,7 +50125,7 @@
     },
     "pr-21220": {
       "state": "open",
-      "updated_at": "2026-12-18T14:28:57Z"
+      "updated_at": "2026-12-21T08:18:14Z"
     },
     "pr-21221": {
       "state": "merged",
@@ -50200,8 +50208,8 @@
       "updated_at": "2026-12-16T09:29:12Z"
     },
     "pr-21242": {
-      "state": "open",
-      "updated_at": "2026-12-18T16:50:57Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:38:42Z"
     },
     "pr-21243": {
       "state": "closed",
@@ -50236,8 +50244,8 @@
       "updated_at": "2024-05-03T20:52:49Z"
     },
     "pr-21250": {
-      "state": "open",
-      "updated_at": "2026-12-16T16:17:34Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:52:15Z"
     },
     "pr-21251": {
       "state": "open",
@@ -50497,7 +50505,7 @@
     },
     "pr-21323": {
       "state": "open",
-      "updated_at": "2026-12-20T00:00:54Z"
+      "updated_at": "2026-12-21T06:22:33Z"
     },
     "pr-21324": {
       "state": "open",
@@ -50776,8 +50784,8 @@
       "updated_at": "2026-12-18T05:15:52Z"
     },
     "pr-21399": {
-      "state": "open",
-      "updated_at": "2026-12-18T21:02:11Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:52:24Z"
     },
     "pr-214": {
       "state": "merged",
@@ -50809,7 +50817,7 @@
     },
     "pr-21407": {
       "state": "open",
-      "updated_at": "2026-12-20T10:56:12Z"
+      "updated_at": "2026-12-21T02:58:17Z"
     },
     "pr-21408": {
       "state": "open",
@@ -50820,8 +50828,8 @@
       "updated_at": "2024-05-06T09:57:35Z"
     },
     "pr-21411": {
-      "state": "open",
-      "updated_at": "2026-12-18T15:50:25Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:37:35Z"
     },
     "pr-21412": {
       "state": "merged",
@@ -50844,8 +50852,8 @@
       "updated_at": "2026-12-18T14:27:08Z"
     },
     "pr-21419": {
-      "state": "open",
-      "updated_at": "2026-12-18T14:42:03Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:19:58Z"
     },
     "pr-2142": {
       "state": "merged",
@@ -50864,12 +50872,12 @@
       "updated_at": "2026-12-18T16:41:58Z"
     },
     "pr-21423": {
-      "state": "open",
-      "updated_at": "2026-12-18T15:46:49Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:36:02Z"
     },
     "pr-21424": {
-      "state": "open",
-      "updated_at": "2026-12-18T15:46:57Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:34:01Z"
     },
     "pr-21425": {
       "state": "open",
@@ -50953,7 +50961,7 @@
     },
     "pr-21448": {
       "state": "open",
-      "updated_at": "2026-12-19T03:42:23Z"
+      "updated_at": "2026-12-21T03:14:37Z"
     },
     "pr-21449": {
       "state": "merged",
@@ -50981,7 +50989,7 @@
     },
     "pr-21457": {
       "state": "open",
-      "updated_at": "2026-12-19T09:58:08Z"
+      "updated_at": "2026-12-21T06:27:24Z"
     },
     "pr-21458": {
       "state": "open",
@@ -51012,8 +51020,8 @@
       "updated_at": "2026-12-19T14:41:51Z"
     },
     "pr-21468": {
-      "state": "open",
-      "updated_at": "2026-12-19T18:08:10Z"
+      "state": "merged",
+      "updated_at": "2026-12-21T08:52:33Z"
     },
     "pr-21469": {
       "state": "open",
@@ -51037,7 +51045,7 @@
     },
     "pr-21475": {
       "state": "open",
-      "updated_at": "2026-12-20T14:47:42Z"
+      "updated_at": "2026-12-21T02:30:52Z"
     },
     "pr-21477": {
       "state": "open",
@@ -51049,11 +51057,11 @@
     },
     "pr-21479": {
       "state": "open",
-      "updated_at": "2026-12-20T12:36:27Z"
+      "updated_at": "2026-12-21T02:14:34Z"
     },
     "pr-21480": {
       "state": "open",
-      "updated_at": "2026-12-20T18:10:49Z"
+      "updated_at": "2026-12-21T09:23:23Z"
     },
     "pr-21481": {
       "state": "open",
@@ -51062,6 +51070,30 @@
     "pr-21482": {
       "state": "open",
       "updated_at": "2026-12-20T20:10:34Z"
+    },
+    "pr-21483": {
+      "state": "open",
+      "updated_at": "2026-12-21T02:14:15Z"
+    },
+    "pr-21484": {
+      "state": "open",
+      "updated_at": "2026-12-21T08:02:17Z"
+    },
+    "pr-21485": {
+      "state": "open",
+      "updated_at": "2026-12-21T07:12:09Z"
+    },
+    "pr-21487": {
+      "state": "open",
+      "updated_at": "2026-12-21T08:48:40Z"
+    },
+    "pr-21488": {
+      "state": "merged",
+      "updated_at": "2026-12-21T08:52:04Z"
+    },
+    "pr-21490": {
+      "state": "open",
+      "updated_at": "2026-12-21T09:27:25Z"
     },
     "pr-215": {
       "state": "merged",
