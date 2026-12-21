@@ -215,7 +215,11 @@ sources:
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-118760
   - id: CVE-2026-127080
     resource: https://nvd.nist.gov/vuln/detail/CVE-2026-127080
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-09T23:43:46Z" }
+  - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-host-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1542-L1578
+  - id: pr-21449
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21449
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -363,6 +367,8 @@ A kubeconfig is executable configuration, not data: `users[].exec`, `auth-provid
 - exec plugins and auth providers
 - a server host that is neither an IP nor a valid DNS-1123 subdomain
 
+`isValidHostname` gets the host with `url.URL.Hostname()`, which removes the port and the IPv6 brackets. A bad host returns `errUntrustedServerEndpoint` ("untrusted server endpoint"). Before PR #21449, the check used `net.SplitHostPort`. For a portless IPv6 URL such as `https://[::1]`, that call failed, the brackets stayed, and `net.ParseIP` rejected the host. Thus a valid worker URL failed the check[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-host-354e][^pr-21449]. A bot review of PR #21449 noted that `Hostname()` also accepts an IPv6 address without brackets but with a port. The code at the cited commit has no separate check for this form[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-host-354e][^pr-21449].
+
 A failed check sets the cluster's `Active` condition to false with reason `InsecureKubeConfig`. The one exception is the ClusterProfile path (`MultiKueueClusterProfile` gate, Beta, on by default in 0.21[^pkg-features-kube_features.go]), which allows exec providers because the credential plugins are configured by the Kueue operator rather than read from the Secret. Kubeconfigs loaded by `locationType: Path` are confined to `/etc/multikueue/kubeconfigs/` when `MultiKueueKubeConfigPathValidation` is on (Beta, on by default in 0.20). **Rule:** keep this validation for every new credential source, and never relax it to "warn only".
 
 ### Falling back to the controller's own identity
@@ -485,6 +491,8 @@ The 20 CVEs added by the 2026-10-21 data-collection are all non-Kueue and none a
 [^pkg-visibility-server.go]: [`pkg/visibility/server.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/visibility/server.go#L106-L129)
 [^config-components-rbac-manager_secrets_role.yaml]: [`config/components/rbac/manager_secrets_role.yaml`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/config/components/rbac/manager_secrets_role.yaml)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1342-L1345) and [L1580-L1582](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/features/kube_features.go#L1580-L1582)
+[^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-host-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1542-L1578`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1542-L1578)
+[^pr-21449]: [PR #21449](https://github.com/kubernetes-sigs/kueue/pull/21449)
 [^pkg-controller-admissionchecks-multikueue-multikueuecluster.go]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go`](https://github.com/kubernetes-sigs/kueue/blob/631bb41e4eeb0c0d7f6a9dbc468fe871fd95e113/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L1146-L1306)
 [^CVE-2026-19274]: [CVE-2026-19274](https://nvd.nist.gov/vuln/detail/CVE-2026-19274)
 [^CVE-2026-85596]: [CVE-2026-85596](https://nvd.nist.gov/vuln/detail/CVE-2026-85596)

@@ -94,7 +94,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1582-L1585
   - id: pkg-controller-jobframework-validation.go-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go#L119-L121
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:44:59Z" }
+  - id: pr-21047
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21047
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -220,7 +222,7 @@ The manager role granted CRUD on `sparkapplications` but not `sparkapplications/
 
 ## Known limitation: adding the queue-name label skips the partial-preemption floor check (issue-20989)
 
-`ValidateCreate` checks the executor annotation `kueue.x-k8s.io/podset-partial-preemption-min-retained-count` only for a SparkApplication that Kueue manages. On update, `ValidateUpdate` checks it only when the annotation changes, or when the executor maximum drops while the application stays suspended. Thus, with `manageJobsWithoutQueueName` off, a suspended application can get the annotation first and the `kueue.x-k8s.io/queue-name` label later, and the webhook never checks the value. `podSetPreemptionMinRetainedCount` then drops a malformed or negative value without an error. batch/Job and the Ray webhooks do not have this gap[^issue-20989].
+`ValidateCreate` checks the executor annotation `kueue.x-k8s.io/podset-partial-preemption-min-retained-count` only for a SparkApplication that Kueue manages. On update, `ValidateUpdate` checks it only when the annotation changes, or when the executor maximum drops while the application stays suspended. Thus, with `manageJobsWithoutQueueName` off, a suspended application can get the annotation first and the `kueue.x-k8s.io/queue-name` label later, and the webhook never checks the value. `podSetPreemptionMinRetainedCount` then drops a malformed or negative value without an error. batch/Job and the Ray webhooks do not have this gap[^issue-20989]. PR #21047 proposes to run the check in `ValidateUpdate` also when the update makes an unmanaged application managed. The check stays behind the `PartialPreemption` gate[^pr-21047].
 
 ## Template init containers count for quota (pr-19838; v0.21 pick pr-20346)
 
@@ -280,6 +282,7 @@ This section is now [Elastic SparkApplication (v0.21.0)](#elastic-sparkapplicati
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
 [^pr-19250]: [PR #19250](https://github.com/kubernetes-sigs/kueue/pull/19250)
 [^issue-20989]: [Issue #20989](https://github.com/kubernetes-sigs/kueue/issues/20989)
+[^pr-21047]: [PR #21047](https://github.com/kubernetes-sigs/kueue/pull/21047)
 [^pr-19838]: [PR #19838](https://github.com/kubernetes-sigs/kueue/pull/19838)
 [^pr-20346]: [PR #20346](https://github.com/kubernetes-sigs/kueue/pull/20346)
 [^pkg-controller-jobs-sparkapplication-sparkapplication_podset.go-init-a3b8]: [`pkg/controller/jobs/sparkapplication/sparkapplication_podset.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/sparkapplication/sparkapplication_podset.go#L279-L319)

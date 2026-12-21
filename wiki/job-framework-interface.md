@@ -154,8 +154,20 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go
   - id: pkg-controller-jobframework-reconciler.go-start-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L819-L834
-  - id: pkg-podset-podset.go-permanent-a3b8
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/podset/podset.go#L290-L292
+  - id: pkg-podset-podset.go-permanent-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/podset/podset.go#L290-L305
+  - id: pkg-controller-jobs-pod-pod_controller.go-start-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L347-L356
+  - id: pr-21186
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21186
+  - id: pr-21186-r4923874176
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21186#discussion_r4923874176
+  - id: pkg-controller-jobframework-errors.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/errors.go#L27-L42
+  - id: pr-21089
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21089
+  - id: CHANGELOG-CHANGELOG-0.20.md-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.20.md
   - id: issue-17907
     resource: https://github.com/kubernetes-sigs/kueue/issues/17907
   - id: pr-20914
@@ -178,7 +190,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobframework/reconciler.go#L909-L946
   - id: pkg-controller-jobs-rayjob-rayjob_controller.go-skip-2d1f
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobs/rayjob/rayjob_controller.go#L97
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:43:23Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
@@ -277,7 +289,7 @@ A MultiKueue adapter (`IntegrationCallbacks.MultiKueueAdapter`) implements `Mult
 
 Since [pr-18520](#reconcilegenericjob-is-split-into-step-helpers-pr-18520), the function is an ordered list of helpers. A helper that can end the reconcile returns `(done, result, err)`. The steps, in order:
 
-1. **Error filter** (`reconciler.go:414`). A deferred function drops unretryable errors (`ignoreUnretryableError`) and adds the GVK to the returned error.
+1. **Error filter** (`reconciler.go:414`). A deferred function drops unretryable errors (`ignoreUnretryableError`) and adds the GVK to the returned error. An integration makes such an error with `jobframework.UnretryableError(format, args...)`. Since PR #21089, the function takes a format string and arguments, like `fmt.Sprintf`. `IsUnretryableError` finds the error with `errors.As`, also when another error wraps it[^pkg-controller-jobframework-errors.go-354e][^pr-21089].
 2. **Load the job** (`reconciler.go:420`, `loadJob` at `:534`). A `ComposableJob` loads all its members. Otherwise, the reconciler gets the object. If the object is gone or has a deletion timestamp, `ShouldFinalize` is `true`.
 3. **Skip** (`reconciler.go:425`). If the job implements `JobWithSkip` and `Skip` returns `true`, the reconcile stops.
 4. **Finalize** (`reconciler.go:431`, `finalize` at `:550`). For a deleted or missing job, the reconciler calls `finalizeJob` (`JobWithFinalize`) and `finalizeWorkloads`. `finalizeWorkloads` (`:912`) calls `workload.FinalizeOrphanedWorkload` for each Workload of the job. If the job still exists with a deletion timestamp, it does this only for the Workloads that also have a deletion timestamp. This prevents a deadlock with foreground cascading deletion.[^pkg-controller-jobframework-reconciler.go-finalize-2d1f] With gate `FinishOrphanedWorkloads`, that function first marks the Workload `Finished` with reason `OwnerNotFound`. Then it removes the `kueue.x-k8s.io/resource-in-use` finalizer. A pod group with a live Kueue-managed owner only clears its admission. This step runs before the namespace and queue-name checks, so cleanup works for every job.
@@ -558,12 +570,16 @@ For implicit TAS (TAS-only ClusterQueue, no TAS annotations on the job) `FromAss
 
 `reconcileSuspendedJob` finishes the Workload with reason `FailedToStart` in two cases:
 
-- `podset.IsPermanent` is true. That is for `ErrInvalidPodsetInfo` and `ErrInvalidPodSetUpdate`.
+- `podset.IsPermanent` is true. That is for `ErrInvalidPodsetInfo`, `ErrInvalidPodSetUpdate`, and each error that `podset.PermanentStartError` wraps.
 - The job is not a `ComposableJob`, and `apierrors.IsInvalid` is true for the `startJob` error.
 
-Each other `startJob` error goes back to the controller requeue. A `ComposableJob` (for example a pod group) keeps the retry for an `Invalid` error, because some members can already run. Finishing the Workload would release their quota[^pkg-controller-jobframework-reconciler.go-start-0d9e][^pkg-podset-podset.go-permanent-a3b8][^pr-20914].
+Each other `startJob` error goes back to the controller requeue. A `ComposableJob` (for example a pod group) keeps the retry for an `Invalid` error, because some members can already run. Finishing the Workload would release their quota[^pkg-controller-jobframework-reconciler.go-start-0d9e][^pkg-podset-podset.go-permanent-354e][^pr-20914].
 
-History: before [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914), only `podset.IsPermanent` finished the Workload[^pkg-controller-jobframework-reconciler.go-start-a3b8]. Issue #17907 gave an example. The API server accepts a suspended Job whose `spec.template.metadata.annotations` use the full 262,144 bytes. `getPodSetsInfoFromStatus` then adds `kueue.x-k8s.io/workload: <name>`, and the API server rejects the unsuspend patch with "Too long". The Workload stayed admitted and held quota until `waitForPodsReady` evicted it. Then it was admitted again and failed in the same way[^issue-17907].
+A single Pod also implements `ComposableJob`, but it starts with one patch. `Pod.Run` wraps an `Invalid` error from that patch in `podset.PermanentStartError`. Thus a single-Pod Workload finishes with `FailedToStart`, and the Pod stays gated. The `Finished` message is the API error, without a prefix. A pod group still retries an `Invalid` error. Other errors of the single-Pod patch are not changed and go back to the requeue[^pkg-controller-jobs-pod-pod_controller.go-start-354e][^pr-21186].
+
+An integration that must mark one start error as permanent can use `podset.PermanentStartError(err)`. Do not use `podset.BadPodSetsUpdateError` for this. That error is for AdmissionCheck `PodSetUpdate` conflicts, and it adds a misleading prefix to the message[^pr-21186-r4923874176].
+
+History: before [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914), only `podset.IsPermanent` finished the Workload[^pkg-controller-jobframework-reconciler.go-start-a3b8]. Issue #17907 gave an example. The API server accepts a suspended Job whose `spec.template.metadata.annotations` use the full 262,144 bytes. `getPodSetsInfoFromStatus` then adds `kueue.x-k8s.io/workload: <name>`, and the API server rejects the unsuspend patch with "Too long". The Workload stayed admitted and held quota until `waitForPodsReady` evicted it. Then it was admitted again and failed in the same way[^issue-17907]. The release-0.20 backport of PR #20914, [PR #21185](https://github.com/kubernetes-sigs/kueue/pull/21185), shipped in v0.20.11[^CHANGELOG-CHANGELOG-0.20.md-354e].
 
 ## Related pages
 
@@ -644,7 +660,13 @@ History: before [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914)
 [^pkg-controller-jobs-job-job_multikueue_adapter.go]: [`pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262)
 [^pkg-controller-admissionchecks-multikueue-workload.go]: [`pkg/controller/admissionchecks/multikueue/workload.go#L163-L179`](https://github.com/kubernetes-sigs/kueue/blob/d97b6344bf8baae7875cad5427a01dcea451d787/pkg/controller/admissionchecks/multikueue/workload.go#L163-L179)
 [^pkg-controller-jobframework-reconciler.go-start-a3b8]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/reconciler.go#L819-L834)
-[^pkg-podset-podset.go-permanent-a3b8]: [`pkg/podset/podset.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/podset/podset.go#L290-L292)
+[^pkg-podset-podset.go-permanent-354e]: [`pkg/podset/podset.go#L290-L305`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/podset/podset.go#L290-L305)
+[^pkg-controller-jobs-pod-pod_controller.go-start-354e]: [`pkg/controller/jobs/pod/pod_controller.go#L347-L356`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L347-L356)
+[^pr-21186]: [PR #21186](https://github.com/kubernetes-sigs/kueue/pull/21186)
+[^pr-21186-r4923874176]: [PR #21186 review comment](https://github.com/kubernetes-sigs/kueue/pull/21186#discussion_r4923874176)
+[^pkg-controller-jobframework-errors.go-354e]: [`pkg/controller/jobframework/errors.go#L27-L42`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/errors.go#L27-L42)
+[^pr-21089]: [PR #21089](https://github.com/kubernetes-sigs/kueue/pull/21089)
+[^CHANGELOG-CHANGELOG-0.20.md-354e]: [`CHANGELOG/CHANGELOG-0.20.md` (v0.20.11)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.20.md)
 [^issue-17907]: [Issue #17907](https://github.com/kubernetes-sigs/kueue/issues/17907)
 [^pr-20914]: [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914)
 [^pr-17552]: [PR #17552](https://github.com/kubernetes-sigs/kueue/pull/17552)

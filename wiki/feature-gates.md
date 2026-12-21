@@ -201,7 +201,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/clusterqueue_types.go#L636-L665
   - id: apis-kueue-v1beta2-workload_types.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/workload_types.go#L918-L933
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-15T10:33:32Z" }
+  - id: pr-21198
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21198
+  - id: site-data-featuregates-removed_feature_list.yaml-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/data/featuregates/removed_feature_list.yaml#L301-L310
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe"
 ---
 
@@ -706,6 +710,7 @@ The `to` field is not always the last version. Five gates have `to: "0.20"`, but
 | `ManagedJobsNamespaceSelectorAlwaysRespected` | GA | 0.20 (removed in 0.21 by pr-17989) |
 | `MultiKueueManagerQuotaAutomation` | Alpha | 0.20 (removed in 0.21 by pr-18382) |
 | `TASReplaceNodeDueToNotReadyOverFixedTime` | Deprecated | 0.20 |
+| `DeferRayServiceFinalizationForRedisCleanup` | Deprecated (off) | 0.21 (removed on main by PR #21198; the list gives `to: "0.21"`). The stage table above is at `272f3f31` and still lists it.[^pr-21198][^site-data-featuregates-removed_feature_list.yaml-354e] |
 
 ### Gate dependencies at the fixed commit
 
@@ -813,6 +818,8 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^pr-17636]: [PR #17636](https://github.com/kubernetes-sigs/kueue/pull/17636)
 [^pr-16339]: [PR #16339](https://github.com/kubernetes-sigs/kueue/pull/16339)
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
+[^pr-21198]: [PR #21198](https://github.com/kubernetes-sigs/kueue/pull/21198)
+[^site-data-featuregates-removed_feature_list.yaml-354e]: [`site/data/featuregates/removed_feature_list.yaml#L301-L310`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/data/featuregates/removed_feature_list.yaml#L301-L310)
 [^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)
 [^pr-20919]: [PR #20919](https://github.com/kubernetes-sigs/kueue/pull/20919)
 [^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go` L95-L96](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L95-L96)

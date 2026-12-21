@@ -122,7 +122,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18712
   - id: pr-18799
     resource: https://github.com/kubernetes-sigs/kueue/pull/18799
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:41:19Z" }
+  - id: pr-21049
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21049
+  - id: pr-21169
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21169
+  - id: pr-21050
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21050
+  - id: pr-21142
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21142
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
 
@@ -156,7 +164,7 @@ Path filters in the root `OWNERS` give some paths to their own aliases[^OWNERS][
 
 Thus a dependency bump or a test change can need an approver from a different alias than the rest of the diff.
 
-The project prefers narrow aliases to larger global lists. Examples are the approver aliases for each integration, `test-reviewers`, `kueueviz-reviewers` and `infra-reviewers`[^pr-18308][^pr-18349][^pr-18712]. A path filter must match the real file name. One old filter for `.cloudbuild.yaml` never matched, because the file has no leading dot[^pr-18478].
+The project prefers narrow aliases to larger global lists. Examples are the approver aliases for each integration, `test-reviewers`, `kueueviz-reviewers` and `infra-reviewers`[^pr-18308][^pr-18349][^pr-18712]. An area alias can also own the tests, the docs and the examples of its area. For example, `multikueue-reviewers` and `multikueue-approvers` are in the `OWNERS` files of `test/integration/multikueue/`, `test/e2e/multikueue/` and `site/static/examples/multikueue/`, and in a MultiKueue filter of `site/OWNERS`. `ray-integration-reviewers` and `ray-integration-approvers` own the Ray test wrappers in `pkg/util/testingjobs/` and the Ray integration test folders[^OWNERS_ALIASES][^pr-21049][^pr-21169][^pr-21050][^pr-21142]. A path filter must match the real file name. One old filter for `.cloudbuild.yaml` never matched, because the file has no leading dot[^pr-18478].
 
 `jobframework-implementation-approvers` owns `pkg/controller/jobframework`, but not `interface.go` and `multikueue.go`. The top-level approvers keep these two files, because external repositories build integrations on those interfaces. The interfaces need almost the same stability as an API[^pr-18284].
 
@@ -401,5 +409,9 @@ Other skill fixes: the flake-debugger skill got a correct `gh issue` command[^pr
 [^pr-18334]: [PR #18334](https://github.com/kubernetes-sigs/kueue/pull/18334)
 [^pr-18349]: [PR #18349](https://github.com/kubernetes-sigs/kueue/pull/18349)
 [^pr-18478]: [PR #18478](https://github.com/kubernetes-sigs/kueue/pull/18478)
+[^pr-21049]: [PR #21049](https://github.com/kubernetes-sigs/kueue/pull/21049)
+[^pr-21169]: [PR #21169](https://github.com/kubernetes-sigs/kueue/pull/21169)
+[^pr-21050]: [PR #21050](https://github.com/kubernetes-sigs/kueue/pull/21050)
+[^pr-21142]: [PR #21142](https://github.com/kubernetes-sigs/kueue/pull/21142)
 [^pr-18712]: [PR #18712](https://github.com/kubernetes-sigs/kueue/pull/18712)
 [^pr-18799]: [PR #18799](https://github.com/kubernetes-sigs/kueue/pull/18799)

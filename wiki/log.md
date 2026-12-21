@@ -4,6 +4,21 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 2/9)
+
+Sources used: pr-21186, pr-21185, pr-21089, pr-21449, pr-12587, pr-9721, pr-12011, pr-21172, pr-21198, pr-21049, pr-21050, pr-21142, pr-21169, pr-20946, pr-21041, pr-21097, pr-21047, pr-21421. Code checked at kueue@354e0027e. The other files of this part are KEP PRs (proposals), open feature requests, issues closed as not planned, closed PRs that did not merge, dependency bumps, README and OWNERS-only changes, and merged PRs that the wiki already covers (for example pr-18125, pr-18232, pr-18277, pr-18407, pr-19181, pr-19738, pr-20212, pr-20670, pr-11141, pr-11207, pr-11305, pr-12778, pr-13469, pr-13749, pr-16235, pr-18111, pr-18666).
+
+- [job-framework-interface](job-framework-interface.md): `podset.PermanentStartError` and the single-Pod exception to the `ComposableJob` retry of `Invalid` start errors (pr-21186). `UnretryableError` takes a format string (pr-21089). The release-0.20 backport pr-21185 is in v0.20.11.
+- [integration-plain-pod](integration-plain-pod.md): New section: an `Invalid` start error finishes a single-Pod Workload with `FailedToStart` (pr-21186).
+- [security-authn-authz](security-authn-authz.md): `isValidHostname` uses `url.URL.Hostname()`, so portless IPv6 worker URLs pass (pr-21449).
+- [multikueue-orchestrated-preemption](multikueue-orchestrated-preemption.md): New section: manager and worker preemption gates are independent, with the history of the create/delete loop (pr-12587) and the first implementation (pr-9721).
+- [multikueue](multikueue.md): `clusterProfile.accessProviders` and the deprecated `credentialsProviders`; the code rejects both together, and the PR description differs (pr-12011). The `SkipChildJobSuspension` dependency removal is in v0.20.11 (pr-21172).
+- [integration-rayjob](integration-rayjob.md): New known limitation: worker group names that collide after lowercasing (pr-20946 proposes a fix). Named the proposed fixes for issue-20995 (pr-21041) and issue-21092 (pr-21097).
+- [integration-spark](integration-spark.md): Named the proposed fix for issue-20989 (pr-21047).
+- [preemption](preemption.md): New known limitation: partial preemption can shrink the manager copy of a MultiKueue Workload (issue-21414, pr-21421 proposes a fix).
+- [feature-gates](feature-gates.md): `DeferRayServiceFinalizationForRedisCleanup` added to the removed-gates table (pr-21198).
+- [review-practices](review-practices.md): MultiKueue and Ray aliases also own their tests, docs and examples (pr-21049, pr-21050, pr-21142, pr-21169).
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 1/9)
 
 Sources used: pr-17642, pr-20443, issue-21472, issue-19215, issue-17525, issue-21486, issue-19946, issue-14533, pr-21284, pr-21208, pr-20954, pr-21160, pr-21242, pr-21128 (with pr-21326, pr-21327). Code checked at kueue@354e0027e. The other files of this part are dependency bumps, test or CI changes, release-branch copies of cleanups, items that the wiki already covers, open PRs or open feature requests. Issue #21299 was closed as not a bug, so no page changed for it.

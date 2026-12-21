@@ -161,7 +161,19 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobs/rayservice/rayservice_controller.go#L90-L95
   - id: pkg-features-kube_features.go-2d1f
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/features/kube_features.go#L1153
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:41:17Z" }
+  - id: pr-21041
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21041
+  - id: apis-kueue-v1beta2-workload_types.go-podsetref-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1beta2/workload_types.go#L326-L328
+  - id: pkg-controller-jobs-raycluster-common.go-names-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/raycluster/common.go#L459-L468
+  - id: pr-20946
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20946
+  - id: pr-20946-c7741121965
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20946#issuecomment-7741121965
+  - id: pr-21097
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21097
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
@@ -407,11 +419,20 @@ The `RayServiceValidateUpgradeStrategy` gate (Beta, on since v0.20) controls the
 
 `raycluster.RestorePodSetsInfo` restores the head from `podSetsInfo[0]` and worker group `i` from `podSetsInfo[i+1]`. It checks only that the count of PodSets is the same. It does not compare the group names. RayCluster, RayJob and RayService all use it.[^pkg-controller-jobs-raycluster-common.go-restore]
 
-`podset.RestorePodSpec` replaces the template annotations, labels, node selector, tolerations and scheduling gates with the stored copy. Thus, if a user reorders `workerGroupSpecs` after admission and Kueue then stops the object, each worker group gets the metadata of the group that was at its position before. The webhook accepts the reorder, and Kueue keeps the same Workload. The reporter reproduced it with an elastic RayCluster and the `partial` scale-up strategy. The expected fix matches each group to its stored `PodSetInfo` by `Name`.[^issue-20995]
+`podset.RestorePodSpec` replaces the template annotations, labels, node selector, tolerations and scheduling gates with the stored copy. Thus, if a user reorders `workerGroupSpecs` after admission and Kueue then stops the object, each worker group gets the metadata of the group that was at its position before. The webhook accepts the reorder, and Kueue keeps the same Workload. The reporter reproduced it with an elastic RayCluster and the `partial` scale-up strategy. The expected fix matches each group to its stored `PodSetInfo` by `Name`.[^issue-20995] PR #21041 proposes this fix. Its review noted that `RayJob.RestorePodSetsInfo` also uses list positions: in K8sJobMode it expects the `submitter` entry last[^pr-21041].
+
+## Known limitation: worker group names that collide after lowercasing
+
+Kueue makes the PodSet name of a worker group with `kueue.NewPodSetReference(groupName)`, which lowercases the name. The head PodSet is `head`[^apis-kueue-v1beta2-workload_types.go-podsetref-354e][^pkg-controller-jobs-raycluster-common.go-names-354e]. The shared RayCluster validation rejects only a worker group with the exact name `head`. Thus the webhook accepts these specs[^pkg-controller-jobs-raycluster-common.go-names-354e]:
+
+- A worker group named `Head`. Its PodSet name is `head`, the same as the head PodSet.
+- Two worker groups named `GPU` and `gpu`. Both get the PodSet name `gpu`.
+
+The PodSet names of a Workload must be unique, so Kueue cannot create the Workload, and the job stays suspended. RayCluster, RayJob and RayService use the same validation. PR #20946 proposes to compare the lowercased names in the webhook. Its release note marks the change as action required, because existing specs with such names would be rejected. A review comment noted that a lowercased name can also be an invalid PodSet name, for example `gpu_group` or a name longer than 63 characters[^pr-20946][^pr-20946-c7741121965].
 
 ## Known limitation: the elastic scheduling gate on RayJob and RayService (issue-21092)
 
-With `ElasticJobsViaWorkloadSlices`, only the RayCluster webhook both adds `kueue.ElasticJobSchedulingGate` to the templates and rejects an elastic spec without it. The RayService webhook adds the gate but does not validate it. The RayJob webhook does neither[^issue-21092]. See [elastic-jobs](elastic-jobs.md#known-limitation-the-rayjob-webhook-does-not-gate-elastic-templates-issue-21092).
+With `ElasticJobsViaWorkloadSlices`, only the RayCluster webhook both adds `kueue.ElasticJobSchedulingGate` to the templates and rejects an elastic spec without it. The RayService webhook adds the gate but does not validate it. The RayJob webhook does neither[^issue-21092]. PR #21097 proposes to add and validate the gate in the RayJob and RayService webhooks[^pr-21097]. See [elastic-jobs](elastic-jobs.md#known-limitation-the-rayjob-webhook-does-not-gate-elastic-templates-issue-21092).
 
 ## Related pages
 
@@ -470,6 +491,12 @@ With `ElasticJobsViaWorkloadSlices`, only the RayCluster webhook both adds `kueu
 [^pr-12405]: [PR #12405](https://github.com/kubernetes-sigs/kueue/pull/12405)
 [^pr-16094]: [PR #16094](https://github.com/kubernetes-sigs/kueue/pull/16094)
 [^issue-20995]: [Issue #20995](https://github.com/kubernetes-sigs/kueue/issues/20995)
+[^pr-21041]: [PR #21041](https://github.com/kubernetes-sigs/kueue/pull/21041)
+[^apis-kueue-v1beta2-workload_types.go-podsetref-354e]: [`apis/kueue/v1beta2/workload_types.go#L326-L328`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1beta2/workload_types.go#L326-L328)
+[^pkg-controller-jobs-raycluster-common.go-names-354e]: [`pkg/controller/jobs/raycluster/common.go#L459-L468`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/raycluster/common.go#L459-L468)
+[^pr-20946]: [PR #20946](https://github.com/kubernetes-sigs/kueue/pull/20946)
+[^pr-20946-c7741121965]: [PR #20946 review comment](https://github.com/kubernetes-sigs/kueue/pull/20946#issuecomment-7741121965)
+[^pr-21097]: [PR #21097](https://github.com/kubernetes-sigs/kueue/pull/21097)
 [^pkg-controller-jobs-raycluster-common.go-autoscaler]: [`pkg/controller/jobs/raycluster/common.go#L129`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L129)
 [^pkg-controller-jobs-rayservice-rayservice_webhook.go-upgrade]: [`pkg/controller/jobs/rayservice/rayservice_webhook.go#L181`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/rayservice/rayservice_webhook.go#L181)
 [^pkg-controller-jobs-raycluster-common.go-restore]: [`pkg/controller/jobs/raycluster/common.go#L400`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobs/raycluster/common.go#L400)

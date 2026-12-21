@@ -163,7 +163,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T12:56:25Z" }
+  - id: pkg-workload-partial_preemption.go-mk-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/partial_preemption.go#L44-L80
+  - id: issue-21414
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21414
+  - id: pr-21421
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21421
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
@@ -421,6 +427,10 @@ An AdmissionCheck flipping to `Rejected` while an eviction is in flight used to 
 - **Flavors without quota count as borrowed** in Fair Sharing, so such a CQ can be preempted by a peer reclaiming nominal quota (see [fair-sharing](fair-sharing.md))[^pr-18827].
 - **Timed requeue** when `PreemptionConfig` filters exclude candidates only until a known time: see [configurable-preemptions](configurable-preemptions.md)[^pr-18271].
 
+## Known limitation: partial preemption can shrink the manager copy of a MultiKueue Workload (issue-21414)
+
+`workload.PartialPreemptionPodSet` returns no shrinkable PodSet for a Workload that has the MultiKueue origin label (`isMultiKueueWorker`). Only the copy on a worker cluster has that label. The manager copy of a dispatched Workload has `status.clusterName`, but no origin label. Thus, on the manager, the `PartialPreemption` gate (Alpha, off) can shrink such a victim. The manager then releases quota, but the worker keeps all of its Pods[^pkg-workload-partial_preemption.go-mk-354e][^issue-21414][^pr-21421]. PR #21421 proposes to treat a Workload with `status.clusterName` as a worker Workload too, so that both copies are evicted whole[^pr-21421].
+
 ## Deleted preemption targets count as preempted (pr-19268, cherry-picks pr-19801 / pr-19802)
 
 `IssuePreemptions` evicts each target in turn. If a target is deleted while Kueue is evicting it, `Evict` returns NotFound (`workloads.kueue.x-k8s.io "mid" not found`). That used to be reported as `Failed doing preemption` and cancelled the evictions of the **other** targets. A new `targetDeleted` helper in the NotFound branch after `Evict` now counts the deleted target as preempted and continues. Backported to release-0.20 and release-0.19 (pr-19801, pr-19802); the 0.20 pick is a distilled change because release-0.20 has no partial preemption[^pr-19801][^pr-19802].
@@ -474,6 +484,9 @@ The `stopPolicy` doc text "Admitted workloads will run to completion" means that
 [^pr-18827]: [PR #18827](https://github.com/kubernetes-sigs/kueue/pull/18827)
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
 [^pr-19801]: [PR #19801](https://github.com/kubernetes-sigs/kueue/pull/19801)
+[^pkg-workload-partial_preemption.go-mk-354e]: [`pkg/workload/partial_preemption.go#L44-L80`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/partial_preemption.go#L44-L80)
+[^issue-21414]: [Issue #21414](https://github.com/kubernetes-sigs/kueue/issues/21414)
+[^pr-21421]: [PR #21421](https://github.com/kubernetes-sigs/kueue/pull/21421)
 [^pr-19802]: [PR #19802](https://github.com/kubernetes-sigs/kueue/pull/19802)
 [^pr-20793]: [PR #20793](https://github.com/kubernetes-sigs/kueue/pull/20793)
 [^pr-20796]: [PR #20796](https://github.com/kubernetes-sigs/kueue/pull/20796)

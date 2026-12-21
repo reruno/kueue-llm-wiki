@@ -44,7 +44,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/17565
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:38:03Z" }
+  - id: pkg-controller-admissionchecks-multikueue-workload.go-gates-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/workload.go#L1160-L1239
+  - id: pr-12587
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12587
+  - id: pr-9721
+    resource: https://github.com/kubernetes-sigs/kueue/pull/9721
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -79,6 +85,17 @@ The gate has a `position` (in `status.preemptionGates[]`, entries `name`, `posit
 5. The manager picks that worker as usual and deletes the other copies (see [multikueue](multikueue.md)).
 
 [^keps-8303-multikueue-orchestrated-preemption-README.md][^pkg-controller-admissionchecks-multikueue-workload.go-0d9e][^pkg-scheduler-scheduler.go-0d9e]
+
+## Manager and worker gates are independent (pr-12587)
+
+The manager and the workers own their preemption gates separately. The manager does not copy `spec.preemptionGates` to an existing remote Workload, and a difference in this field does not make the remote copy out of sync[^pkg-controller-admissionchecks-multikueue-workload.go-gates-354e][^pr-12587]:
+
+- `isRemoteSpecOutOfSync` sets `PreemptionGates` to `nil` on both specs before it compares them. It does the same for `PriorityBoost` and `WaitForPodsReady`.
+- `applyInPlaceSpecUpdates` saves the gates of the remote copy before an in-place update (priority boost, elastic scale-down, priority change). With `MultiKueueOrchestratedPreemption` on, it writes the saved gates back before the update. Thus an in-place update does not remove the gate that the worker copy needs.
+
+History: before [PR #12587](https://github.com/kubernetes-sigs/kueue/pull/12587) (v0.19), a manager Workload that had its own preemption gate was never equal to its remote copies. `cloneForCreate` replaces the gates of the copy, so the manager deleted and created the remote copies again and again ([issue #12543](https://github.com/kubernetes-sigs/kueue/issues/12543))[^pr-12587].
+
+[PR #9721](https://github.com/kubernetes-sigs/kueue/pull/9721) (v0.17) added the first implementation: the `MultiKueueOrchestratedPreemption` Alpha gate, the `spec.preemptionGates` field and the `status.preemptionGates` states of the Workload API[^pr-9721].
 
 ## Timeout mechanism
 
@@ -118,6 +135,9 @@ The scheduler requeues a gated Workload with the reason `PreemptionGated`. `Clus
 
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/features/kube_features.go)
 [^pr-16235]: [PR #16235](https://github.com/kubernetes-sigs/kueue/pull/16235)
+[^pkg-controller-admissionchecks-multikueue-workload.go-gates-354e]: [`pkg/controller/admissionchecks/multikueue/workload.go#L1160-L1239`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/workload.go#L1160-L1239)
+[^pr-12587]: [PR #12587](https://github.com/kubernetes-sigs/kueue/pull/12587)
+[^pr-9721]: [PR #9721](https://github.com/kubernetes-sigs/kueue/pull/9721)
 [^keps-8303-multikueue-orchestrated-preemption-README.md]: [`keps/8303-multikueue-orchestrated-preemption/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/8303-multikueue-orchestrated-preemption/README.md)
 [^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1beta2/workload_types.go)
 [^pr-17157]: [PR #17157](https://github.com/kubernetes-sigs/kueue/pull/17157)

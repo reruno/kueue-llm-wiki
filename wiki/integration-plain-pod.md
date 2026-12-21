@@ -66,7 +66,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.21.md-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:16:49Z" }
+  - id: pkg-controller-jobs-pod-pod_controller.go-start-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L347-L356
+  - id: pkg-podset-podset.go-permanent-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/podset/podset.go#L290-L305
+  - id: pr-21186
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21186
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -184,6 +190,12 @@ With `FailureRecoveryPolicy` on (Alpha, off by default)[^pkg-features-kube_featu
 
 Shipped in **v0.20.2** ([PR #17173](https://github.com/kubernetes-sigs/kueue/pull/17173)) and **v0.19.9** ([PR #17204](https://github.com/kubernetes-sigs/kueue/pull/17204))[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md]. See [topology-aware-scheduling](topology-aware-scheduling.md) and [preemption](preemption.md).
 
+## An invalid start finishes a single-Pod Workload (pr-21186)
+
+`Pod.Run` starts a single Pod with one patch: it merges the PodSetInfo and removes the gate. If the API server rejects this patch with an `Invalid` error, `Run` returns `podset.PermanentStartError(err)`. The generic reconciler then finishes the Workload with reason `FailedToStart`, and the Pod stays gated. The `Finished` message is the API error. Other errors, for example `ServiceUnavailable`, are retried[^pkg-controller-jobs-pod-pod_controller.go-start-354e][^pkg-podset-podset.go-permanent-354e][^pr-21186].
+
+Before this fix, the Workload stayed admitted and kept its quota while the start failed again and again. The generic check for `Invalid` start errors from [PR #20914](https://github.com/kubernetes-sigs/kueue/pull/20914) skips each `ComposableJob`, and the Pod type implements `ComposableJob` also for a single Pod[^pr-21186]. A pod group still retries an `Invalid` error, because some of its Pods can already run. See [job-framework-interface: A start that the API server rejects as invalid finishes the Workload](job-framework-interface.md#a-start-that-the-api-server-rejects-as-invalid-finishes-the-workload-issue-17907).
+
 ## Pod-level requests and quota
 
 `resourcehelpers.PodRequests` let an explicit pod-level request smaller than the aggregate container request replace it, so a directly created Workload could reserve less quota than its containers ask for. A shared `PodRequests` helper (in `pkg/resources`) now keeps effective requests at least the aggregate container requests, then adds Pod overhead; valid specs are unchanged[^pr-16047][^issue-14255]. Open: pod-level CPU defaulting from limits ([issue #15702](https://github.com/kubernetes-sigs/kueue/issues/15702)).
@@ -244,6 +256,9 @@ See [pod-group: Mixed groups: terminating Pods do not shape a new Workload](pod-
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^issue-14255]: [issue #14255](https://github.com/kubernetes-sigs/kueue/issues/14255)
+[^pkg-controller-jobs-pod-pod_controller.go-start-354e]: [`pkg/controller/jobs/pod/pod_controller.go#L347-L356`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L347-L356)
+[^pkg-podset-podset.go-permanent-354e]: [`pkg/podset/podset.go#L290-L305`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/podset/podset.go#L290-L305)
+[^pr-21186]: [PR #21186](https://github.com/kubernetes-sigs/kueue/pull/21186)
 [^issue-16517]: [issue #16517](https://github.com/kubernetes-sigs/kueue/issues/16517)
 [^issue-16901]: [issue #16901](https://github.com/kubernetes-sigs/kueue/issues/16901)
 [^pkg-controller-jobs-deployment-deployment_controller.go]: [`pkg/controller/jobs/deployment/deployment_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/deployment/deployment_controller.go)
