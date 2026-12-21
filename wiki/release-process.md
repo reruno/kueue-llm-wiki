@@ -251,7 +251,25 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/go.mod
   - id: issue-1896
     resource: https://github.com/kubernetes-sigs/kueue/issues/1896
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:43:00Z" }
+  - id: pr-20146
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20146
+  - id: issue-20129
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20129
+  - id: hack-releasing-select_release_command.py-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/releasing/select_release_command.py
+  - id: pr-21209
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21209
+  - id: .github-actions-report-result-action.yml-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.github/actions/report-result/action.yml#L124
+  - id: pr-21335
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21335
+  - id: pr-21336
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21336
+  - id: CHANGELOG-CHANGELOG-0.21.md-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.21.md
+  - id: CHANGELOG-CHANGELOG-0.20.md-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.20.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
 
@@ -338,6 +356,8 @@ Changes in this window:
 - The release-tag action distinguishes "no release" from a lookup error (one GraphQL query for published and draft releases) and stops on errors. It builds the replacement annotated tag locally and updates the remote with `--force-with-lease` instead of deleting the remote tag first. Before, a failure in between could leave a draft release without its tag[^pr-16690] (fixes [#13501](https://github.com/kubernetes-sigs/kueue/issues/13501)).
 - **Release commands run only on release issues.** The `authorize` job of `.github/workflows/release-utils.yml` runs only when the issue title starts with `Release v` or `📦 Release v`. Thus a release command quoted on another issue does not post `❌ Invalid issue title` or touch release logs. Every downstream job depends on `authorize`[^pr-17265][^.github-workflows-release-utils.yml]. Note: the PR description of PR #17265 names an `area/release` label guard. Review changed it to the title filter, because issues *about* a release also have that label (fixes [issue #17256](https://github.com/kubernetes-sigs/kueue/issues/17256)). The authorize step checks out only `.github` and `hack/releasing` at the triggering commit, cutting about 10 s per command (pr-17126).
 - **ChatOps log ordering.** The latest run of each command is shown at the top of the chatops section, under the release notes; re-running a command archives its previous entry under History[^pr-17266] (backports [PR #17298](https://github.com/kubernetes-sigs/kueue/pull/17298), [PR #17299](https://github.com/kubernetes-sigs/kueue/pull/17299)).
+- **Commands run in comment order (pr-20146, fixes issue-20129).** Before, each run executed the command of its triggering comment. The `release-utils.yml` concurrency group orders runs by the time they enter the group, not by comment time. Thus `/update-krew-index` posted right after `/publish-release` could run first and fail with "must be published before running"[^issue-20129]. Now the triggering comment only starts a run. `hack/releasing/select_release_command.py` reads the live, paginated issue comments and selects the oldest comment that has a command, is not processed, is not edited (`created_at == updated_at`), is not from a bot, and is from an authorized actor. It writes `<!-- processed:<comment-id> -->` into a `processed-commands` section of the issue body before the downstream jobs start. Markers inside the changelog section do not count. A comment with more than one command fails with "Post one command per comment." The changelog comes from the current issue body, not from the event payload[^hack-releasing-select_release_command.py-354e][^pr-20146]. Authorization and log attribution use the author of the selected comment, not `github.actor`[^pr-20146]. On an issue with no processed section yet, the script marks each command comment older than the triggering comment as processed, so old commands do not run again. Note: the PR text says that it seeds markers up to the latest `release-log` or bot comment. The code uses the time of the triggering comment[^hack-releasing-select_release_command.py-354e][^pr-20146]. To retry a command, post it again in a new comment; `Re-run all jobs` skips processed comments.
+- **Result markers (pr-21209).** The `report-result` action has an optional `result` input (`success` or `fail`; other values are an error). When the action posts a comment and both `result` and `command` are set, the comment holds `<!-- release-result command="<command>" result="<result>" -->`. The markers let a tool read the outcome of a ChatOps command from the issue comments. PR #21209 is the first part of an interactive release coordinator (issue #17253)[^pr-21209][^.github-actions-report-result-action.yml-354e].
 - **Checklist order.** `NEW_RELEASE.md` makes `/wait-for-images` a prerequisite of both `/create-draft-release` and image/Helm-chart promotion, which can then run in parallel[^pr-17264].
 - **Cancelling a manual submission stops the script.** `prepare_pull.sh`, `promote_pull.sh` and `ci_pull.sh` printed `Aborting.` but continued to look up PRs and edit the release issue; they now `exit 1`[^pr-17116] (backports [PR #17129](https://github.com/kubernetes-sigs/kueue/pull/17129), [PR #17130](https://github.com/kubernetes-sigs/kueue/pull/17130)). Unit tests under `hack/releasing/*_test.py` run in `make verify`.
 - **release-notes tool v0.22.0.** `sync-notes.sh` no longer passes `--required-author=""`, which newer `kubernetes/release` versions reject with `unknown flag`[^pr-17137] (fixes [issue #17113](https://github.com/kubernetes-sigs/kueue/issues/17113)).
@@ -466,6 +486,8 @@ Dates are when the release-prep PR merged into the release branch.
 | **v0.21.0** | prepare PR merged 2026-11-30 (pr-19981, part of #18656) | pr-19981.md | First v0.21 release (tentative date was 25 Nov, so about 5 days late). The v0.21.0 changelog does not list pr-20015 (Cohort gauges) or pr-20023 / pr-20024 (message truncation), which merged to `release-0.21` after the prep PR. main updated via pr-20003 (`CHANGELOG/CHANGELOG-0.21.md`). |
 | **v0.21.1** | prepare PR merged 2026-12-10 (pr-20916; tracking issue-20099, closed); main updated by pr-20917 | pr-20916.md | **ACTION REQUIRED:** Helm `--reuse-values` now follows the chart `appVersion` for image tags (#20323; first upgrade from an older chart needs `--reset-then-reuse-values` or explicit tags); kueue-priority-booster fails to start with a negative `timeSharing.negativeBoost` (#20653); SparkApplication counts inline template init containers (#20346); the `wait-for-pods-ready` annotation is checked against `maxTimeoutOnWorkload` when `queue-name` is added (#20284). **Features:** faster classical preemption with the candidate-order cache (#20793); `JobsWatchWorkloadPriorityClasses` (Beta, on) (#20561). Many bug fixes, among them MultiKueue (#20204, #20294, #20877, #20909, #20119) and ProvisioningRequest merge-policy fixes (#20068, #20484, #20490)[^CHANGELOG-CHANGELOG-0.21.md-a3b8][^pr-20916]. |
 | **v0.20.10** | prepare PR merged 2026-12-10 (pr-20915; tracking issue-20093, closed); main updated by pr-20925 | pr-20915.md | Patch release of release-0.20. The changelog has 58 entries[^CHANGELOG-CHANGELOG-0.20.md-a3b8][^pr-20915]. |
+| **v0.21.2** | prepare PR merged 2026-12-17 (pr-21335; tracking issue-20935, closed); main updated by pr-21337 | pr-21335.md | No action required. **Feature:** Helm `integrationWebhooks.objectSelector` (#21301). **Fixes:** `kueuectl list workload` without visibility access and JOB TYPE group; CapacityBuffer name truncation; PreemptionConfig reference change requeues; DQO redistribution order; classical preemption with same-queue plus cohort reclaim; `FailedToStart` on an invalid start (#21141); MultiKueue TAS `TopologyNotFound` (#21165); `SkipChildJobSuspension` no longer needed for `MultiKueueRayInTreeAutoscaling`; held ClusterQueues release borrowed quota; deleted Workloads not admissible (#21282); TAS balanced placement with multi-layer slices (#21266); elastic shrink releases unused slices (#20976); residual TAS Pod accounting on events (#21027)[^CHANGELOG-CHANGELOG-0.21.md-354e][^pr-21335]. |
+| **v0.20.11** | prepare PR merged 2026-12-17 (pr-21336; tracking issue-20936, closed); main updated by pr-21345 | pr-21336.md | The v0.21.2 fixes that release-0.20 has. Also the `SchedulerLongRequeueInterval` gate again, on release-0.20 only (#20919)[^CHANGELOG-CHANGELOG-0.20.md-354e][^pr-21336]. |
 
 [^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md] (CHANGELOG-0.18.md at kueue@8922c563e; v0.20.2 / v0.19.9 rows at kueue@3bbb8cce4; v0.20.3 / v0.19.10 rows at kueue@966f00d21). **Changelog oddity:** some v0.19.10 entries cite the main PR rather than the release-0.19 backport, for example #16630 (cold-start cache wait) and #17346 (Cohorts in the cache on every replica). Look up the backport when you need the release-0.19 commit. `main` and `website` were re-synced by pr-17261 / pr-17262 (and website pr-17263 / pr-17267). For v0.20.3 / v0.19.10, pr-17616 / pr-17615 updated `main`: the CHANGELOG, version parameters in the English and Chinese docs, and, for the latest minor, the Helm chart and installation examples.
 
@@ -592,3 +614,12 @@ A manual cherry-pick is also required whenever the bot's automated pick fails on
 [^pr-21370]: [PR #21370](https://github.com/kubernetes-sigs/kueue/pull/21370)
 [^go.mod]: [`go.mod`](https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/go.mod#L35)
 [^issue-1896]: [issue #1896](https://github.com/kubernetes-sigs/kueue/issues/1896)
+[^pr-20146]: [PR #20146](https://github.com/kubernetes-sigs/kueue/pull/20146)
+[^issue-20129]: [Issue #20129](https://github.com/kubernetes-sigs/kueue/issues/20129)
+[^hack-releasing-select_release_command.py-354e]: [`hack/releasing/select_release_command.py`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/releasing/select_release_command.py)
+[^pr-21209]: [PR #21209](https://github.com/kubernetes-sigs/kueue/pull/21209)
+[^.github-actions-report-result-action.yml-354e]: [`.github/actions/report-result/action.yml`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.github/actions/report-result/action.yml#L124)
+[^pr-21335]: [PR #21335](https://github.com/kubernetes-sigs/kueue/pull/21335)
+[^pr-21336]: [PR #21336](https://github.com/kubernetes-sigs/kueue/pull/21336)
+[^CHANGELOG-CHANGELOG-0.21.md-354e]: [`CHANGELOG/CHANGELOG-0.21.md` (v0.21.2)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.21.md)
+[^CHANGELOG-CHANGELOG-0.20.md-354e]: [`CHANGELOG/CHANGELOG-0.20.md` (v0.20.11)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.20.md)

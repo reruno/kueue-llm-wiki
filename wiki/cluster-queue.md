@@ -91,7 +91,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go
   - id: pkg-util-resourcegroups-effective.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:57:35Z" }
+  - id: pr-19570
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19570
+  - id: pr-21153
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21153
+  - id: pkg-cache-scheduler-clusterqueue.go-istasviolated-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L452-L460
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -178,8 +184,8 @@ The scheduler cache computes the `Active` condition in `clusterQueue.inactiveRea
 | `AdmissionCheckNotFound`, `AdmissionCheckInactive` | A referenced AdmissionCheck does not exist or is not `Active`. |
 | `MultipleMultiKueueAdmissionChecks` | More than one MultiKueue AdmissionCheck. |
 | `MultiKueueAdmissionCheckAppliedPerFlavor` | A MultiKueue AdmissionCheck has `onFlavors`. |
-| `MultiKueueWithProvisioningRequest` | MultiKueue and ProvisioningRequest checks on the same ClusterQueue. |
-| `TopologyNotFound` | A TAS flavor names a Topology that does not exist (TAS gate on). |
+| `MultiKueueWithProvisioningRequest` | MultiKueue and ProvisioningRequest checks on the same ClusterQueue. CapacityBuffer checks do not count for this rule[^pr-19570]. |
+| `TopologyNotFound` | A TAS flavor names a Topology that does not exist (TAS gate on). Since PR #21153, this applies also to a ClusterQueue with a MultiKueue AdmissionCheck: the Topology must exist on the manager cluster. Before, such a ClusterQueue showed `Ready` but admitted nothing[^pr-21153][^pkg-cache-scheduler-clusterqueue.go-istasviolated-354e]. |
 | `CohortCycleDetected` | The parent chain of the Cohort has a cycle. |
 | `Unknown` | The ClusterQueue is pending for another reason. |
 
@@ -316,3 +322,6 @@ The ClusterQueue, Cohort and LocalQueue reconcilers guarded `Status().Update` by
 [^pkg-controller-core-clusterqueue_controller.go]: [`pkg/controller/core/clusterqueue_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/clusterqueue_controller.go#L180-L188), and the mutating webhook marker with `verbs=create` in [`pkg/webhooks/clusterqueue_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/webhooks/clusterqueue_webhook.go#L66)
 [^pkg-util-dqo-effective.go]: [`pkg/util/dqo/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go#L51-L78)
 [^pkg-util-resourcegroups-effective.go]: [`pkg/util/resourcegroups/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go#L27-L35)
+[^pr-19570]: [PR #19570](https://github.com/kubernetes-sigs/kueue/pull/19570)
+[^pr-21153]: [PR #21153](https://github.com/kubernetes-sigs/kueue/pull/21153)
+[^pkg-cache-scheduler-clusterqueue.go-istasviolated-354e]: [`pkg/cache/scheduler/clusterqueue.go` (`isTASViolated`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L452-L460)

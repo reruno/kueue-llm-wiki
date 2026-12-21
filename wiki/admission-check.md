@@ -75,7 +75,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/provisioning/controller.go#L1006-L1023
   - id: pkg-controller-jobframework-reconciler.go-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L2596-L2611
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:11:59Z" }
+  - id: pr-19570
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19570
+  - id: pkg-cache-scheduler-clusterqueue.go-delayflavors-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -227,6 +231,12 @@ A `PodSetUpdate` cannot set scheduling gates. Thus the check sets the annotation
 
 `releaseCapacityBuffers` deletes the buffer of a PodSet when the count of non-terminated Pods of the PodSet is at least the assigned count. It also deletes a buffer whose PodSet or assignment is gone. Then `ungatePods` removes the gate from the Pods of each PodSet that has no buffer. Thus the capacity stays protected while the Pods are created. A JobSet with the `InOrder` startup policy keeps the buffer of its later replicated jobs until their Pods exist. Plain Pods exist before admission and cannot get a gate, so ungated Pods count too[^pkg-controller-admissionchecks-capacitybuffer-controller.go-release-a3b8]. The autoscaler refills a buffer whose capacity Pods use, so Kueue deletes the buffer and does not keep it for the Pods.
 
+### TAS assigns the topology after the check is `Ready` (pr-19570)
+
+With `CapacityBufferACC` and `TopologyAwareScheduling` on, TAS delays the topology assignment on each flavor that a CapacityBuffer check covers, as for ProvisioningRequest. The scheduler reserves quota with `DelayedTopologyRequest=Pending`. The second pass assigns the topology after the check is `Ready`[^pkg-cache-scheduler-clusterqueue.go-delayflavors-354e]. Before PR #19570, TAS tried to place the Pods at quota reservation. On a flavor without nodes, the Workload failed with "no topology domains" and the check never ran[^pr-19570].
+
+The ClusterQueue keeps CapacityBuffer checks in their own list. Thus a ClusterQueue with MultiKueue and CapacityBuffer checks does not get the `MultiKueueWithProvisioningRequest` reason[^pkg-cache-scheduler-clusterqueue.go-delayflavors-354e]. If the topology never fits after the check is `Ready`, the check goes to `Retry` after `timeoutSeconds` with "the topology was not assigned within <n>s after the check became Ready". Without `timeoutSeconds`, the Workload keeps its quota and buffers with no limit[^pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-a3b8][^pr-19570].
+
 ### A deleted config does not reset an admitted Workload (pr-19416)
 
 Before PR #19416, a deleted `CapacityBufferConfig` set each check that used it to `Pending`, also a `Ready` check of an admitted Workload. Kueue does not evict an admitted Workload for a `Pending` check. But the controller released buffers and ungated Pods only while the check was `Ready`. Thus a Workload that was still starting, for example an `InOrder` JobSet, kept its buffer, and its later Pods stayed gated until the config was created again. Now, for an admitted Workload with a `Ready` check, the controller releases the buffers before it looks up the config. A check of a Workload that is not admitted still goes back to `Pending`[^pr-19416][^pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-a3b8].
@@ -274,3 +284,5 @@ The PodTemplate comparison, the shared PodTemplate fixes and the buffer names ar
 [^pkg-workload-admissionchecks.go-0d9e]: [`pkg/workload/admissionchecks.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/admissionchecks.go#L36-L57)
 [^pkg-controller-admissionchecks-provisioning-controller.go-0d9e]: [`pkg/controller/admissionchecks/provisioning/controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/admissionchecks/provisioning/controller.go#L1006-L1023)
 [^pkg-controller-jobframework-reconciler.go-0d9e]: [`pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/reconciler.go#L2596-L2611)
+[^pr-19570]: [PR #19570](https://github.com/kubernetes-sigs/kueue/pull/19570)
+[^pkg-cache-scheduler-clusterqueue.go-delayflavors-354e]: [`pkg/cache/scheduler/clusterqueue.go` (`capacityBufferAdmissionChecks`, `flavorsWithProvReqAdmissionCheck`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go)

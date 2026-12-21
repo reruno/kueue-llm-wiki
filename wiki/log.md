@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 3/9)
+
+Sources used: pr-20416, issue-20415, pr-21412, pr-21413, pr-15219, pr-17515, pr-21178, pr-19570, pr-21153, pr-20675, issue-20340, issue-20396, pr-20146, issue-20129, pr-21209, pr-21335, pr-21336, pr-21337, pr-21345, issue-20935, issue-20936. Code checked at kueue@354e0027e. The other files of this part are open PRs and proposals (for example the release coordinator series pr-21210 to pr-21214, and many TAS PRs), closed PRs that did not merge, test, CI and fixture cleanups (for example pr-16893, pr-16996, pr-20205, pr-20606, pr-20974, pr-20777, pr-20818), small performance or refactor changes (pr-20519, pr-21196, pr-21280, pr-21281), open release tracking issues, and merged PRs that the wiki already covers (pr-13956, pr-15111, pr-16468, pr-18503, pr-20699, pr-20716, pr-20740, pr-21157, pr-14089, pr-20963, pr-21010).
+
+- [topology-aware-scheduling](topology-aware-scheduling.md): New sections: `TopologyPlacementFailed` when quota fits and no preemption target exists (pr-20416, with the `BlockedPreemptionReason` logic and a note that the PR names a helper that the code does not have); a fully reclaimable PodSet releases its topology (pr-15219); node replacement keeps a PodSet group in one domain (pr-17515); balanced placement rounds the inner slice layers (pr-21178); TAS waits for CapacityBuffer checks (pr-19570); MultiKueue ClusterQueues need the Topology on the manager (pr-21153). Added the `orderedgroups` grouping order (pr-20675).
+- [topology-aware-scheduling](topology-aware-scheduling.md): New known limitations: Pods created while TAS was off never start (issue-20340, pr-20756 proposes a fix), and elastic jobs that start at zero replicas ignore the topology (issue-20396, pr-20397 proposes a fix).
+- [admission-check](admission-check.md): New CapacityBuffer section on the delayed TAS assignment, the separate check list, and the topology timeout (pr-19570).
+- [cluster-queue](cluster-queue.md): `TopologyNotFound` now applies to MultiKueue ClusterQueues (pr-21153). CapacityBuffer checks do not count for `MultiKueueWithProvisioningRequest` (pr-19570).
+- [unadmitted-workloads-observability](unadmitted-workloads-observability.md): `TopologyPlacementFailed` versus `WaitingForQuota` without a preemption target (pr-20416).
+- [release-process](release-process.md): ChatOps commands run in comment order through `select_release_command.py`, with a note where the PR text and the code differ on the seed of old commands (pr-20146, issue-20129). `release-result` markers in `report-result` (pr-21209). Release table rows for v0.21.2 and v0.20.11.
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 2/9)
 
 Sources used: pr-21186, pr-21185, pr-21089, pr-21449, pr-12587, pr-9721, pr-12011, pr-21172, pr-21198, pr-21049, pr-21050, pr-21142, pr-21169, pr-20946, pr-21041, pr-21097, pr-21047, pr-21421. Code checked at kueue@354e0027e. The other files of this part are KEP PRs (proposals), open feature requests, issues closed as not planned, closed PRs that did not merge, dependency bumps, README and OWNERS-only changes, and merged PRs that the wiki already covers (for example pr-18125, pr-18232, pr-18277, pr-18407, pr-19181, pr-19738, pr-20212, pr-20670, pr-11141, pr-11207, pr-11305, pr-12778, pr-13469, pr-13749, pr-16235, pr-18111, pr-18666).

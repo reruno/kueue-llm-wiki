@@ -553,7 +553,63 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-17T09:44:59Z" }
+  - id: pr-20675
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20675
+  - id: pr-20416
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20416
+  - id: issue-20415
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20415
+  - id: pr-21412
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21412
+  - id: pr-21413
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21413
+  - id: pkg-scheduler-flavorassigner-flavorassigner.go-assigntopology-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/flavorassigner.go#L606-L663
+  - id: pkg-scheduler-assignment-was-was_planner.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/assignment/was/was_planner.go#L121-L148
+  - id: pkg-scheduler-scheduler.go-blockpreempt-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L668-L693
+  - id: pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463
+  - id: pr-15219
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15219
+  - id: pkg-workload-workload.go-tasusage-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/workload.go#L649-L670
+  - id: pr-17515
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17515
+  - id: pkg-cache-scheduler-tas_flavor_snapshot.go-groupanchor-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_flavor_snapshot.go#L1271-L1300
+  - id: pkg-cache-scheduler-tas_flavor_snapshot.go-requiredreplacement-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_flavor_snapshot.go#L1616-L1671
+  - id: pkg-cache-scheduler-tas_flavor_snapshot.go-findreplacement-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_flavor_snapshot.go#L1404-L1423
+  - id: pr-21178
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21178
+  - id: pkg-cache-scheduler-tas_balanced_placement.go-prune-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_balanced_placement.go#L401-L422
+  - id: CHANGELOG-CHANGELOG-0.21.md-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.21.md
+  - id: CHANGELOG-CHANGELOG-0.20.md-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.20.md
+  - id: pr-19570
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19570
+  - id: pkg-cache-scheduler-clusterqueue.go-capacitybuffer-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L505-L521
+  - id: pkg-cache-scheduler-clusterqueue.go-delayflavors-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L966-L984
+  - id: pr-21153
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21153
+  - id: pkg-cache-scheduler-clusterqueue.go-istasviolated-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L452-L460
+  - id: issue-20340
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20340
+  - id: pkg-podset-podset.go-fromassignment-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/podset/podset.go#L74-L82
+  - id: pkg-controller-jobs-pod-pod_controller.go-prepare-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L1988-L1995
+  - id: issue-20396
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20396
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
 ---
 
@@ -1209,6 +1265,71 @@ Now `findGroupAssignments` checks the group size before all placement paths (nod
 
 `ValidatePodSetGroupingTopology` rejects groups that do not have exactly two PodSets.[^pkg-controller-jobframework-tas-tas_validation.go-grouping] The issue reports that only the JobSet, MPIJob, LeaderWorkerSet, DisaggregatedSet and Ray webhooks call it. The Pod, TrainJob, Kubeflow job and AppWrapper paths, the Workload webhook and the CRD do not check the group size. PR #21157 adds no webhook check. Thus such a Workload is accepted and stays pending with the placement failure.[^issue-21120][^pr-21157]
 
+PodSet groups are built with `orderedgroups.OrderedGroups` in `groupByPodSetGroup`. The order of the groups is the order in which their first PodSet appears. The order of the requests in a group is the request order. `OrderedGroups.Len()` gives the number of groups, so placement knows if more groups follow on the same flavor (`laterGroups`). PR #20675 made this change as a cleanup. The behavior did not change[^pr-20675].
+
+## `TopologyPlacementFailed` when quota fits and no preemption target exists (pr-20416, fixes issue-20415)
+
+A Workload can have enough unused quota and still have no TAS placement on the current nodes. Before [PR #20416](https://github.com/kubernetes-sigs/kueue/pull/20416), if the preemption search then found no target, the `QuotaReserved=False` reason was `WaitingForQuota`. The condition message described a topology failure. Thus a status reader could not tell "needs more quota" from "needs other placement"[^issue-20415].
+
+The code on main works like this:
+
+1. The planner records a cause on the `Assignment` with `RecordPreemptionReason`. It keeps the most severe cause. The native flavor assigner (`AssignTopology`) records `TopologyPlacementFailed` when the assignment mode is `Fit` and the TAS placement fails. Then it moves the failed PodSet to `Preempt`. The WAS planner does the same in `simulateWorkloadPlacement`, but not for a Workload with unhealthy nodes[^pkg-scheduler-flavorassigner-flavorassigner.go-assigntopology-354e][^pkg-scheduler-assignment-was-was_planner.go-354e].
+2. In `blockPreempt`, if the entry has no preemption targets, the requeue reason is `PreemptionNoCandidates`. The quota-reserved reason comes from `Assignment.BlockedPreemptionReason`[^pkg-scheduler-scheduler.go-blockpreempt-354e].
+3. `BlockedPreemptionReason` returns `WaitingForQuota` if no cause was recorded. It also returns `WaitingForQuota` if the Workload has no quota reservation and `cq.Fits` on the quota usage only gives `FitsCheckNoQuota`. This covers quota that earlier entries of the same cycle took, and quota that victims still hold. In the other cases, it returns the recorded cause, for example `TopologyPlacementFailed`[^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e].
+4. With `KueueDRADeviceFeasibility` on and a Workload that uses devices, the reason goes back to `WaitingForQuota` when the quota fits but only the device check fails[^pkg-scheduler-scheduler.go-blockpreempt-354e].
+
+A Workload that waits for eligible victims still reports `WaitingForPreemptedWorkloads`. With `UnadmittedWorkloadsObservability` off, the reason stays the generic `Pending`, with the topology message[^pr-20416]. Backports: [PR #21412](https://github.com/kubernetes-sigs/kueue/pull/21412) (release-0.21) and [PR #21413](https://github.com/kubernetes-sigs/kueue/pull/21413) (release-0.20)[^pr-21412][^pr-21413].
+
+Note: the PR text names a helper `Assignment.HasTopologyPlacementFailure()`. The code at kueue@354e0027e has no such function. It uses `RecordPreemptionReason` and `BlockedPreemptionReason`[^pr-20416][^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e].
+
+## A fully reclaimable PodSet releases its topology domains (pr-15219)
+
+In a multi-PodSet Workload, for example a JobSet, one PodSet can finish while the others still run. Kueue already released the quota of the finished PodSet through `status.reclaimablePods`. Before [PR #15219](https://github.com/kubernetes-sigs/kueue/pull/15219), TAS still counted its topology domains as used[^pr-15219].
+
+Now `workload.Info.TASUsage` skips a PodSet whose count is 0 after the reclaimable Pods are removed. This applies only when the `ReclaimablePods` gate is on (Beta, on by default since 0.15). With the gate off, each PodSet with a topology request counts as before[^pkg-workload-workload.go-tasusage-354e][^pr-15219].
+
+## Node replacement keeps a PodSet group in one domain (pr-17515, fixes issue-6957)
+
+The failed-node second pass looks for a replacement for each PodSet separately. Before [PR #17515](https://github.com/kubernetes-sigs/kueue/pull/17515), a PodSet group lost its required domain. Example: the leader of a LeaderWorkerSet ran only on the failed node. Its remaining assignment was empty, so no domain was required. The leader could then move to another rack, away from its workers. The Workload stayed `Admitted`[^pr-17515].
+
+Now the replacement reads a group anchor:
+
+- `groupDomainsOnHealthyNodes` returns the domains that the other PodSets of the same group keep after Kueue removes all `status.unhealthyNodes`. It reads the PodSets from the Workload, because a PodSet with no Pod on the failed node is not a request of the second pass[^pkg-cache-scheduler-tas_flavor_snapshot.go-groupanchor-354e].
+- `requiredReplacementDomain` uses the anchor when the PodSet itself has no domain left. It returns no required domain only when the PodSet and the rest of the group both have no domain left[^pkg-cache-scheduler-tas_flavor_snapshot.go-requiredreplacement-354e].
+- `findReplacementAssignment` fails with "cannot replace the node: required topology domain of the remaining assignment cannot be determined" when the request is required, the PodSet or its group still has domains, and no domain can be found[^pkg-cache-scheduler-tas_flavor_snapshot.go-findreplacement-354e].
+
+The PR says that, when the group domain has no room for the replacement, the Workload is now evicted with `NodeFailures` (with `TASFailedNodeReplacementFailFast`) and not moved to another domain. It also says that a group whose Pods all ran on the failed node is placed again together, also for preferred requests. PodSets without a group do not change[^pr-17515].
+
+## Balanced placement rounds the inner slice layers (pr-21178)
+
+With `TASBalancedPlacement`, a PodSet with a preferred topology and multi-layer slice constraints could get an assignment with fewer Pods than its count, and no failure reason. `pruneDomainsBelowThreshold` computed the counts again through `fillInCountsHelper` with a nil `sliceSizeAtLevel`. Thus a rack seemed large enough for the full PodSet, but the descent, which respects the inner layers, could not place all Pods[^pr-21178].
+
+Now `pruneDomainsBelowThreshold` passes `sliceSizeAtLevel`, as `fillInCounts` does. The children are rounded down to the inner slice sizes[^pkg-cache-scheduler-tas_balanced_placement.go-prune-354e]. The PR example: rack r1 with two 3-CPU nodes, rack r2 with one 2-CPU node, and 6 one-CPU Pods with slice layers rack/2 and hostname/2. Before, the result was an empty assignment. After, it is n1=2, n2=2, n3=2. The fix is in v0.21.2 (#21266) and v0.20.11 (#21267)[^CHANGELOG-CHANGELOG-0.21.md-354e][^CHANGELOG-CHANGELOG-0.20.md-354e].
+
+## TAS waits for CapacityBuffer checks before it assigns the topology (pr-19570)
+
+TAS delays the topology assignment on a flavor that an AdmissionCheck covers when that check provisions capacity. The scheduler reserves quota with `DelayedTopologyRequest=Pending` and assigns the topology in the second pass, after the check is `Ready`. Before [PR #19570](https://github.com/kubernetes-sigs/kueue/pull/19570), only ProvisioningRequest checks caused this delay. With a CapacityBuffer check, TAS tried to place the Pods on the existing nodes at quota reservation. On a flavor with no nodes, the Workload failed with "no topology domains" and the check never ran[^pr-19570].
+
+Now `flavorsWithProvReqAdmissionCheck` also adds the flavors of CapacityBuffer checks when both `CapacityBufferACC` (Alpha, off, since 0.21) and `TopologyAwareScheduling` are on. The ClusterQueue keeps CapacityBuffer checks in a separate list (`capacityBufferAdmissionChecks`). Thus the rule that makes a ClusterQueue inactive with MultiKueue plus ProvisioningRequest does not apply to CapacityBuffer[^pkg-cache-scheduler-clusterqueue.go-capacitybuffer-354e][^pkg-cache-scheduler-clusterqueue.go-delayflavors-354e]. The CapacityBuffer controller uses `timeoutSeconds` also for the wait for the topology after the check is `Ready`. See [admission-check](admission-check.md).
+
+## MultiKueue ClusterQueues need the Topology on the manager (pr-21153, fixes issue-21152)
+
+A ClusterQueue with a MultiKueue AdmissionCheck and a TAS flavor whose Topology is missing on the manager reported `Active=True` with reason `Ready`. But the scheduler skipped the ClusterQueue in each snapshot (`TASUsageNotSynced`), so its Workloads stayed pending[^pr-21153].
+
+Now `isTASViolated` has no MultiKueue exception. It returns true when TAS is on, the ClusterQueue has TAS flavors, and the TAS cache is not initialized. Thus such a ClusterQueue reports `TopologyNotFound` and becomes active when the Topology exists[^pkg-cache-scheduler-clusterqueue.go-istasviolated-354e]. The fix is in v0.21.2 (#21165) and v0.20.11 (#21166)[^CHANGELOG-CHANGELOG-0.21.md-354e][^CHANGELOG-CHANGELOG-0.20.md-354e].
+
+## Known limitation: Pods created while TAS was off never start (issue-20340)
+
+The Pod webhook adds the `kueue.x-k8s.io/topology` scheduling gate only when the `TopologyAwareScheduling` gate is on. When TAS admits the Workload later, `podset.FromAssignment` adds the topology gate to the `PodSetInfo` for each PodSet with a `TopologyAssignment`[^pkg-podset-podset.go-fromassignment-354e]. The Pod integration then merges this info into the existing Pod (`prepare`). `prepare` removes only the CapacityBuffer gate, because Kubernetes forbids a new scheduling gate on an existing Pod[^pkg-controller-jobs-pod-pod_controller.go-prepare-354e]. The API server rejects the update with `only deletion is allowed, but found new scheduling gate 'kueue.x-k8s.io/topology'`[^issue-20340].
+
+The Pod stays `SchedulingGated` and the Workload keeps its quota. With `waitForPodsReady`, Kueue evicts it with `PodsReadyTimeout`, admits it again, and the patch fails again. The reporter saw this in production when Pods were created during a rolling restart, while an old replica with TAS off served the webhook. Jobs are not affected, because their Pods come from the updated template. Work-around: delete such Pods, so that their owner creates them again with both gates[^issue-20340]. [PR #20756](https://github.com/kubernetes-sigs/kueue/pull/20756) proposes a fix.
+
+## Known limitation: elastic jobs that start at zero replicas ignore the topology (issue-20396)
+
+With `ElasticJobsViaWorkloadSlicesWithTAS`, TAS skips a PodSet with count 0. Thus the first slice of such a job has no `TopologyAssignment`. `podset.FromAssignment` then adds no topology gate to the template[^pkg-podset-podset.go-fromassignment-354e]. On a scale-up, Kueue admits a replacement slice with a real assignment, but it does not inject PodSet info into a running job again. The new Pods have no topology gate, so the topology ungater does not place them. kube-scheduler puts them anywhere in the flavor[^issue-20396].
+
+The TAS accounting follows the assignment while the Pods run elsewhere. Another TAS Workload can then be pinned to a node that is really full, and stay `Pending`. A job that starts at count 1 works. Typical cases are RayJob or RayCluster worker groups with `minReplicas: 0`[^issue-20396]. [PR #20397](https://github.com/kubernetes-sigs/kueue/pull/20397) proposes a fix.
+
 ## Related pages
 
 - [dra](dra.md) — per-node device feasibility runs inside TAS.
@@ -1404,3 +1525,31 @@ Now `findGroupAssignments` checks the group size before all placement paths (nod
 [^pkg-controller-tas-node_controller.go-health-a3b8]: [`pkg/controller/tas/node_controller.go` (`getWorkloadStatus`, `checkPodsOnNode`)](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/tas/node_controller.go#L385-L483)
 [^CHANGELOG-CHANGELOG-0.20.md-a3b8]: [`CHANGELOG/CHANGELOG-0.20.md` at a3b839e52](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.19.md-a3b8]: [`CHANGELOG/CHANGELOG-0.19.md` at a3b839e52](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md)
+[^pr-20675]: [PR #20675](https://github.com/kubernetes-sigs/kueue/pull/20675)
+[^pr-20416]: [PR #20416](https://github.com/kubernetes-sigs/kueue/pull/20416)
+[^issue-20415]: [Issue #20415](https://github.com/kubernetes-sigs/kueue/issues/20415)
+[^pr-21412]: [PR #21412](https://github.com/kubernetes-sigs/kueue/pull/21412)
+[^pr-21413]: [PR #21413](https://github.com/kubernetes-sigs/kueue/pull/21413)
+[^pkg-scheduler-flavorassigner-flavorassigner.go-assigntopology-354e]: [`pkg/scheduler/flavorassigner/flavorassigner.go` (`AssignTopology`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/flavorassigner.go#L606-L663)
+[^pkg-scheduler-assignment-was-was_planner.go-354e]: [`pkg/scheduler/assignment/was/was_planner.go` (`simulateWorkloadPlacement`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/assignment/was/was_planner.go#L121-L148)
+[^pkg-scheduler-scheduler.go-blockpreempt-354e]: [`pkg/scheduler/scheduler.go` (`blockPreempt`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L668-L693)
+[^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e]: [`pkg/scheduler/flavorassigner/assignment.go` (`RecordPreemptionReason`, `BlockedPreemptionReason`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463)
+[^pr-15219]: [PR #15219](https://github.com/kubernetes-sigs/kueue/pull/15219)
+[^pkg-workload-workload.go-tasusage-354e]: [`pkg/workload/workload.go` (`TASUsage`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/workload.go#L649-L670)
+[^pr-17515]: [PR #17515](https://github.com/kubernetes-sigs/kueue/pull/17515)
+[^pkg-cache-scheduler-tas_flavor_snapshot.go-groupanchor-354e]: [`pkg/cache/scheduler/tas_flavor_snapshot.go` (`groupDomainsOnHealthyNodes`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_flavor_snapshot.go#L1271-L1300)
+[^pkg-cache-scheduler-tas_flavor_snapshot.go-requiredreplacement-354e]: [`pkg/cache/scheduler/tas_flavor_snapshot.go` (`requiredReplacementDomain`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_flavor_snapshot.go#L1616-L1671)
+[^pkg-cache-scheduler-tas_flavor_snapshot.go-findreplacement-354e]: [`pkg/cache/scheduler/tas_flavor_snapshot.go` (`findReplacementAssignment`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_flavor_snapshot.go#L1404-L1423)
+[^pr-21178]: [PR #21178](https://github.com/kubernetes-sigs/kueue/pull/21178)
+[^pkg-cache-scheduler-tas_balanced_placement.go-prune-354e]: [`pkg/cache/scheduler/tas_balanced_placement.go` (`pruneDomainsBelowThreshold`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/tas_balanced_placement.go#L401-L422)
+[^CHANGELOG-CHANGELOG-0.21.md-354e]: [`CHANGELOG/CHANGELOG-0.21.md` (v0.21.2)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.21.md)
+[^CHANGELOG-CHANGELOG-0.20.md-354e]: [`CHANGELOG/CHANGELOG-0.20.md` (v0.20.11)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/CHANGELOG/CHANGELOG-0.20.md)
+[^pr-19570]: [PR #19570](https://github.com/kubernetes-sigs/kueue/pull/19570)
+[^pkg-cache-scheduler-clusterqueue.go-capacitybuffer-354e]: [`pkg/cache/scheduler/clusterqueue.go` (`capacityBufferAdmissionChecks`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L505-L521)
+[^pkg-cache-scheduler-clusterqueue.go-delayflavors-354e]: [`pkg/cache/scheduler/clusterqueue.go` (`flavorsWithProvReqAdmissionCheck`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L966-L984)
+[^pr-21153]: [PR #21153](https://github.com/kubernetes-sigs/kueue/pull/21153)
+[^pkg-cache-scheduler-clusterqueue.go-istasviolated-354e]: [`pkg/cache/scheduler/clusterqueue.go` (`isTASViolated`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L452-L460)
+[^issue-20340]: [Issue #20340](https://github.com/kubernetes-sigs/kueue/issues/20340)
+[^pkg-podset-podset.go-fromassignment-354e]: [`pkg/podset/podset.go` (`FromAssignment`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/podset/podset.go#L74-L82)
+[^pkg-controller-jobs-pod-pod_controller.go-prepare-354e]: [`pkg/controller/jobs/pod/pod_controller.go` (`prepare`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L1988-L1995)
+[^issue-20396]: [Issue #20396](https://github.com/kubernetes-sigs/kueue/issues/20396)

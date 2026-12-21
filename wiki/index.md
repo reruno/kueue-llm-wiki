@@ -48,7 +48,7 @@ license: Apache-2.0
 
 ## Advanced scheduling
 
-* [Topology-Aware Scheduling (TAS)](topology-aware-scheduling.md) - Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash. Elastic from-zero leader panic fixed; non-TAS Pod resource drop requeues; shallow PodSet template copy; bound Pods on recovered nodes, snapshot-stable reservation index (backported to 0.21/0.20), bound Pods indexed directly by Workload, elastic ungater fix.
+* [Topology-Aware Scheduling (TAS)](topology-aware-scheduling.md) - Pack pods within a topology domain (rack/block/zone) to reduce cross-node latency; NotReady nodes are failed immediately without pod-termination mode, fixed-time gate removed; spreading groups are part of the scheduling hash. Elastic from-zero leader panic fixed; non-TAS Pod resource drop requeues; shallow PodSet template copy; bound Pods on recovered nodes, snapshot-stable reservation index (backported to 0.21/0.20), bound Pods indexed directly by Workload, elastic ungater fix. `TopologyPlacementFailed` when quota fits without preemption targets; reclaimable PodSets release topology; group-aware node replacement; CapacityBuffer delay; MultiKueue needs the manager Topology; known limits for Pods created with TAS off and zero-replica elastic jobs.
 * [MultiKueue](multikueue.md) - Dispatch Workloads across multiple worker clusters from a manager cluster; resync on watch reconnect, local status reset on requeue, no nomination while evicting, `managedBy` defaulted for jobs created in a held LocalQueue, open churn/shared-Job gaps. Terminal RayJob status through replaced slices; deferred cleanup when a shared-worker cluster entry disconnects. `Active` condition updates when a ClusterProfile is deleted.
 * [MultiKueue Orchestrated Preemption](multikueue-orchestrated-preemption.md) - **[Beta]** Serialize preemption across MultiKueue worker clusters to avoid unnecessary disruptions; a missing gate state means closed.
 * [Dynamic Resource Allocation (DRA)](dra.md) - **[Beta; some sub-gates Alpha]** ConsumableCapacity Beta in v0.21; Quota management for DRA-based devices (docs corrections: constraints/config/adminAccess accepted, path separation) (GPUs via ResourceClaimTemplates or extended resources); CEL device check searches across requests, `firstAvailable` Beta in v0.21; device-feasibility preemption release, per-resource extended-resource decisions; recreated ResourceClaimTemplate requeues pending Workloads.
@@ -91,7 +91,7 @@ license: Apache-2.0
 
 ## Lifecycle and performance
 
-* [Release process](release-process.md) - Release cycle and timelines, branching, versioning, release table (v0.20.2 / v0.19.9 and earlier; v0.19.16, v0.20.9 and v0.21.0 rows), ChatOps release automation.
+* [Release process](release-process.md) - Release cycle and timelines, branching, versioning, release table (v0.20.2 / v0.19.9 and earlier; v0.19.16, v0.20.9 and v0.21.0 rows; v0.21.2 and v0.20.11 rows), ChatOps release automation (commands run in comment order, result markers).
 * [Performance and scale](performance-and-scale.md) - Scalability benchmarks and known bottlenecks.
 
 ## Developer workflow

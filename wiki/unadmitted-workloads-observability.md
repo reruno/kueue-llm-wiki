@@ -60,7 +60,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1770
   - id: apis-kueue-v1beta2-workload_types.go-L1205
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1205
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:08:18Z" }
+  - id: pr-20416
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20416
+  - id: pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -82,6 +86,8 @@ Precedence, strongest first (KEP README, `workload_types.go`):
 1. **Workload-wide** (evaluated before any flavor): `Deactivated`, `OnHold` (quota intentionally released, e.g. StatefulSet scale-to-zero), `Misconfigured` (missing LocalQueue/ClusterQueue, invalid namespace selector, admissibility validation failure such as LimitRange violations), `NoMatchingFlavor`, `Suspended` (queue inactive or stop policy), `AdmissionGated` (see [admission-gated-by-annotation](admission-gated-by-annotation.md)), `WaitingForPodsReady` (blockAdmission, see [wait-for-pods-ready](wait-for-pods-ready.md)).
 2. **Nominated flavor**: `ExceedsMaxQuota`, `WaitingForQuota`, `TopologyPlacementFailed` (TAS only), `WaitingForPreemptedWorkloads`, and since v0.21.0 `UnrecordableResourceUsage` (pr-17195: a PodSet total that fits quota but cannot be stored in `resourceUsage`, see [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety)). With several PodSet groups the most severe reason among the evaluated groups wins. The flavor assigner's severity order, least to most severe: `SchedulingSimulationFailed` < `TopologyPlacementFailed` < `WaitingForQuota` < `ExceedsMaxQuota` < `UnrecordableResourceUsage` < `NoMatchingFlavor`[^pkg-scheduler-flavorassigner-flavorassigner.go].
 3. **`PendingEvaluation`**: active in the queue, not yet evaluated by the scheduler.
+
+`TopologyPlacementFailed` versus `WaitingForQuota` when there is no preemption target: since PR #20416, a TAS Workload whose quota fits, but whose topology placement fails, reports `TopologyPlacementFailed`. Before, it reported `WaitingForQuota`. `Assignment.BlockedPreemptionReason` still returns `WaitingForQuota` when the quota does not fit, also when earlier entries of the cycle or preemption victims hold that quota[^pr-20416][^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e]. See [topology-aware-scheduling](topology-aware-scheduling.md).
 
 The tier list above comes from the KEP. The workload controller code uses a different order: `Deactivated`, `OnHold`, the queue blockers (`Misconfigured` or `Suspended` for a missing or inactive LocalQueue or ClusterQueue), the namespace selector and admissibility checks (`Misconfigured`), `AdmissionGated`, the equivalence-hash bypass, and then the kept scheduler reasons. The controller does not set `NoMatchingFlavor`. The scheduler sets it[^pkg-controller-core-workload_controller.go-L2864].
 
@@ -160,3 +166,5 @@ issue-11843 asked for one; it was closed in favour of this feature's `kueue_unad
 [^pkg-controller-core-workload_controller.go-L2864]: [`pkg/controller/core/workload_controller.go#L2864`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L2864)
 [^pkg-controller-core-workload_controller.go-L1770]: [`pkg/controller/core/workload_controller.go#L1770`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1770)
 [^apis-kueue-v1beta2-workload_types.go-L1205]: [`apis/kueue/v1beta2/workload_types.go#L1205`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1205)
+[^pr-20416]: [PR #20416](https://github.com/kubernetes-sigs/kueue/pull/20416)
+[^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e]: [`pkg/scheduler/flavorassigner/assignment.go` (`BlockedPreemptionReason`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463)
