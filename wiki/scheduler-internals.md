@@ -238,6 +238,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21405
   - id: pkg-scheduler-scheduler.go-requeueevents-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1578-L1613
+  - id: pkg-util-wait-backoff.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/wait/backoff.go#L60-L127
+  - id: pr-9697
+    resource: https://github.com/kubernetes-sigs/kueue/pull/9697
+  - id: pkg-scheduler-scheduler.go-eventf-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1337-L1714
+  - id: pkg-workload-evict.go-eventf-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/evict.go#L375
+  - id: pr-21481
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21481
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
@@ -247,6 +257,8 @@ x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ## The scheduling cycle
 
 The Kueue scheduler is one goroutine. `Scheduler.Start` starts it with `wait.UntilWithBackoff`, and each call of `Scheduler.schedule` is one cycle. The `schedulingCycle` counter numbers the cycles for the logs.[^pkg-scheduler-scheduler.go]
+
+`schedule` returns a `SpeedSignal`. `KeepGoing` starts the next cycle at once and resets the backoff. `SlowDown` starts an exponential backoff (factor 2) from `initialBackoff` (1 ms) up to `maxBackoff` (10 ms). The doc comment of `UntilWithBackoff` still says "1ms to 100ms", but the code uses 10 ms.[^pkg-util-wait-backoff.go-354e] History: PR #9697 (fixes issue #9716) lowered the cap from 100 ms to 10 ms. On a busy cluster, finished Workloads can cause requeue events each second. With a 100 ms cap, the scheduler could sleep for up to 10% of the time between these events. The PR measured 8% to 13% larger integration-test logs with the new cap.[^pr-9697]
 
 This section follows one cycle through the code at commit `a3b839e5`. The phases 1 to 5 below match the numbered comments in `schedule`. Phase 6 is the `admit` part of comment 5, and phase 7 is comment 6.
 
@@ -396,6 +408,8 @@ After the loop, `finishEntry` ([`pkg/scheduler/scheduler.go:493`](https://github
 5. For a `notNominated`, `skipped` or `preemptionGated` entry, it writes `QuotaReserved=False` with the reason and message, updates `resourceRequests`, and records a Warning event with the same reason. A `preemptionGated` entry also gets the `BlockedOnPreemptionGates` condition.
 
 Both Warning events (`SecondPassFailed` and the event with the condition reason) pass the truncated message as an argument to the fixed format `"%s"`. Before PR #21405, the message itself was the format string, so a literal `%s` in it showed as `%!s(MISSING)` in the event.[^pkg-scheduler-scheduler.go-requeueevents-354e][^pr-21405]
+
+Known limitation: other `Eventf` calls on main still use a dynamic message as the format string, with no arguments. In `scheduler.go` these are the `ZeroCountFlavorFallback`, `QuotaReserved` and `Replaced` (old WorkloadSlice) events[^pkg-scheduler-scheduler.go-eventf-354e]. In `workload/evict.go`, the eviction event of `reportEvictedWorkload` does the same[^pkg-workload-evict.go-eventf-354e]. A `%` in such a message (for example in an object name or a flavor message) is misformatted. PR #21481 proposes a fix with the fixed format `"%s"`[^pr-21481].
 
 Requeue reasons that the scheduler sets: `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `PendingPreemption`, `PreemptionFailed`, `PendingMigration`, `NamespaceMismatch`, `FailedAfterNomination`, `SnapshotFailed`, `DeferredMidCycle`, and the generic reason `""` ([`pkg/cache/queue/cluster_queue.go:58`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L58-L72)).
 
@@ -758,6 +772,11 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^pr-17962]: [PR #17962](https://github.com/kubernetes-sigs/kueue/pull/17962)
 [^pr-18750]: [PR #18750](https://github.com/kubernetes-sigs/kueue/pull/18750)
 [^pr-21405]: [PR #21405](https://github.com/kubernetes-sigs/kueue/pull/21405)
+[^pkg-util-wait-backoff.go-354e]: [`pkg/util/wait/backoff.go#L60-L127`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/wait/backoff.go#L60-L127)
+[^pr-9697]: [PR #9697](https://github.com/kubernetes-sigs/kueue/pull/9697)
+[^pkg-scheduler-scheduler.go-eventf-354e]: [`pkg/scheduler/scheduler.go#L1337-L1714`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1337-L1714)
+[^pkg-workload-evict.go-eventf-354e]: [`pkg/workload/evict.go#L375`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/evict.go#L375)
+[^pr-21481]: [PR #21481](https://github.com/kubernetes-sigs/kueue/pull/21481)
 [^pkg-scheduler-scheduler.go-requeueevents-354e]: [`pkg/scheduler/scheduler.go` L1578-L1613](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1578-L1613)
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
 [^pr-19167]: [PR #19167](https://github.com/kubernetes-sigs/kueue/pull/19167)

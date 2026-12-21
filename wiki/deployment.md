@@ -42,6 +42,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/README.md#L328
   - id: pr-21301
     resource: https://github.com/kubernetes-sigs/kueue/pull/21301
+  - id: pr-21488
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21488
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -112,7 +114,7 @@ The chart is `charts/kueue`. `Chart.yaml` has the chart version (`APP_VERSION`) 
 | `controllerManager.podDisruptionBudget.enabled` | `false` | Adds a PodDisruptionBudget with `minAvailable: 1`. |
 | `enableCertManager`, `certManager.issuerRef` | `false`, `{}` | Use cert-manager for certificates (see below). |
 | `enablePrometheus`, `metrics.prometheusNamespace`, `metrics.serviceMonitor.tlsConfig` | `false`, `monitoring`, `{}` | Add the `ServiceMonitor` and its Role. |
-| `metrics.serviceMonitor.authorization` | `{}` | An `authorization` block for the ServiceMonitor endpoint, for example `type: Bearer` and `credentials: {name, key}` of a Secret in the release namespace. When set, the chart renders `authorization` and omits `bearerTokenFile`. When empty, the endpoint keeps `bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token`.[^charts-kueue-templates-prometheus-monitor.yaml-354e] Use it when Prometheus sets `arbitraryFSAccessThroughSMs.deny: true`, because the Prometheus Operator then rejects a ServiceMonitor with `bearerTokenFile`.[^issue-21339] Added by [PR #21411](https://github.com/kubernetes-sigs/kueue/pull/21411). |
+| `metrics.serviceMonitor.authorization` | `{}` | An `authorization` block for the ServiceMonitor endpoint, for example `type: Bearer` and `credentials: {name, key}` of a Secret in the release namespace. When set, the chart renders `authorization` and omits `bearerTokenFile`. When empty, the endpoint keeps `bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token`.[^charts-kueue-templates-prometheus-monitor.yaml-354e] Use it when Prometheus sets `arbitraryFSAccessThroughSMs.deny: true`, because the Prometheus Operator then rejects a ServiceMonitor with `bearerTokenFile`.[^issue-21339] Added by [PR #21411](https://github.com/kubernetes-sigs/kueue/pull/21411). PR #21488 backported it to the release-0.21 chart.[^pr-21488] |
 | `enableVisibilityAPF` | `false` | Add the visibility FlowSchema and PriorityLevelConfiguration. |
 | `enableVisibilityAuthReaderRoleBinding` | `true` | Create the RoleBinding in `kube-system`. Set `false` when a GitOps project cannot write to `kube-system`, and create it out of band. |
 | `enableMutatingAdmissionPolicy` | `false` | Install the MutatingAdmissionPolicy that clears `nominatedClusterNames` (Kubernetes 1.36+). |
@@ -188,3 +190,4 @@ The visibility API is an aggregated API server inside the manager. It starts whe
 [^config-components-visibility]: [`config/components/visibility`](https://github.com/kubernetes-sigs/kueue/tree/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/components/visibility)
 [^hack-processing-plan.yaml]: [`hack/processing-plan.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/processing-plan.yaml)
 [^pr-16312]: [PR #16312](https://github.com/kubernetes-sigs/kueue/pull/16312)
+[^pr-21488]: [PR #21488](https://github.com/kubernetes-sigs/kueue/pull/21488) (release-0.21 cherry-pick of PR #21411)

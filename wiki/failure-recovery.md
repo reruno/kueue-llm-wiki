@@ -40,6 +40,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/singlecluster/controller/failurerecovery/suite_test.go#L63
   - id: pr-10463
     resource: https://github.com/kubernetes-sigs/kueue/pull/10463
+  - id: pr-7312
+    resource: https://github.com/kubernetes-sigs/kueue/pull/7312
+  - id: pr-9651
+    resource: https://github.com/kubernetes-sigs/kueue/pull/9651
+  - id: pr-9651-rename
+    resource: https://github.com/kubernetes-sigs/kueue/pull/9651#issuecomment-3992747679
+  - id: pr-9651-retry
+    resource: https://github.com/kubernetes-sigs/kueue/pull/9651#discussion_r2878253139
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/failurerecovery/pod_termination_controller.go#L184-L219
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -118,6 +128,13 @@ The original implementation only handled pods still in `Running` (or `Pending`) 
 
 [PR #10853](https://github.com/kubernetes-sigs/kueue/pull/10853) (cherry-picked to release-0.16, release-0.17 in v0.16.7 / v0.17.2; KEP-6757 follow-up [PR #10854](https://github.com/kubernetes-sigs/kueue/pull/10854)) extends the controller so a pod that is **already in `Failed` or `Succeeded` phase**, scheduled on an unreachable node, with the `safe-to-forcefully-delete` annotation, is also force-deleted. The same opt-in/feature-gate gating applies. Tracked in [issue #10847](https://github.com/kubernetes-sigs/kueue/issues/10847).
 
+### History: from phase change to forced delete (PR #7312, PR #9651)
+
+- PR #7312 (milestone v0.15, fixes issue #6757) added the controller behind the Alpha `FailureRecoveryPolicy` gate. That version only moved a stuck Pod to the `Failed` phase. Its annotation was `kueue.x-k8s.io/safe-to-forcefully-terminate`[^pr-7312].
+- PR #9651 (milestone v0.17, fixes issue #9649) added the `Delete` call with `GracePeriodSeconds: 0` and the `delete` verb in the RBAC markers. Without it, a stuck Pod in `Failed` phase still blocked a foreground (propagating) deletion of its owner[^pr-9651].
+- The same PR renamed the annotation to `kueue.x-k8s.io/safe-to-forcefully-delete`, because the controller now deletes the Pod from etcd. The reviewers accepted the rename because the gate is Alpha[^pr-9651-rename]. A Pod with only the old annotation is not eligible on main: `podEligibleForTermination` reads only `SafeToForcefullyDeleteAnnotationKey`[^pkg-controller-failurerecovery-pod_termination_controller.go-354e].
+- The same PR also let `Failed` Pods reach the reconcile again, so that a failed `Delete` call is retried[^pr-9651-retry]. On main, `podEligibleForTermination` checks only the annotation and the `deletionTimestamp`, not the phase. The status patch sets `Failed` only if the Pod is not terminated, and `Delete` ignores `NotFound`[^pkg-controller-failurerecovery-pod_termination_controller.go-354e].
+
 ## Opt-in: the safe-to-forcefully-delete annotation
 
 **Both** the cluster admin (feature gate) and the user (pod annotation) must opt in:
@@ -169,6 +186,11 @@ The `KueueFailureRecovery` condition and the Warning event reported the wrong gr
 
 [^keps-6757-failure-recovery-kep.yaml]: [`keps/6757-failure-recovery/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/6757-failure-recovery/kep.yaml)
 [^pr-10463]: [PR #10463](https://github.com/kubernetes-sigs/kueue/pull/10463)
+[^pr-7312]: [PR #7312](https://github.com/kubernetes-sigs/kueue/pull/7312)
+[^pr-9651]: [PR #9651](https://github.com/kubernetes-sigs/kueue/pull/9651)
+[^pr-9651-rename]: [PR #9651 comment by mimowo](https://github.com/kubernetes-sigs/kueue/pull/9651#issuecomment-3992747679)
+[^pr-9651-retry]: [PR #9651 review thread](https://github.com/kubernetes-sigs/kueue/pull/9651#discussion_r2878253139)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-354e]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L184-L219`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/failurerecovery/pod_termination_controller.go#L184-L219)
 [^keps-6757-failure-recovery-README.md]: [`keps/6757-failure-recovery/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/6757-failure-recovery/README.md)
 [^pkg-controller-failurerecovery-pod_termination_controller.go]: [`pkg/controller/failurerecovery/pod_termination_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/failurerecovery/pod_termination_controller.go)
 [^pr-16033]: [PR #16033](https://github.com/kubernetes-sigs/kueue/pull/16033)

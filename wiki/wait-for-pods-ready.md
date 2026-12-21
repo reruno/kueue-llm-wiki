@@ -118,6 +118,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/19937
   - id: pr-19938
     resource: https://github.com/kubernetes-sigs/kueue/pull/19938
+  - id: pr-21441
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21441
   - id: pkg-controller-jobframework-validation.go-228b-wfpr
     resource: https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/validation.go#L491-L504
   - id: pkg-util-waitforpodsready-waitforpodsready.go-228b-parse
@@ -156,7 +158,7 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L279-L280
   - id: CHANGELOG-CHANGELOG-0.19.md-0d9e-pod
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L541
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-20T20:53:34Z" }
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "228b26ad08dacbf52323bf1e0847acd7a78bf6e7"
 ---
 
@@ -215,7 +217,7 @@ On main, `ParseWaitForPodsReady` parses the annotation and then checks it with `
 - `NewWorkload` logs the error and does not set `spec.waitForPodsReady`. The Workload uses the cluster-level configuration[^pkg-controller-jobframework-utils.go-228b-newworkload].
 - `SyncWaitForPodsReady` does not change the existing Workload. `UpdateWaitForPodsReady` records a `Warning` event with reason `InvalidWaitForPodsReady` on the job object ("Ignored invalid WaitForPodsReady annotation: ...")[^pkg-controller-jobframework-reconciler.go-228b-sync].
 
-History: before PR #19938 (merged 2026-12-18), `ParseAnnotation` rejected only JSON that did not parse. `NewWorkload` and `SyncWaitForPodsReady` copied any well-formed config into `spec.waitForPodsReady`[^pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8][^pkg-controller-jobframework-utils.go-newworkload-a3b8]. The Workload CRD then rejected it (`minProperties=1`, `minimum=1`). Thus, each reconcile failed, and Kueue did not process the finish or the eviction of the job[^issue-19937][^pr-19938].
+History: before PR #19938 (merged 2026-12-18), `ParseAnnotation` rejected only JSON that did not parse. `NewWorkload` and `SyncWaitForPodsReady` copied any well-formed config into `spec.waitForPodsReady`[^pkg-util-waitforpodsready-waitforpodsready.go-parse-a3b8][^pkg-controller-jobframework-utils.go-newworkload-a3b8]. The Workload CRD then rejected it (`minProperties=1`, `minimum=1`). Thus, each reconcile failed, and Kueue did not process the finish or the eviction of the job[^issue-19937][^pr-19938]. PR #21441 backported the fix to release-0.21[^pr-21441].
 
 ## Separate timeout for unscheduled Pods: `WaitForPodsReadyUnscheduledTimeout` (KEP-13502)
 
@@ -322,6 +324,7 @@ SparkApplication counts ready executor Pods of the current submission (not `stat
 [^pkg-controller-jobframework-utils.go-newworkload-a3b8]: [`pkg/controller/jobframework/utils.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/controller/jobframework/utils.go#L258-L272)
 [^issue-19937]: [Issue #19937](https://github.com/kubernetes-sigs/kueue/issues/19937)
 [^pr-19938]: [PR #19938](https://github.com/kubernetes-sigs/kueue/pull/19938)
+[^pr-21441]: [PR #21441](https://github.com/kubernetes-sigs/kueue/pull/21441)
 [^pkg-controller-jobframework-validation.go-228b-wfpr]: [`pkg/controller/jobframework/validation.go#L491-L504`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/validation.go#L491-L504)
 [^pkg-util-waitforpodsready-waitforpodsready.go-228b-parse]: [`pkg/util/waitforpodsready/waitforpodsready.go#L108-L158`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/util/waitforpodsready/waitforpodsready.go#L108-L158)
 [^pkg-controller-jobframework-utils.go-228b-newworkload]: [`pkg/controller/jobframework/utils.go#L258-L287`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/controller/jobframework/utils.go#L258-L287)

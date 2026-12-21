@@ -333,6 +333,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19181
   - id: pr-20670
     resource: https://github.com/kubernetes-sigs/kueue/pull/20670
+  - id: pr-21442
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21442
   - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L408-L506
   - id: pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watchloop-354e
@@ -407,7 +409,7 @@ All links are at commit `272f3f31d`.
 2. If the local Workload is finished or has no quota reservation, delete the remote Workloads.
 3. If a remote Workload is finished, finish the local Workload.
 4. If a remote Workload is evicted, handle the eviction (`reconcileRemoteEviction`).
-5. Update a remote Workload that is out of sync in a field that Kueue can change in place (priority, priority boost, tolerations, elastic scale-down). Delete the other out-of-sync remote Workloads. Since [PR #20670](https://github.com/kubernetes-sigs/kueue/pull/20670), `isRemoteSpecOutOfSync` ignores a difference in `spec.waitForPodsReady`.[^pkg-controller-admissionchecks-multikueue-workload.go-354e][^pr-20670]
+5. Update a remote Workload that is out of sync in a field that Kueue can change in place (priority, priority boost, tolerations, elastic scale-down). Delete the other out-of-sync remote Workloads. Since [PR #20670](https://github.com/kubernetes-sigs/kueue/pull/20670), `isRemoteSpecOutOfSync` ignores a difference in `spec.waitForPodsReady`.[^pkg-controller-admissionchecks-multikueue-workload.go-354e][^pr-20670] Without it, the upgrade-time move of the `kueue.x-k8s.io/wait-for-pods-ready` annotation into `spec.waitForPodsReady` made running remote Workloads look out of sync, and Kueue deleted them. PR #21442 backported the fix to release-0.21.[^pr-21442]
 6. If a remote Workload is admitted, converge on it (`reconcileAdmittingRemote`). If the check is `Ready` but no admitted remote is visible, handle the lost worker (`reconcileAdmittingRemoteLost`). Else reset the status that the manager job copied from an earlier remote. The reset runs only when every worker cluster is reachable. While a worker is unreachable, an evicted Workload is requeued after `workerLostTimeout`.[^pkg-controller-admissionchecks-multikueue-workload.go-d97b]
 7. Open the next preemption gate (`MultiKueueOrchestratedPreemption`).
 8. Skip the nomination while an eviction is in progress (`workload.ShouldSkipClusterNomination`).
@@ -1017,6 +1019,7 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^issue-18115]: [Issue #18115](https://github.com/kubernetes-sigs/kueue/issues/18115)
 [^pr-19181]: [PR #19181](https://github.com/kubernetes-sigs/kueue/pull/19181)
 [^pr-20670]: [PR #20670](https://github.com/kubernetes-sigs/kueue/pull/20670)
+[^pr-21442]: [PR #21442](https://github.com/kubernetes-sigs/kueue/pull/21442) (release-0.21 cherry-pick of PR #20670, with the release note)
 [^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L408-L506)
 [^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-watchloop-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L665-L791)
 [^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-connstate-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L242-L309)

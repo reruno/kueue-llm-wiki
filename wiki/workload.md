@@ -117,6 +117,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21431
   - id: pkg-workload-patching-patching.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/patching/patching.go#L320-L332
+  - id: pr-21458
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21458
+  - id: pr-8472
+    resource: https://github.com/kubernetes-sigs/kueue/pull/8472
+  - id: apis-kueue-v1beta2-workload_types.go-shortname-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1beta2/workload_types.go#L1356
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -138,6 +144,8 @@ Key fields:
 ## Field reference (v1beta2)
 
 The Go type is `Workload` in `apis/kueue/v1beta2/workload_types.go`[^apis-kueue-v1beta2-workload_types.go]. The object is namespaced, has the short names `kwl`, `kueueworkload` and `kueueworkloads`, and has a `status` subresource. `kubectl get kwl` shows `Queue`, `Reserved in`, `Admitted`, `Finished` and `Age`.
+
+The short name `wl` does not exist[^apis-kueue-v1beta2-workload_types.go-shortname-354e]. History: PR #8472 (milestone v0.16, fixes issue #8455) removed `wl` from the v1beta1 and v1beta2 types and from the `kueuectl` aliases. The reason was a possible conflict with the in-tree Kubernetes `Workload` object. The release note is ACTION REQUIRED: use `kwl`, `kueueworkload` or `workloads.kueue.x-k8s.io` in `kubectl` commands.[^pr-8472]
 
 ### Spec
 
@@ -168,7 +176,7 @@ PodSet fields ([`PodSet`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31
 | [`requeueState`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L746) | `count` and `requeueAt` for the requeue backoff. |
 | [`reclaimablePods`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L754) | For each PodSet, the Pods that no longer need quota. |
 | [`admissionChecks`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L763) | At most 8 check states: `name`, `state`, `message`, `podSetUpdates`, `requeueAfterSeconds`, `retryCount`. |
-| [`resourceRequests`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L774) | The requests that Kueue computed for a Workload without admission. Empty while `admission` is set. Known limitation ([issue #21431](https://github.com/kubernetes-sigs/kueue/issues/21431)): with the `WorkloadRequestUseMergePatch` gate (Alpha since v0.14, off), the field is not cleared at quota reservation. Only the SSA path of `PatchAdmissionStatus` runs `prepareWorkloadPatch`, which clears it, and `SetQuotaReservation` does not clear it.[^pkg-workload-patching-patching.go-354e][^issue-21431] |
+| [`resourceRequests`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L774) | The requests that Kueue computed for a Workload without admission. Empty while `admission` is set. Known limitation ([issue #21431](https://github.com/kubernetes-sigs/kueue/issues/21431)): with the `WorkloadRequestUseMergePatch` gate (Alpha since v0.14, off), the field is not cleared at quota reservation. Only the SSA path of `PatchAdmissionStatus` runs `prepareWorkloadPatch`, which clears it, and `SetQuotaReservation` does not clear it.[^pkg-workload-patching-patching.go-354e][^issue-21431] PR #21458 proposes a fix: `SetQuotaReservation` clears the field.[^pr-21458] |
 | [`accumulatedPastExecutionTimeSeconds`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L780) | The admitted time of earlier admit and evict cycles. |
 | [`schedulingStats`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L785) | `evictions` counted by `reason` and `underlyingCause`. |
 | [`nominatedClusterNames`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L796), [`clusterName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L807) | MultiKueue placement. They are mutually exclusive, and `clusterName` cannot change once set (CEL). |
@@ -328,6 +336,9 @@ A Workload with **zero** `OwnerReferences` has no job reconciler to clear its re
 
 [^pr-17573]: [PR #17573](https://github.com/kubernetes-sigs/kueue/pull/17573)
 [^issue-21431]: [issue #21431](https://github.com/kubernetes-sigs/kueue/issues/21431)
+[^pr-21458]: [PR #21458](https://github.com/kubernetes-sigs/kueue/pull/21458)
+[^pr-8472]: [PR #8472](https://github.com/kubernetes-sigs/kueue/pull/8472)
+[^apis-kueue-v1beta2-workload_types.go-shortname-354e]: [`apis/kueue/v1beta2/workload_types.go#L1356`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1beta2/workload_types.go#L1356)
 [^pkg-workload-patching-patching.go-354e]: [`pkg/workload/patching/patching.go` L320-L332](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/patching/patching.go#L320-L332)
 [^pr-17727]: [PR #17727](https://github.com/kubernetes-sigs/kueue/pull/17727)
 [^pr-17810]: [PR #17810](https://github.com/kubernetes-sigs/kueue/pull/17810)

@@ -265,6 +265,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/scheduler.go#L1955-L1959
   - id: pkg-scheduler-flavorassigner-tas_flavorassigner.go-prev-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/tas_flavorassigner.go#L267-L278
+  - id: pr-21462
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21462
+  - id: pr-21464
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21464
   - id: pr-21176
     resource: https://github.com/kubernetes-sigs/kueue/pull/21176
   - id: pkg-controller-jobframework-workload_names.go-354e
@@ -337,7 +341,7 @@ A slice name is `<kind>-<job name>-<hash>`. `GetWorkloadNameForOwnerWithGVKAndGe
 
 Before PR #21176, slices also used 5 characters (20 bits). Two generations of one Job could get the same name. Example from issue #21171: generations 1 and 3 of one Job both hashed to `9cef2`. The reconciler then tried to create the scale-up slice with the name of the existing slice. `workload.Create` ignores `AlreadyExists`, because it expects an informer delay. No watch event came, and the scale-up stopped with no limit.[^pr-21176]
 
-Slices made by v0.21 still have 5-character names. `MatchesWorkloadSliceName` accepts the 10-character name and the legacy 5-character name. The Job and Ray MultiKueue adapters use it in `needElasticJobSync`, so a scale-up that started before an upgrade still synchronizes. A `TODO(#21171)` marks the legacy match for removal after v0.21 is out of support.[^pkg-controller-jobframework-workload_names.go-354e][^pr-21176]
+Slices made by v0.21 still have 5-character names. `MatchesWorkloadSliceName` accepts the 10-character name and the legacy 5-character name. The Job and Ray MultiKueue adapters use it in `needElasticJobSync`, so a scale-up that started before an upgrade still synchronizes. A `TODO(#21171)` marks the legacy match for removal after v0.21 is out of support.[^pkg-controller-jobframework-workload_names.go-354e][^pr-21176] PR #21462 backported the 10-character names to release-0.21, and PR #21464 to release-0.20.[^pr-21462][^pr-21464] Thus, "slices made by v0.21" above means slices from the 0.21 and 0.20 patch releases before these backports.
 
 ```mermaid
 sequenceDiagram
@@ -647,6 +651,8 @@ With `ElasticJobsViaWorkloadSlices`, the RayCluster webhook adds `kueue.ElasticJ
 
 [^pkg-workloadslicing-manager.go]: [`pkg/workloadslicing/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workloadslicing/manager.go)
 [^pr-21176]: [PR #21176](https://github.com/kubernetes-sigs/kueue/pull/21176)
+[^pr-21462]: [PR #21462](https://github.com/kubernetes-sigs/kueue/pull/21462)
+[^pr-21464]: [PR #21464](https://github.com/kubernetes-sigs/kueue/pull/21464)
 [^pkg-controller-jobframework-workload_names.go-354e]: [`pkg/controller/jobframework/workload_names.go`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/workload_names.go#L34-L124)
 [^pr-16189]: [PR #16189](https://github.com/kubernetes-sigs/kueue/pull/16189)
 [^pr-17224]: [PR #17224](https://github.com/kubernetes-sigs/kueue/pull/17224)

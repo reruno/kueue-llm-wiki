@@ -35,6 +35,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20070
   - id: issue-20045
     resource: https://github.com/kubernetes-sigs/kueue/issues/20045
+  - id: pr-21482
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21482
   - id: issue-18241
     resource: https://github.com/kubernetes-sigs/kueue/issues/18241
   - id: pr-17859
@@ -238,7 +240,7 @@ After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` move
 
 With `ProvisioningRequestConfig.spec.podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets with identical scheduling requirements are merged into one ProvisioningRequest PodSet. The merge compared only explicit container requests. A resource set **only in container limits** (typically a GPU, where Kubernetes derives the request from the limit) was ignored, so two PodSets with equal explicit requests but a GPU in only one PodSet's limits were wrongly merged and the autoscaler was asked for the wrong capacity. The controller now takes requests from limits (via `utilresource`) before comparing, so such PodSets stay separate and the ProvisioningRequest gets one PodTemplate each. This matters because some cluster autoscalers accept only one PodTemplate per ProvisioningRequest. Backported to release-0.21 (pr-20068) and release-0.20 (pr-20070); the release-0.20 pick differs only in imports[^pr-18627][^pr-20068][^pr-20070].
 
-**Known limitation ([issue #20045](https://github.com/kubernetes-sigs/kueue/issues/20045)):** the fix only affects requests created after it. A *pending* ProvisioningRequest created by an older Kueue is reused on reconcile and keeps the incorrectly merged PodSets after upgrade. The issue asks Kueue to find and repair these requests, and to keep live bookings[^issue-20045].
+**Known limitation ([issue #20045](https://github.com/kubernetes-sigs/kueue/issues/20045)):** the fix only affects requests created after it. A *pending* ProvisioningRequest created by an older Kueue is reused on reconcile and keeps the incorrectly merged PodSets after upgrade. The issue asks Kueue to find and repair these requests, and to keep live bookings[^issue-20045]. The same gap applies after the later merge changes for sidecars and Pod overhead (PR #19828, PR #20406), because the spec of a ProvisioningRequest is immutable. PR #21482 proposes a fix: when a `podSetMergePolicy` is set, recreate an in-progress request with the same name if its PodSets differ from a new merge[^pr-21482].
 
 ## Merge policy also compares overhead and sidecars; block-mode volumes (pr-20406, pr-19828, pr-17853)
 
@@ -343,6 +345,7 @@ The merge policy also keeps PodSets that need different capacity apart (limits-o
 [^pr-20068]: [PR #20068](https://github.com/kubernetes-sigs/kueue/pull/20068)
 [^pr-20070]: [PR #20070](https://github.com/kubernetes-sigs/kueue/pull/20070)
 [^issue-20045]: [issue #20045](https://github.com/kubernetes-sigs/kueue/issues/20045)
+[^pr-21482]: [PR #21482](https://github.com/kubernetes-sigs/kueue/pull/21482)
 [^pr-20406]: [PR #20406](https://github.com/kubernetes-sigs/kueue/pull/20406)
 [^pr-20483]: [PR #20483](https://github.com/kubernetes-sigs/kueue/pull/20483)
 [^pr-20484]: [PR #20484](https://github.com/kubernetes-sigs/kueue/pull/20484)

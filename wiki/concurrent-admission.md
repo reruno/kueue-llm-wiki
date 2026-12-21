@@ -106,6 +106,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/11872
   - id: pkg-controller-concurrentadmission-controller.go-gate-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L464-L465
+  - id: pkg-controller-concurrentadmission-controller.go-cleanup-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L290-L323
+  - id: issue-21433
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21433
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
@@ -307,6 +311,8 @@ ConcurrentAdmission readers of `status.preemptionGates` (`HasOpenPreemptionGate`
 
 The reconciler does not deactivate the Variants. It deletes them. PR #14954 already deleted them.
 
+**Known limitation ([issue #21433](https://github.com/kubernetes-sigs/kueue/issues/21433)):** step 3 runs before step 4. `cleanupParentAndVariants` updates the Parent without the label first, and then deletes the Variants in a loop. The loop returns at the first delete error that is not `NotFound`[^pkg-controller-concurrentadmission-controller.go-cleanup-354e]. After that error, the Parent has no label, so `IsParent()` is false and the next reconcile does not clean up the remaining Variants. A Variant that stays can hold quota[^issue-21433]. PR #21447 and PR #21490 propose a fix: delete the Variants before the label is removed.
+
 ### Finished or deleting Parents get no new Variants (pr-18086, fixes issue-18079; v0.20.7 / v0.19.14)
 
 Adding a flavor to a ClusterQueue enqueues all its Parents; `Reconcile` created a Variant for each **finished** Parent too and the scheduler could admit it. The workload controller then set `Evicted` on the finished Parent and returned before `syncFinished`, so the Variant never got `Finished`. For a Parent with a `deletionTimestamp`, Variants deleted first were recreated and re-collected by GC. `Reconcile` now returns before `createVariants` for a finished or deleting Parent; for a finished Parent it first runs `syncFinished` on existing Variants. Both checks sit **after** the policy-removed cleanup above, so that cleanup still runs. A finished Parent also skips `deleteStaleVariants`, `deactivateVariants`, `activateVariants` and opening the preemption gate[^pr-18086].
@@ -399,6 +405,8 @@ An admitted Parent whose Variants wait for a migration to a better flavor counts
 [^pr-19860]: [PR #19860](https://github.com/kubernetes-sigs/kueue/pull/19860)
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
 [^pr-11872]: [PR #11872](https://github.com/kubernetes-sigs/kueue/pull/11872)
+[^pkg-controller-concurrentadmission-controller.go-cleanup-354e]: [`cleanupParentAndVariants` in `pkg/controller/concurrentadmission/controller.go#L290-L323`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L290-L323)
+[^issue-21433]: [issue #21433](https://github.com/kubernetes-sigs/kueue/issues/21433)
 [^pkg-controller-concurrentadmission-controller.go-gate-354e]: [`pkg/controller/concurrentadmission/controller.go#L464-L465`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L464-L465)
 [^pkg-controller-constants-constants.go]: [`pkg/controller/constants/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go)
 [^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)

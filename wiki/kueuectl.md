@@ -151,6 +151,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload_printer.go#L172-L218
   - id: pr-21426
     resource: https://github.com/kubernetes-sigs/kueue/pull/21426
+  - id: pr-21460
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21460
+  - id: pr-21461
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21461
   - id: pr-21252
     resource: https://github.com/kubernetes-sigs/kueue/pull/21252
   - id: pr-21276
@@ -294,7 +298,7 @@ The command lists again without the job-uid label when the first query is empty,
 
 Previously a job-uid search that spanned pages and ended with an empty page could start the fallback and print Workloads twice. Pagination is in `forEachWorkloadPage`, printing in `printWorkloadPage`/`listAndPrint`; `filterList` takes `ownerUID *types.UID` (`nil` = no owner filter)[^pr-16850] (fixes [issue #16120](https://github.com/kubernetes-sigs/kueue/issues/16120)).
 
-**Empty pages with a continue token (PR #21426).** Kubernetes allows a filtered list page to be empty and still have a continue token. After PR #16850, the CLI looked only at the first page of the job-uid search. If that page was empty but had a token, and all pages were empty, the CLI did not start the owner-reference fallback.[^pr-21426] Now `nextWorkloadPage` follows the continue tokens. It returns the first page with items, or the last page when no token is left, or an error. `Run` starts the fallback when this page is empty. The fallback lists with the user selector and no continue token. `forEachWorkloadPage` also calls `nextWorkloadPage`, so it skips empty pages in the middle of a list.[^cmd-kueuectl-app-list-list_workload.go-run-354e]
+**Empty pages with a continue token (PR #21426).** Kubernetes allows a filtered list page to be empty and still have a continue token. After PR #16850, the CLI looked only at the first page of the job-uid search. If that page was empty but had a token, and all pages were empty, the CLI did not start the owner-reference fallback.[^pr-21426] Now `nextWorkloadPage` follows the continue tokens. It returns the first page with items, or the last page when no token is left, or an error. `Run` starts the fallback when this page is empty. The fallback lists with the user selector and no continue token. `forEachWorkloadPage` also calls `nextWorkloadPage`, so it skips empty pages in the middle of a list.[^cmd-kueuectl-app-list-list_workload.go-run-354e] PR #21460 backported the fix to release-0.21, and PR #21461 to release-0.20 (both `release-note-none`).[^pr-21460][^pr-21461]
 
 **`JOB TYPE` column.** `apiResourceType(singularName, group)` in `list_workload_printer.go` gives the column value `<singularName>.<group>`, or only `<singularName>` when the group is empty. A value longer than `crdTypeMaxLength` is cut and ends with `...`. An owner without a discovered singular name adds no value. `crdTypes` takes the singular name from the discovered resource, and the group from the `apiVersion` of the owner reference. Discovery leaves `APIResource.Group` empty, which caused the bug that PR #20755 fixed. PR #21252 and PR #21276 changed only the signature and removed a redundant check. They do not change the output.[^pr-21252][^pr-21276][^cmd-kueuectl-app-list-list_workload_printer.go-354e]
 
@@ -384,6 +388,8 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^pr-16040]: [PR #16040](https://github.com/kubernetes-sigs/kueue/pull/16040)
 [^pr-16850]: [PR #16850](https://github.com/kubernetes-sigs/kueue/pull/16850)
 [^pr-21426]: [PR #21426](https://github.com/kubernetes-sigs/kueue/pull/21426)
+[^pr-21460]: [PR #21460](https://github.com/kubernetes-sigs/kueue/pull/21460)
+[^pr-21461]: [PR #21461](https://github.com/kubernetes-sigs/kueue/pull/21461)
 [^pr-21252]: [PR #21252](https://github.com/kubernetes-sigs/kueue/pull/21252)
 [^pr-21276]: [PR #21276](https://github.com/kubernetes-sigs/kueue/pull/21276)
 [^cmd-kueuectl-app-list-list_workload.go-run-354e]: [`cmd/kueuectl/app/list/list_workload.go` L261-L365](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload.go#L261-L365)

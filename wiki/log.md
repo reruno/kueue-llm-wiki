@@ -4,6 +4,21 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 9/9)
+
+Sources used: pr-21441, pr-21442, pr-21447, pr-21458, pr-21460, pr-21461, pr-21462, pr-21464, pr-21481, pr-21482, pr-21488, pr-21490, pr-7312, pr-8472, pr-9651, pr-9697. Code checked at kueue@354e0027e. The wiki already covers the topics of the older merged PRs that only got new "referenced in" events: pr-2574, pr-5361, pr-7061, pr-7669, pr-7899, pr-8563, pr-8775, pr-8985, pr-9615 and pr-9850. The other files of this part are open PRs without a known limitation on main (pr-21453, pr-21469, pr-21477, pr-21483, pr-21487), PRs closed without a merge (pr-4662, pr-6572, pr-6905, pr-7511, pr-7532, pr-7673, pr-8844, pr-9626, pr-9737, pr-9770, pr-9874, pr-21459), KEP text (pr-7311), OWNERS changes (pr-9692), and test and dependency changes (pr-3702, pr-21450, pr-21451).
+
+- [concurrent-admission](concurrent-admission.md): Known limitation: `cleanupParentAndVariants` removes the Parent label before it deletes the Variants, so a failed delete is not retried (issue #21433; PR #21447 and PR #21490 propose a fix).
+- [workload](workload.md): The short name `wl` was removed (PR #8472). PR #21458 proposes a fix for the `resourceRequests` limitation of issue #21431.
+- [provisioning-request](provisioning-request.md): The issue #20045 limitation also applies after the sidecar and overhead merge changes. PR #21482 proposes a fix.
+- [scheduler-internals](scheduler-internals.md): The `SpeedSignal` backoff from 1 ms to 10 ms, the stale "100ms" doc comment, and the history of PR #9697. Known limitation: other `Eventf` calls still use the message as the format string (PR #21481 proposes a fix).
+- [failure-recovery](failure-recovery.md): New history section: the first controller only set `Failed` (PR #7312); PR #9651 added the forced delete, renamed the annotation to `safe-to-forcefully-delete` and allowed retries for `Failed` Pods.
+- [wait-for-pods-ready](wait-for-pods-ready.md): PR #21441 backported the invalid-annotation fix (PR #19938) to release-0.21.
+- [multikueue](multikueue.md): The reason for the PR #20670 fix, and its release-0.21 backport (PR #21442).
+- [elastic-jobs](elastic-jobs.md): The 10-character slice names were backported to release-0.21 (PR #21462) and release-0.20 (PR #21464).
+- [kueuectl](kueuectl.md): The continue-token fix (PR #21426) was backported to release-0.21 and release-0.20 (PR #21460, PR #21461).
+- [deployment](deployment.md): `metrics.serviceMonitor.authorization` was backported to the release-0.21 chart (PR #21488).
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 8/9)
 
 Sources used: pr-21271, pr-21368, pr-21325, pr-21405, pr-21426, pr-21252, pr-21276, pr-21370, pr-21265, pr-21241, pr-21301 (cherry-pick of pr-19898), pr-21411. Code checked at kueue@354e0027e. The wiki already covers the main PRs of the cherry-picks pr-21255/pr-21256 (PR #21179), pr-21266/pr-21267 (PR #21178), pr-21282/pr-21283 (PR #21023), pr-21369/pr-21372 (PR #19951) and pr-21423/pr-21424 (PR #21089). pr-21285/pr-21286/pr-21287 are TAS allocation optimizations without a behaviour change. The other files of this part are open PRs (for example pr-21244, pr-21254, pr-21277, pr-21313, pr-21407, pr-21408, pr-21418), PRs closed without a merge, OWNERS and docs-site changes, and test, lint, CI and dependency changes.
