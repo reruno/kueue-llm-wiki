@@ -224,7 +224,21 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/manager.go#L900-L926
   - id: CHANGELOG-CHANGELOG-0.21.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:23:04Z" }
+  - id: pr-17642
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17642
+  - id: pr-20443
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20443
+  - id: issue-21472
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21472
+  - id: issue-19215
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19215
+  - id: pkg-config-validation.go-sources-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/config/validation.go#L745-L835
+  - id: pkg-dra-capacity.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/dra/capacity.go#L189-L251
+  - id: pkg-controller-core-workload_controller.go-handlers-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/workload_controller.go#L2625-L2750
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -489,6 +503,21 @@ Four changes to `pkg/dra/claims.go` since the check was greedy[^pr-19172][^pr-19
 - A `deviceClassMappings` entry with two counter or capacity sources for the same driver and name charged the device's quota twice. Configuration validation now rejects it, and when two mappings name the same DeviceClass every counter source is checked (pr-18921, fixes issue-18914; backported to 0.19/0.20).
 - A DeviceClass **creation** requeues all pending Workloads that use ResourceClaimTemplates (before: only those DRA processing had held back); a **deletion** requeues them too, before the `KueueDRAIntegrationExtendedResource` gate check. Requeues are delayed one second (pr-18895).
 
+### One DeviceClass, several capacity dimensions (pr-17642)
+
+Since pr-17642 (v0.21 milestone), one DeviceClass can be in more than one `deviceClassMappings` entry. Each entry can then charge a different consumable-capacity dimension to its own quota resource, for example `memory` to one resource and `cores` to another.[^pr-17642]
+
+The Configuration validation applies these rules (`validateDeviceClassMappingSources` and `mergeDeviceClassMapping` in `pkg/config/validation.go`):[^pkg-config-validation.go-sources-354e]
+
+- Each mapping has a kind: device count (no `sources`), counter, or capacity. A mapping with both counter and capacity sources is invalid: `cannot mix counter and capacity sources in the same mapping`.
+- Two mappings can share a DeviceClass only when both have the same kind, and that kind is counter or capacity. A device-count mapping, or a second mapping of a different kind, gives `device class already mapped to resource <name>`.
+- The source names of mappings that share a DeviceClass must not overlap. Otherwise the error is `device class already has a <kind> source for <kind> "<name>"`. This check uses all sources of a mapping, not only the first.
+- In one mapping, two sources with the same driver and name are a `Duplicate` error.
+
+The capacity charge (`computeCapacityCharge` in `pkg/dra/capacity.go`) works per capacity config. For each matched device that has the dimension, Kueue takes the explicit request, the device default, or the full capacity. It rounds this value with the `RequestPolicy` of the device and keeps the maximum over the devices. If no matched device has the dimension, the result is an internal error. If no device policy can satisfy the request, the result is `capacity request cannot be satisfied by any matched device's RequestPolicy for dimension "<d>"`. When the rounded charge differs from the explicit request, Kueue logs `Capacity request rounded up to the device RequestPolicy` at V(4), with the quota resource, the dimension, the request and the charge per device.[^pkg-dra-capacity.go-354e]
+
+Capacity sources need `KueueDRAIntegrationConsumableCapacity` (Beta, on in v0.21). With the gate off, a capacity source is invalid: `capacity sources require KueueDRAIntegrationConsumableCapacity to be enabled`.[^pkg-config-validation.go-sources-354e] A reviewer of pr-17642 also noted that, at that time, validation read only the first counter source of a mapping; the code above now checks every source.[^pr-17642]
+
 ## Extended-resource charge computation
 
 `ResolveExtendedResourceQuota` (`pkg/dra/extended_resources.go`) charges DRA-backed extended resources to a logical `deviceClassMappings` quota key.
@@ -591,6 +620,15 @@ Five follow-ups to the per-node check[^pr-19695][^pr-19702][^pr-19703][^pr-19710
 
 Some jobs, for example a Job, create their Pods after admission. For a pending Workload of such a job, Kueue computes the DRA quota charge from the referenced `ResourceClaimTemplate`. Before, if a user deleted the template and created it again with the same name, Kueue did not compute the charge again. Thus, Kueue could admit the Workload with less quota than its Pods use. Or the Workload could wait for more quota than the new template needs. Now Kueue requeues the pending Workloads when their template is created again. The fix is backported to release-0.21 and release-0.20[^pr-20632][^pr-20635].
 
+Implementation (`resourceClaimTemplateHandler` in `pkg/controller/core/workload_controller.go`, main PR pr-20443):[^pr-20443][^pkg-controller-core-workload_controller.go-handlers-354e]
+
+- The workload controller watches ResourceClaimTemplates when `KueueDRAIntegration` (Beta, on) is enabled and the DeviceClass API is available.
+- **Create** requeues the Workloads in the namespace of the template that use it and have `QuotaReserved=False`. The lookup uses the Workload index `WorkloadResourceClaimTemplateKey`. Each requeue is delayed one second.
+- **Update** requeues only when the UID changes. The template spec is immutable, and after a relist the informer can report a recreated template as an update.
+- **Delete** and generic events do nothing. A deleted template does not change the charge of a pending Workload.
+- The handler skips Workloads whose Pods exist before admission: single Pods (`OwnedBySinglePod`), pod groups (`IsGroupWorkload`), and scaled-up WorkloadSlices (`workloadslicing.ScaledUp`). The resource claim controller does not wait for the Kueue scheduling gates, so these Pods can already have claims from the old template. A charge from the new template would not match those claims. Another reconcile trigger, for example a DeviceClass create or delete, still charges these Workloads from the new template.
+- The handler cannot tell a new template from a recreated one. Thus a Workload that was submitted before its template existed is also requeued at once. Before, it waited for the controller backoff, which grows to 1000 seconds.
+
 ## ResourceSlice events and Workloads that DRA processing holds back (known limitations)
 
 Two queues can hold a DRA Workload back. They react to a ResourceSlice event in different ways.
@@ -602,6 +640,11 @@ Two queues can hold a DRA Workload back. They react to a ResourceSlice event in 
 
 - **Known limitation: no requeue when devices come back.** `NotifyRetryInadmissible` moves only the Workloads in the inadmissible lists of the queue manager. A Workload that `markDRAInadmissible` removed is not in these lists. The workload controller watches DeviceClasses and ResourceClaimTemplates, but not ResourceSlices. Thus a new or restored ResourceSlice does not trigger a check of the Workload again. The Workload waits for the next retry with the default controller-runtime backoff, which grows to 1000s. Example: the kubelet restarts and removes the ResourceSlices of a node. The issue measured admission 1m4s after the slice returned, and 0.1s after a label update on the Workload. The CEL device check has the same gap. The reporter proposes to requeue pending `DRAResourcesUnresolved` Workloads on ResourceSlice events, as `deviceClassHandler` does for DeviceClasses.[^issue-20866]
 - **Known limitation: events requeue unrelated ClusterQueues.** The reconciler passes the union of the quota resources of **all** configured drivers to `ClusterQueuesForResources`. That function returns each ClusterQueue that covers **any** of these resources. Thus a ResourceSlice event of one driver also requeues ClusterQueues that only use resources of another driver. This adds scheduling work but does not change the quota accounting.[^issue-17583][^pkg-cache-scheduler-cache.go]
+
+## DeviceClass updates and CEL errors (known limitations)
+
+- **A DeviceClass update does not requeue ResourceClaimTemplate Workloads (issue-21472).** `deviceClassHandler.Create` and `Delete` call `requeuePendingWorkloadsWithClaimTemplates`. `Update` does not. It returns at once when `KueueDRAIntegrationExtendedResource` is off. When the gate is on, it requeues only the pending Workloads that request the old or the new `extendedResourceName`.[^pkg-controller-core-workload_controller.go-handlers-354e] Example: a DeviceClass selector reads an attribute that a device does not have. The Workload gets `DRAResourcesUnresolved` with a CEL `no such key` error. A fix of the selector does not trigger a new check until another event.[^issue-21472] PR #21475 proposes a fix.
+- **A CEL error on a device of another node rejects the Workload (issue-19215).** The CEL device check reads the devices of all eligible pools in the cluster, in listing order. It does not filter by node. If a selector reads an attribute that a device on another node does not have, the evaluation fails and the request gets an `Invalid` error, also when the node that the Pod can use has a matching device. For an `exactly` request, the result depends on the listing order. For a `firstAvailable` request, the check evaluates the preferred alternative on every device, so it fails before it tries the fallback. kube-scheduler reads only the ResourceSlices of the node that it filters, so it can allocate the device. An `Invalid` result does not get the backoff retry that an internal error gets. A `has()` guard in the selector, for example `has(device.attributes["d"].tier) && ...`, avoids the error.[^issue-19215] The search over device choices (pr-19172) does not help, because an evaluation error stops the search.
 
 ## Related pages
 
@@ -691,3 +734,10 @@ Two queues can hold a DRA Workload back. They react to a ResourceSlice event in 
 [^pkg-dra-pools.go]: [`pkg/dra/pools.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/dra/pools.go#L47-L148)
 [^pkg-cache-queue-manager.go-0d9e]: [`pkg/cache/queue/manager.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/manager.go#L900-L926)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md)
+[^pr-17642]: [PR #17642](https://github.com/kubernetes-sigs/kueue/pull/17642)
+[^pr-20443]: [PR #20443](https://github.com/kubernetes-sigs/kueue/pull/20443)
+[^issue-21472]: [Issue #21472](https://github.com/kubernetes-sigs/kueue/issues/21472)
+[^issue-19215]: [Issue #19215](https://github.com/kubernetes-sigs/kueue/issues/19215)
+[^pkg-config-validation.go-sources-354e]: [`pkg/config/validation.go#L745-L835`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/config/validation.go#L745-L835)
+[^pkg-dra-capacity.go-354e]: [`pkg/dra/capacity.go#L189-L251`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/dra/capacity.go#L189-L251)
+[^pkg-controller-core-workload_controller.go-handlers-354e]: [`pkg/controller/core/workload_controller.go#L2625-L2750`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/workload_controller.go#L2625-L2750)

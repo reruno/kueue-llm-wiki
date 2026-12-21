@@ -211,7 +211,25 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/charts/kueue/templates/kueueviz/frontend-configmap.yaml#L17
   - id: cmd-kueueviz-backend-handlers-workloads.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/kueueviz/backend/handlers/workloads.go#L104
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-18T09:43:47Z" }
+  - id: pr-21128
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21128
+  - id: pr-21284
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21284
+  - id: pr-21208
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21208
+  - id: pr-20954
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20954
+  - id: pr-21160
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21160
+  - id: pr-21242
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21242
+  - id: cmd-kueueviz-frontend-src-constants-workloadConditions.js
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/src/constants/workloadConditions.js#L17-L22
+  - id: cmd-kueueviz-frontend-package.json
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/package.json#L10-L20
+  - id: hack-make-verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L462-L578
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "71dbd206ee043505f32cd83987c363a1836dc69b"
 ---
 
@@ -227,6 +245,26 @@ KueueViz has two images in `cmd/kueueviz/`. They are not part of the `kueue-cont
   - `handlers/` has one file for each view (Workloads, LocalQueues, ClusterQueues, Cohorts, ResourceFlavors, namespaces) and the WebSocket loop.
   - `middleware/auth.go` has the authentication, the authorization and the rate limiter. `middleware/cors.go` checks the origin.
 - **Frontend** (`cmd/kueueviz/frontend`). It is a React 19 app with MUI 9, built with Vite 8. The image serves the static build with `serve` on port 8080[^cmd-kueueviz-frontend-Dockerfile].
+
+### Frontend source layout and checks
+
+Since pr-21284, `cmd/kueueviz/frontend/src` groups the files by role. The PR also went to release-0.21 and release-0.20 (pr-21326, pr-21327), so the paths are the same on these branches[^pr-21284]:
+
+| Folder | Content |
+|---|---|
+| `pages/` | One component for each route, for example `Workloads.jsx`, `WorkloadDetail.jsx`, `ClusterQueueDetail.jsx`, `Login.jsx`. |
+| `components/` | Shared parts: `Navbar`, `FlavorTable`, `UsageBar`, `YamlViewer`, `ViewYamlButton`, `ErrorMessage`. |
+| `context/` | `AuthContext.jsx`. |
+| `hooks/` | `useWebSocket.js`. |
+| `utils/` | `workloadStatus.js`, `urlHelper.js`, `taints.js`. |
+| `constants/` | `workloadConditions.js`. |
+| `testing/` | Test helpers. |
+
+`App.jsx`, `index.jsx` and `env.js` stay at the top of `src/`. Each source file has its test next to it (`*.test.jsx` or `*.test.js`).
+
+`constants/workloadConditions.js` exports the frozen object `WorkloadConditionType` with `Admitted`, `QuotaReserved`, `Finished` and `Preempted`. `utils/workloadStatus.js`, `pages/Workloads.jsx` and `pages/Dashboard.jsx` use it instead of string literals (pr-21208)[^cmd-kueueviz-frontend-src-constants-workloadConditions.js][^pr-21208].
+
+The frontend has ESLint (pr-20954, React rules added by pr-21242) and Prettier (pr-21160). The npm scripts are `lint` (`eslint . --max-warnings 0`), `lint:fix`, `format` and `format:check`[^cmd-kueueviz-frontend-package.json][^pr-20954][^pr-21160][^pr-21242]. `make verify` runs `verify-npm-lint` and `verify-npm-format-check` for the frontend and the Cypress e2e package (`test/e2e/kueueviz`). `make npm-lint` and `make npm-format-check` run the checks in a container. `make npm-lint-fix` and `make npm-format` fix the files and need a local Node.js[^hack-make-verify.mk].
 
 ### Routes
 
@@ -400,7 +438,7 @@ The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handl
 
 After the move to the typed client (pr-7663) the handlers returned bare objects. The workload detail handler `fetchWorkloadDetails` dropped `clusterQueueName` and `preemption`, so the page showed no ClusterQueue and linked to `/cluster-queue/undefined` ([issue #16275](https://github.com/kubernetes-sigs/kueue/issues/16275)). Fixed by #16279, shipped in v0.20.1 and v0.19.8[^pr-16608][^pr-16905][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
-**Update (2026-12-14):** the "Preempted" column of the Workloads page always showed "No", and "Preemption Reason" always showed "N/A", because the frontend read `workload.preemption`, which a Workload does not have. PR #20921 fixes issue #16276: the columns now read the `Preempted` condition in `status.conditions`. `getPreemptionReason` returns the reason of the first `Preempted` condition with status `True`[^pr-20921][^issue-16276][^cmd-kueueviz-frontend-src-utils-workloadStatus.js]. **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724). Backport: PR #21040 (release-0.21)[^pr-21040].
+**Update (2026-12-14):** the "Preempted" column of the Workloads page always showed "No", and "Preemption Reason" always showed "N/A", because the frontend read `workload.preemption`, which a Workload does not have. PR #20921 fixes issue #16276: the columns now read the `Preempted` condition in `status.conditions`. `getPreemptionReason` returns the reason of the first `Preempted` condition with status `True`[^pr-20921][^issue-16276][^cmd-kueueviz-frontend-src-utils-workloadStatus.js]. **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724). Backports: PR #21040 (release-0.21)[^pr-21040] and PR #21128 (release-0.20)[^pr-21128].
 
 ## UI fixes in this window (2026-10)
 
@@ -521,4 +559,13 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/CHANGELOG/CHANGELOG-0.21.md#L300)
 [^charts-kueue-templates-kueueviz-frontend-configmap.yaml]: [`charts/kueue/templates/kueueviz/frontend-configmap.yaml#L17`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/charts/kueue/templates/kueueviz/frontend-configmap.yaml#L17)
 [^cmd-kueueviz-backend-handlers-workloads.go]: [`cmd/kueueviz/backend/handlers/workloads.go#L104`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/kueueviz/backend/handlers/workloads.go#L104)
+[^pr-21128]: [PR #21128](https://github.com/kubernetes-sigs/kueue/pull/21128)
+[^pr-21284]: [PR #21284](https://github.com/kubernetes-sigs/kueue/pull/21284)
+[^pr-21208]: [PR #21208](https://github.com/kubernetes-sigs/kueue/pull/21208)
+[^pr-20954]: [PR #20954](https://github.com/kubernetes-sigs/kueue/pull/20954)
+[^pr-21160]: [PR #21160](https://github.com/kubernetes-sigs/kueue/pull/21160)
+[^pr-21242]: [PR #21242](https://github.com/kubernetes-sigs/kueue/pull/21242)
+[^cmd-kueueviz-frontend-src-constants-workloadConditions.js]: [`cmd/kueueviz/frontend/src/constants/workloadConditions.js#L17-L22`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/src/constants/workloadConditions.js#L17-L22)
+[^cmd-kueueviz-frontend-package.json]: [`cmd/kueueviz/frontend/package.json#L10-L20`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/package.json#L10-L20)
+[^hack-make-verify.mk]: [`hack/make/verify.mk#L462-L578`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L462-L578)
 [^pr-17536]: [PR #17536](https://github.com/kubernetes-sigs/kueue/pull/17536)

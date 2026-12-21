@@ -143,7 +143,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md#L377-L404
   - id: CHANGELOG-CHANGELOG-0.19.md-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L256-L282
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-17T09:42:17Z" }
+  - id: issue-17525
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17525
+  - id: issue-17525-comment-pajakd
+    resource: https://github.com/kubernetes-sigs/kueue/issues/17525#issuecomment-6972086769
+  - id: issue-21486
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21486
+  - id: pkg-scheduler-preemption-fairsharing-strategy.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/fairsharing/strategy.go#L38-L48
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
 ---
 
@@ -344,6 +352,17 @@ Release note: "Scheduling: Fixed a bug where fair-sharing preemption could repea
 
 Gate: `FairSharingPreemptWithinNominal` (Beta, on since 0.17). Its comment now says "the preemptor's AlmostLCA with the target is within nominal quota for the requested resources"[^pkg-features-kube_features.go]. Release note: "FairSharing: Fixed a bug where a workload could be blocked from reclaiming its parent Cohort's nominal quota when that Cohort's DominantResourceShare was inflated by borrowing on an unrelated flavor..." Main merged 2026-10-27. Backports: pr-17798 (release-0.20, automated) and pr-17851 (release-0.19, manual, because `fair_strategy.go` does not exist there, so the change goes into the same functions in `preemption.go`). Both merged 2026-10-27, after v0.20.3 / v0.19.10. The fix shipped in **v0.20.4** (#17798) and **v0.19.11** (the 0.19 release note cites #13307)[^pr-13307][^pr-17798][^pr-17851][^CHANGELOG-CHANGELOG-0.20.md-0d9e][^CHANGELOG-CHANGELOG-0.19.md-0d9e].
 
+## Known limitations: preemption loops that remain on main
+
+The no-loop proof in the user docs assumes that an admission raises the share of a ClusterQueue and that a preemption lowers it. Two open issues show loops on main with the default strategies. The strategy functions compare only three DRS values: `LessThanOrEqualToFinalShare` passes when `preemptorNewShare <= targetNewShare`, and `LessThanInitialShare` passes when `preemptorNewShare < targetOldShare`.[^pkg-scheduler-preemption-fairsharing-strategy.go-354e]
+
+- **Shares that preemption does not change (issue-17525).** ClusterQueues `a` and `b` (weight 1) each borrow 1 GPU that a third ClusterQueue lends, so each has a DRS of 500. Each also runs a 2-CPU Workload against 1 nominal CPU, and the Cohort has 2 CPUs. The CPU Workloads do not use the dominant resource, so the DRS of each ClusterQueue stays 500 with or without them. `LessThanOrEqualToFinalShare` compares 500 with 500 and passes in both directions. In envtest the two CPU Workloads preempted each other about 100 times in 25 seconds, as long as each eviction finished. `PrioritizePreemptorWorkloads` does not stop it.[^issue-17525] A maintainer agreed with the proposed direction: S2-a must also require that at least one of `preemptorNewShare <= targetNewShare <= targetOldShare` is strict. This changes rule S2-a of KEP-1714, so it needs a KEP update first.[^issue-17525-comment-pajakd]
+- **`LessThanInitialShare` cycles (issue-21486).** One resource, one ResourceFlavor, and every preemption changes the shares. In each fair-sharing step, the share on the target side drops to 0 without the target Workload, so S2-a rejects the preemption and S2-b allows it. Two setups cycle:
+  - Hierarchical Cohorts: a Workload counts with the weight of its ClusterQueue when Kueue compares it inside its Cohort, and with the weight of the Cohort when Kueue compares it at the root. The order becomes `w2 < w1 < wy < w2`.
+  - One Cohort: two fair-sharing preemptions plus one `withinClusterQueue: LowerPriority` preemption close a cycle. Kueue does not compare shares for the preemption in the ClusterQueue. With `BestEffortFIFO`, a lower-priority Workload of the same ClusterQueue gets the turn after the higher-priority head fails.
+
+  With `preemptionStrategies: [LessThanOrEqualToFinalShare]` only, neither setup preempts, but this also turns off the preemptions that S2-b exists for. `PrioritizePreemptorWorkloads` does not change the result. The reporter says that this loop differs from issue-17525 and from the fixed loops issue-14543, issue-16666 and issue-17022.[^issue-21486]
+
 ## Weighted share edge cases (v0.20.1 / v0.19.8)
 
 `DRS.PreciseWeightedShare()` (float64) drives `CompareDRS`; `status.fairSharing.weightedShare` (int64) and the weighted-share gauges are derived from it. Three fixes from umbrella issue-16477[^pr-16487][^pr-16488][^pr-16528]:
@@ -459,6 +478,10 @@ The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in 
 [^pr-19658]: [PR #19658](https://github.com/kubernetes-sigs/kueue/pull/19658)
 [^pr-19567]: [PR #19567](https://github.com/kubernetes-sigs/kueue/pull/19567)
 [^pkg-scheduler-preemption-fairsharing-strategy.go]: [`pkg/scheduler/preemption/fairsharing/strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/strategy.go)
+[^pkg-scheduler-preemption-fairsharing-strategy.go-354e]: [`pkg/scheduler/preemption/fairsharing/strategy.go#L38-L48`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/fairsharing/strategy.go#L38-L48)
+[^issue-17525]: [Issue #17525](https://github.com/kubernetes-sigs/kueue/issues/17525)
+[^issue-17525-comment-pajakd]: [Issue #17525, comment of a fair-sharing maintainer](https://github.com/kubernetes-sigs/kueue/issues/17525#issuecomment-6972086769)
+[^issue-21486]: [Issue #21486](https://github.com/kubernetes-sigs/kueue/issues/21486)
 [^pkg-scheduler-fair_sharing_iterator.go]: [`pkg/scheduler/fair_sharing_iterator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go)
 [^pkg-cache-scheduler-fair_sharing.go]: [`pkg/cache/scheduler/fair_sharing.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go)
 [^pkg-scheduler-preemption-fairsharing-least_common_ancestor.go]: [`pkg/scheduler/preemption/fairsharing/least_common_ancestor.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go)

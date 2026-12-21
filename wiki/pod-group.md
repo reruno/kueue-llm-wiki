@@ -86,7 +86,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1693
   - id: pkg-controller-jobs-pod-pod_webhook.go-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L337
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:19:58Z" }
+  - id: issue-14533
+    resource: https://github.com/kubernetes-sigs/kueue/issues/14533
+  - id: pkg-controller-jobs-pod-pod_controller.go-load-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L874-L877
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -414,6 +418,10 @@ StatefulSet and LeaderWorkerSet Pods are created without `kueue.x-k8s.io/pod-gro
 
 A Pod group that ends because a Pod has `kueue.x-k8s.io/retriable-in-group: "false"` and no Pods are running used to be reported by `Pod.Finished()` as `success=true` even if Pods failed, so the Workload finished with reason `Succeeded` and a message like `Pods succeeded: 0/2.`. #16156 reports the group as successful only if all Pods succeeded; otherwise the Workload finishes with reason `Failed`. #18195 put the behaviour behind the `DeclareWorkloadFailureOnUnretriablePodGroups` feature gate, enabled by default on main, so it can be cherry-picked to released branches with the gate downgraded to Alpha (default off); the maintainers decided not to backport the ungated change because users read the Workload status as the job result[^pr-16156][^pr-18195][^issue-18154]. The gate default on released branches is taken from PR text and is unverified.
 
+## Known limitation: the job identity of a group is one member Pod (issue-14533)
+
+For a group reconcile request, `(*Pod).Load` lists the Pods of the group through the group-name index and uses the first item of the list as `p.pod`. The list is not sorted.[^pkg-controller-jobs-pod-pod_controller.go-load-354e] `(*Pod).Object()` returns that Pod, so `Object().GetUID()` is the UID of one member, not of the group. Two reads of the same group can thus give two different UIDs. `Stop` deletes Pods of the group, so a read after a stop can pick a different member than a read before it. Code that uses `Object().GetUID()` to tell "the same job" from "a job deleted and created again with the same name" can therefore treat a group that lost a member as a different job.[^issue-14533] PR #14728 proposes a stable representative Pod.
+
 ## Related pages
 
 - [integration-plain-pod](integration-plain-pod.md): single Pods, the webhook gate, MultiKueue for single Pods.
@@ -467,3 +475,5 @@ A Pod group that ends because a Pod has `kueue.x-k8s.io/retriable-in-group: "fal
 [^pkg-controller-jobs-disaggregatedset-disaggregatedset_controller.go]: [`pkg/controller/jobs/disaggregatedset/disaggregatedset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/disaggregatedset/disaggregatedset_controller.go#L50)
 [^pkg-features-kube_features.go-0d9e]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1693)
 [^pkg-controller-jobs-pod-pod_webhook.go-0d9e]: [`pkg/controller/jobs/pod/pod_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L337)
+[^issue-14533]: [Issue #14533](https://github.com/kubernetes-sigs/kueue/issues/14533)
+[^pkg-controller-jobs-pod-pod_controller.go-load-354e]: [`pkg/controller/jobs/pod/pod_controller.go#L874-L877`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L874-L877)

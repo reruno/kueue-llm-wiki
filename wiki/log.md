@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 1/9)
+
+Sources used: pr-17642, pr-20443, issue-21472, issue-19215, issue-17525, issue-21486, issue-19946, issue-14533, pr-21284, pr-21208, pr-20954, pr-21160, pr-21242, pr-21128 (with pr-21326, pr-21327). Code checked at kueue@354e0027e. The other files of this part are dependency bumps, test or CI changes, release-branch copies of cleanups, items that the wiki already covers, open PRs or open feature requests. Issue #21299 was closed as not a bug, so no page changed for it.
+
+- [dra](dra.md): New section on one DeviceClass in several capacity mappings, the validation rules of `mergeDeviceClassMapping`, and the V(4) log for a rounded capacity charge (pr-17642).
+- [dra](dra.md): The ResourceClaimTemplate requeue section now gives the handler rules: create, UID change on update, no action on delete, and the skip of single Pods, pod groups and scaled-up slices (pr-20443).
+- [dra](dra.md): New known limitations: a DeviceClass update does not requeue ResourceClaimTemplate Workloads (issue-21472), and a CEL error on a device of another node rejects the Workload (issue-19215).
+- [fair-sharing](fair-sharing.md): New section on the preemption loops that remain on main: equal shares (issue-17525) and `LessThanInitialShare` cycles (issue-21486).
+- [workload-priority](workload-priority.md): Known limitation: a running job that changes its label to a missing WorkloadPriorityClass never finishes its Workload (issue-19946).
+- [pod-group](pod-group.md): Known limitation: `Object().GetUID()` of a pod group is the UID of an unsorted first member Pod (issue-14533).
+- [dashboard](dashboard.md): New frontend source layout, the `WorkloadConditionType` constants, and the ESLint and Prettier checks in `make verify`. Added the release-0.20 backport of the Preempted column fix (pr-21128).
+
 ### Audit of release-process against kueue@354e0027e
 
 Audit of release-process against kueue@354e0027e: 48 claims checked, 4 fixed.

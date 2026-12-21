@@ -75,7 +75,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/workload_priority_class_handler.go#L61-L95
   - id: pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/leaderworkerset/leaderworkerset_reconciler.go#L346
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:05:39Z" }
+  - id: issue-19946
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19946
+  - id: pkg-controller-jobframework-reconciler.go-updateprio-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/reconciler.go#L1820-L1841
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -163,6 +167,7 @@ Warning  WorkloadPriorityClassNotFound  WorkloadPriorityClass "low" not found
 - LeaderWorkerSet resolves the class one time for each component Workload that it creates, so it emits one event for each component (folded into one event with a count). The update path resolves the class one time for all components[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go][^pkg-controller-jobframework-reconciler.go].
 - **Recovery.** With `JobsWatchWorkloadPriorityClasses` (Beta, on by default), the job controllers watch WorkloadPriorityClass objects. When the missing class is created, Kueue reconciles the jobs that name it again. With the gate off, the job waits for the next backoff step. Before PR #20215 (fixes [issue #13779](https://github.com/kubernetes-sigs/kueue/issues/13779)), the backoff step was the only recovery[^pkg-controller-jobframework-workload_priority_class_handler.go][^issue-13779].
 - The lookup reads through the informer cache. A job created immediately after its class can briefly see NotFound and emit a spurious warning before the retry succeeds. Maintainers accepted this rather than adding a live API read[^pr-13775].
+- **Known limitation: a running job that changes to a missing class (issue-19946).** The job webhook forbids only adding the label to a running job, so a change from one class to another is allowed. `updateWorkloadPriority` then calls `ExtractPriority` for the new class. On NotFound it returns `prepare workload priority: ...`[^pkg-controller-jobframework-reconciler.go-updateprio-354e]. The error stops `ReconcileGenericJob` before it handles the finish or the eviction of the job. Thus the job can complete while its Workload never gets `Finished` and keeps its quota until the class exists. PR #19947 proposes a fix[^issue-19946].
 
 ## Defaulting respects the namespace selector
 
@@ -254,6 +259,8 @@ A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`)
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
 [^pr-20215]: [PR #20215](https://github.com/kubernetes-sigs/kueue/pull/20215)
 [^issue-13779]: [issue #13779](https://github.com/kubernetes-sigs/kueue/issues/13779)
+[^issue-19946]: [Issue #19946](https://github.com/kubernetes-sigs/kueue/issues/19946)
+[^pkg-controller-jobframework-reconciler.go-updateprio-354e]: [`pkg/controller/jobframework/reconciler.go#L1820-L1841`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/reconciler.go#L1820-L1841)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md#L136)
 [^pkg-controller-core-workloadpriorityclass_controller.go]: [`pkg/controller/core/workloadpriorityclass_controller.go#L98-L133`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workloadpriorityclass_controller.go#L98-L133)
 [^pkg-util-parallelize-parallelize.go]: [`pkg/util/parallelize/parallelize.go#L27-L37`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/parallelize/parallelize.go#L27-L37)
