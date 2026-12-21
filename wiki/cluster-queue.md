@@ -97,6 +97,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21153
   - id: pkg-cache-scheduler-clusterqueue.go-istasviolated-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L452-L460
+  - id: issue-20667
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20667
+  - id: pkg-scheduler-flavorassigner-flavorassigner.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/flavorassigner.go#L505-L600
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -247,6 +251,8 @@ The configuration field `resources.quotaCheckStrategy` selects how strictly Kueu
 
 The field came in v0.18.0 ([issue #10861](https://github.com/kubernetes-sigs/kueue/issues/10861) release notes; KEP linked from PR #9808).
 
+**Known limitation: a PodSet with only skipped requests stops flavor assignment ([issue #20667](https://github.com/kubernetes-sigs/kueue/issues/20667)).** `assignGroupFlavors` skips a resource that the ClusterQueue does not declare when its quantity is zero, or when the strategy is `IgnoreUndeclared`. But `recordGroupAssignment` counts a PodSet with requests and no assigned flavors as failed, and `AssignFlavors` then returns at once.[^pkg-scheduler-flavorassigner-flavorassigner.go-354e] Thus, the later PodSets get no assignment and their usage is not counted, but the result can still be `Fit`. The scheduler writes an Admission with fewer `podSetAssignments` than PodSets. The Workload validation rejects it, and the scheduler tries the Workload again in each cycle. Example: `IgnoreUndeclared`, a ClusterQueue with only `cpu: 10`, PodSet `head` (1 Pod, `example.com/gpu: 1`) before PodSet `workers` (3 Pods, `cpu: 2`). The Workload is never admitted. With `workers` first, it is admitted. `BlockUndeclared` has the same problem when the first PodSet requests only a zero-quantity undeclared resource.[^issue-20667] PR #20668 proposes a fix.
+
 ## Common pitfalls
 
 - **Nominal quota versus usage.** A CQ with pending workloads in one flavor blocking borrowing across flavors within the cohort is an intentional-but-tricky behavior ([issue #1036](https://github.com/kubernetes-sigs/kueue/issues/1036)). StrictFIFO amplifies this — see [queueing-strategy](queueing-strategy.md).
@@ -324,4 +330,6 @@ The ClusterQueue, Cohort and LocalQueue reconcilers guarded `Status().Update` by
 [^pkg-util-resourcegroups-effective.go]: [`pkg/util/resourcegroups/effective.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go#L27-L35)
 [^pr-19570]: [PR #19570](https://github.com/kubernetes-sigs/kueue/pull/19570)
 [^pr-21153]: [PR #21153](https://github.com/kubernetes-sigs/kueue/pull/21153)
+[^issue-20667]: [issue #20667](https://github.com/kubernetes-sigs/kueue/issues/20667)
+[^pkg-scheduler-flavorassigner-flavorassigner.go-354e]: [`pkg/scheduler/flavorassigner/flavorassigner.go` L505-L600](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/flavorassigner.go#L505-L600)
 [^pkg-cache-scheduler-clusterqueue.go-istasviolated-354e]: [`pkg/cache/scheduler/clusterqueue.go` (`isTASViolated`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go#L452-L460)

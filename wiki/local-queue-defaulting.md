@@ -34,7 +34,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md
   - id: CHANGELOG-CHANGELOG-0.20.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:48:42Z" }
+  - id: issue-20626
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20626
+  - id: pkg-controller-core-localqueue_controller.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/localqueue_controller.go#L258-L270
+  - id: pkg-cache-queue-manager.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/manager.go#L533-L539
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -61,7 +67,14 @@ Each job webhook except the Pod webhook calls `IntegrationManager.ApplyDefaultLo
 3. The owner of the job is not managed by Kueue. A child Job of a managed JobSet does not get its own queue name.
 4. The namespace matches `managedJobsNamespaceSelector`. The webhook reads the Namespace only at this step.
 
-The queue manager does not hold a LocalQueue whose `stopPolicy` is not `None` (see [local-queue](local-queue.md#active-condition-reasons)). So while the `default` LocalQueue is held, the webhook does not add the label to new jobs.
+The queue manager does not hold a LocalQueue whose `stopPolicy` is not `None` (see [local-queue](local-queue.md#active-condition-reasons)). So while the `default` LocalQueue is held, the webhook does not add the label to new jobs.[^pkg-controller-core-localqueue_controller.go-354e][^pkg-cache-queue-manager.go-354e]
+
+**Known limitation: a held `default` LocalQueue lets jobs run outside Kueue ([issue #20626](https://github.com/kubernetes-sigs/kueue/issues/20626)).** With `stopPolicy: Hold` or `HoldAndDrain` on the `default` LocalQueue, a new job without a queue name gets no label and is not suspended. It starts at once, without a Workload and without quota. After the LocalQueue resumes, the job is already running, so the label cannot be added, and the job stays outside Kueue. Two more effects come from the same lookup:[^issue-20626]
+
+- `validateUpdateForQueueName` accepts an update that removes the queue name, because it also sees no `default` LocalQueue.
+- With `manageJobsWithoutQueueName: true`, the job is suspended but gets no queue name. Thus, it waits for a LocalQueue that it does not reference.
+
+The issue expects the job to get `queue-name: default`, stay suspended, and wait until the LocalQueue resumes. The `managedBy` lookup had the same root cause and now reads the scheduler cache, which keeps held LocalQueues. PR #20627 proposes the same change for the default LocalQueue lookup.[^issue-20626]
 
 ### Updates to running workloads (pr-17865)
 
@@ -115,3 +128,6 @@ Users can submit jobs without any Kueue-specific labels and they will be automat
 [^pkg-controller-jobs-pod-pod_webhook.go]: [`pkg/controller/jobs/pod/pod_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L118-L164)
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`, v0.19.12 (#17865)](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.19.md#L234)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`, v0.20.5 (#18159)](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md#L352)
+[^issue-20626]: [issue #20626](https://github.com/kubernetes-sigs/kueue/issues/20626)
+[^pkg-controller-core-localqueue_controller.go-354e]: [`pkg/controller/core/localqueue_controller.go` L258-L270](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/localqueue_controller.go#L258-L270)
+[^pkg-cache-queue-manager.go-354e]: [`pkg/cache/queue/manager.go` L533-L539](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/manager.go#L533-L539)

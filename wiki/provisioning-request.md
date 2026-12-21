@@ -103,7 +103,13 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20980
   - id: pr-21133
     resource: https://github.com/kubernetes-sigs/kueue/pull/21133
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:10:54Z" }
+  - id: issue-20719
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20719
+  - id: pkg-controller-admissionchecks-provisioning-controller.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/provisioning/controller.go#L695-L762
+  - id: pkg-util-admissioncheck-admissioncheck.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/admissioncheck/admissioncheck.go#L246-L270
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
@@ -153,6 +159,8 @@ The fields of `ProvisioningRequestConfigSpec` at `272f3f31d`:[^apis-kueue-v1beta
 | `podSetMergePolicy` | `IdenticalPodTemplates` or `IdenticalWorkloadSchedulingRequirements`. It merges similar PodSets into one PodSet of the request. |
 
 `managedResources` narrows which resources trigger a PR — e.g. for an MPIJob, this avoids creating a PR for the non-GPU launcher replica while still requesting capacity for the GPU workers ([issue #2260](https://github.com/kubernetes-sigs/kueue/issues/2260)).
+
+**How a PodSet matches `managedResources`.** `hasManagedResources` and `requiredPodSets` call `managedPodSetAssignment` for each PodSet with `count > 0`. It uses `admissioncheck.PodUsesResources`. A PodSet matches when one of these names a managed resource: the Pod-level `resources`, a non-zero entry of `ResourceUsage` in the PodSet's `PodSetAssignment`, or the requests or limits of an init container or container.[^pkg-controller-admissionchecks-provisioning-controller.go-354e][^pkg-util-admissioncheck-admissioncheck.go-354e] The `ResourceUsage` check lets a DRA logical resource match. Example: a PodSet gets its device only from a ResourceClaimTemplate, and `deviceClassMappings` charges it as `example.com/gpu`. Before [PR #20829](https://github.com/kubernetes-sigs/kueue/pull/20829), `managedResources: [example.com/gpu]` did not select this PodSet. The check went to `Ready` with "the provisioning request is not needed", and Kueue admitted the Workload without provisioned capacity.[^issue-20719] Because `ResourceUsage` holds the resource names after `resourceTransformations`, a transformed output name also matches. The CapacityBuffer check uses the same matcher (see [admission-check](admission-check.md)).
 
 ## Per-flavor gating via `admissionChecksStrategy`
 
@@ -310,6 +318,9 @@ The merge policy also keeps PodSets that need different capacity apart (limits-o
 - [feature-gates](feature-gates.md) — gate lifecycle (AdmissionCheck retries are configuration-controlled, not gated).
 
 [^pr-13015]: [PR #13015](https://github.com/kubernetes-sigs/kueue/pull/13015)
+[^issue-20719]: [issue #20719](https://github.com/kubernetes-sigs/kueue/issues/20719)
+[^pkg-controller-admissionchecks-provisioning-controller.go-354e]: [`pkg/controller/admissionchecks/provisioning/controller.go` L695-L762](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/provisioning/controller.go#L695-L762)
+[^pkg-util-admissioncheck-admissioncheck.go-354e]: [`pkg/util/admissioncheck/admissioncheck.go` L246-L270](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/admissioncheck/admissioncheck.go#L246-L270)
 [^pr-14916]: [PR #14916](https://github.com/kubernetes-sigs/kueue/pull/14916)
 [^pr-16514]: [PR #16514](https://github.com/kubernetes-sigs/kueue/pull/16514)
 [^pr-17119]: [PR #17119](https://github.com/kubernetes-sigs/kueue/pull/17119)

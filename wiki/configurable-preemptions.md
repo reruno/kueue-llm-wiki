@@ -112,7 +112,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/preemption/partial_preemption.go#L156-L257
   - id: pkg-scheduler-preemption-classical_strategy.go-2d1f
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/scheduler/preemption/classical_strategy.go#L91-L100
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:47:00Z" }
+  - id: issue-20730
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20730
+  - id: pkg-controller-core-clusterqueue_controller.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/clusterqueue_controller.go#L425-L453
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
@@ -269,6 +273,8 @@ Part 1 of the time-based-filter work (issue-13396): plumbing so a Workload is re
 
 A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` moves to the inadmissible list, and creating, deleting or editing that `PreemptionConfig` used to leave it pending until an unrelated event. A PreemptionConfig controller, registered only when `ConfigurablePreemptions` is enabled, now retries the inadmissible Workloads of the ClusterQueues that reference the config on create, on delete and on spec changes (`metadata.generation`). It only touches in-memory queues, so it runs on every replica (`NeedLeaderElection: false`)[^pr-19011]. On main, a label-only update also triggers a retry when `ConfigurablePreemptionLimits` is enabled, because `PreemptionLimit` objects select `PreemptionConfig` objects by label. An annotation-only update is ignored[^pkg-controller-core-preemptionconfig_controller.go-0d9e].
 
+A change on the ClusterQueue side also retries the inadmissible Workloads. The ClusterQueue `Update` handler calls `preemptionConfigChangedEffectively`. This function returns true when `ConfigurablePreemptions` is enabled and the `kueue.x-k8s.io/preemption-config-name` annotation changed (added, removed or set to a different name). The handler then calls `qManager.UpdateClusterQueue` with `requeueInadmissibleWorkloads=true`, as for a spec or quota change[^pkg-controller-core-clusterqueue_controller.go-354e]. Before [PR #20737](https://github.com/kubernetes-sigs/kueue/pull/20737), an annotation change did not cause a retry. A Workload that the new config can admit stayed pending until an unrelated event[^issue-20730].
+
 ## Time constraints (`timeConstraints`, Alpha, v0.21 development; pr-17600, pr-19673, docs pr-19686)
 
 A candidate selector can carry `timeConstraints` with `execution` and/or `sinceCreation` (at least one is required; when both are set a candidate must satisfy both, logical AND). Each constraint takes `minSeconds`, `maxSeconds` and `comparison`. Fields inside one constraint are ANDed, and `minSeconds` must be `<= maxSeconds` when both are set. Both filters feed the `WLTimeFilters` / retry-time plumbing above (*Timed requeue*).
@@ -311,6 +317,9 @@ With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionL
 - [cluster-queue](cluster-queue.md) — the annotation lives here.
 - [feature-gates](feature-gates.md)
 - [topology-aware-scheduling](topology-aware-scheduling.md) — `QuotaFeasibleAndInsufficientTopology`.
+
+[^issue-20730]: [issue #20730](https://github.com/kubernetes-sigs/kueue/issues/20730)
+[^pkg-controller-core-clusterqueue_controller.go-354e]: [`pkg/controller/core/clusterqueue_controller.go` L425-L453](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/clusterqueue_controller.go#L425-L453)
 
 [^pr-15889]: [PR #15889](https://github.com/kubernetes-sigs/kueue/pull/15889)
 [^pr-15913]: [PR #15913](https://github.com/kubernetes-sigs/kueue/pull/15913)

@@ -169,6 +169,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21414
   - id: pr-21421
     resource: https://github.com/kubernetes-sigs/kueue/pull/21421
+  - id: issue-19971
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19971
+  - id: pkg-scheduler-preemption-classical_strategy.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/classical_strategy.go#L60-L107
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
@@ -299,11 +303,13 @@ A `ReclaimWithoutBorrowing` candidate is valid only in an attempt that does not 
 
 **Validity check during the walk.** [`candidateIsValid`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go#L170) runs for each candidate after the earlier removals. It drops a candidate of another ClusterQueue if that ClusterQueue, or a Cohort between it and the lowest common ancestor, is now within nominal quota. Same-queue candidates are always valid.
 
-**Borrowing attempts.** The strategy yields one or two `PreemptionStrategy` values, one for each `allowBorrowing` value. The order is at [`classical_strategy.go:77`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical_strategy.go#L77):
+**Borrowing attempts.** The strategy yields one or two `PreemptionStrategy` values, one for each `allowBorrowing` value. The order is at [`classical_strategy.go:77`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/classical_strategy.go#L77-L86):[^pkg-scheduler-preemption-classical_strategy.go-354e]
 
-1. Only `true`: if no candidate comes from other ClusterQueues, or if `borrowWithinCohort` is `Never` and the preemptor ClusterQueue is not below nominal quota in `frsNeedPreemption`.
-2. `false`, then `true`: if `borrowWithinCohort` is `Never` and there is no hierarchy candidate.
-3. `true`, then `false`: in all other cases.
+1. Only `true`: if no candidate comes from other ClusterQueues.
+2. `false`, then `true`: if `borrowWithinCohort` is `Never`, there is no hierarchy candidate, and the preemptor ClusterQueue is below nominal quota in a resource of `frsNeedPreemption`.
+3. `true`, then `false`: in all other cases. This includes a preemptor ClusterQueue that is at or above its nominal quota.
+
+The third case is a fix of [PR #20498](https://github.com/kubernetes-sigs/kueue/pull/20498). Before it, a `borrowWithinCohort: Never` ClusterQueue at or above nominal quota got only the `true` attempt. The `true` attempt skips `ReclaimWithoutBorrowing` candidates of other ClusterQueues. Thus, the search missed a plan that needs a same-queue preemption plus a reclaim from a borrowing peer. Example from the issue: ClusterQueue A (4 CPU nominal, 4 used by priority 0) and B (nominal lowered from 8 to 4, 8 used). A new 4-CPU Workload of priority 10 in A got no targets, but the eviction of A's Workload and one of B's Workloads makes it fit without borrowing.[^issue-19971] The final quota check (`workloadQuotaFits` with the attempt's `allowBorrowing`) still rejects a plan that needs borrowing in the `false` attempt.
 
 With `ConfigurablePreemptions`, each attempt appends the candidates of the `PreemptionConfig` after the classical candidates.
 
@@ -486,6 +492,8 @@ The `stopPolicy` doc text "Admitted workloads will run to completion" means that
 [^pr-19801]: [PR #19801](https://github.com/kubernetes-sigs/kueue/pull/19801)
 [^pkg-workload-partial_preemption.go-mk-354e]: [`pkg/workload/partial_preemption.go#L44-L80`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/partial_preemption.go#L44-L80)
 [^issue-21414]: [Issue #21414](https://github.com/kubernetes-sigs/kueue/issues/21414)
+[^issue-19971]: [Issue #19971](https://github.com/kubernetes-sigs/kueue/issues/19971)
+[^pkg-scheduler-preemption-classical_strategy.go-354e]: [`pkg/scheduler/preemption/classical_strategy.go` L60-L107](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/classical_strategy.go#L60-L107)
 [^pr-21421]: [PR #21421](https://github.com/kubernetes-sigs/kueue/pull/21421)
 [^pr-19802]: [PR #19802](https://github.com/kubernetes-sigs/kueue/pull/19802)
 [^pr-20793]: [PR #20793](https://github.com/kubernetes-sigs/kueue/pull/20793)

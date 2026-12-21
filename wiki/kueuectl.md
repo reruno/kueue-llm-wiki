@@ -141,7 +141,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/list/list_pods.go#L201-L220
   - id: cmd-kueuectl-app-delete-delete_workload.go-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/kueuectl/app/delete/delete_workload.go#L252-L283
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:47:54Z" }
+  - id: issue-19972
+    resource: https://github.com/kubernetes-sigs/kueue/issues/19972
+  - id: cmd-kueuectl-app-list-list_workload.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload.go#L505-L523
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -172,7 +176,7 @@ Ships as a standalone binary and a `kubectl` plugin (`kubectl kueue ...`). The p
 
 **Stop policies.** `HoldAndDrain` stops new admissions and evicts the admitted Workloads. `Hold` stops new admissions and lets the admitted Workloads finish[^cmd-kueuectl-app-stop-stop_clusterqueue.go-L155].
 
-**Queue position.** For each pending Workload, `list workload` calls the Visibility API endpoint `clusterqueues/<cq>/pendingworkloads` once for each ClusterQueue. It prints `positionInLocalQueue` in the "Position in Queue" column. If the endpoint returns NotFound, the column stays empty[^cmd-kueuectl-app-list-list_workload.go-L487]. The call uses the default `limit` of 1000, so a Workload after position 1000 gets no position (an inference from the code). See [visibility-api](visibility-api.md).
+**Queue position.** For each pending Workload, `list workload` calls the Visibility API endpoint `clusterqueues/<cq>/pendingworkloads` once for each ClusterQueue. It prints `positionInLocalQueue` in the "Position in Queue" column. If the endpoint returns NotFound, the column stays empty[^cmd-kueuectl-app-list-list_workload.go-L487]. If the endpoint returns Forbidden, the command also continues with an empty column. It prints `Warning: no access to clusterqueues/pendingworkloads; POSITION IN QUEUE is empty` to stderr one time. Other errors stop the command.[^cmd-kueuectl-app-list-list_workload.go-354e] Before [PR #20065](https://github.com/kubernetes-sigs/kueue/pull/20065), a Forbidden error stopped the full command. Thus, a namespace user who can list Workloads but cannot get `clusterqueues/pendingworkloads` got no list.[^issue-19972] `kueuectl` does not use the namespaced LocalQueue visibility endpoint as a fallback. The call uses the default `limit` of 1000, so a Workload after position 1000 gets no position (an inference from the code). See [visibility-api](visibility-api.md).
 
 **History.** The CLI grew during v0.6 and v0.7. The tracking issues are create ([issue #2113](https://github.com/kubernetes-sigs/kueue/issues/2113)), list ([issue #2135](https://github.com/kubernetes-sigs/kueue/issues/2135), [issue #2114](https://github.com/kubernetes-sigs/kueue/issues/2114)), stop and resume ([issue #2132](https://github.com/kubernetes-sigs/kueue/issues/2132), [issue #2133](https://github.com/kubernetes-sigs/kueue/issues/2133), [issue #2137](https://github.com/kubernetes-sigs/kueue/issues/2137), [issue #2138](https://github.com/kubernetes-sigs/kueue/issues/2138), [issue #2139](https://github.com/kubernetes-sigs/kueue/issues/2139)), pass-through ([issue #2180](https://github.com/kubernetes-sigs/kueue/issues/2180)) and `list pods` ([issue #2204](https://github.com/kubernetes-sigs/kueue/issues/2204)). The drain and hold modes have separate flaky-test issues ([issue #2247](https://github.com/kubernetes-sigs/kueue/issues/2247), [issue #2245](https://github.com/kubernetes-sigs/kueue/issues/2245)).
 
@@ -377,6 +381,8 @@ The confirmation prompt listed Workloads in map-iteration order and inserted bla
 [^cmd-kueuectl-app-cmd.go]: [`cmd/kueuectl/app/cmd.go#L57`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/cmd.go#L57)
 [^cmd-kueuectl-app-stop-stop_clusterqueue.go-L155]: [`cmd/kueuectl/app/stop/stop_clusterqueue.go#L155`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/stop/stop_clusterqueue.go#L155)
 [^cmd-kueuectl-app-list-list_workload.go-L487]: [`cmd/kueuectl/app/list/list_workload.go#L487`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/list/list_workload.go#L487)
+[^issue-19972]: [issue #19972](https://github.com/kubernetes-sigs/kueue/issues/19972)
+[^cmd-kueuectl-app-list-list_workload.go-354e]: [`cmd/kueuectl/app/list/list_workload.go` L505-L523](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueuectl/app/list/list_workload.go#L505-L523)
 [^cmd-kueuectl-app-passthrough-passthrough.go-L52]: [`cmd/kueuectl/app/passthrough/passthrough.go#L52`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueuectl/app/passthrough/passthrough.go#L52)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/CHANGELOG/CHANGELOG-0.21.md)
 [^issue-20746]: [Issue #20746](https://github.com/kubernetes-sigs/kueue/issues/20746)

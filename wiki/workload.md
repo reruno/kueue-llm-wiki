@@ -113,7 +113,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18931
   - id: pkg-util-limitrange-limitrange.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/limitrange/limitrange.go#L142-L158
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:27:57Z" }
+  - id: issue-21431
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21431
+  - id: pkg-workload-patching-patching.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/patching/patching.go#L320-L332
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -164,7 +168,7 @@ PodSet fields ([`PodSet`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31
 | [`requeueState`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L746) | `count` and `requeueAt` for the requeue backoff. |
 | [`reclaimablePods`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L754) | For each PodSet, the Pods that no longer need quota. |
 | [`admissionChecks`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L763) | At most 8 check states: `name`, `state`, `message`, `podSetUpdates`, `requeueAfterSeconds`, `retryCount`. |
-| [`resourceRequests`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L774) | The requests that Kueue computed for a Workload without admission. Empty while `admission` is set. |
+| [`resourceRequests`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L774) | The requests that Kueue computed for a Workload without admission. Empty while `admission` is set. Known limitation ([issue #21431](https://github.com/kubernetes-sigs/kueue/issues/21431)): with the `WorkloadRequestUseMergePatch` gate (Alpha since v0.14, off), the field is not cleared at quota reservation. Only the SSA path of `PatchAdmissionStatus` runs `prepareWorkloadPatch`, which clears it, and `SetQuotaReservation` does not clear it.[^pkg-workload-patching-patching.go-354e][^issue-21431] |
 | [`accumulatedPastExecutionTimeSeconds`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L780) | The admitted time of earlier admit and evict cycles. |
 | [`schedulingStats`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L785) | `evictions` counted by `reason` and `underlyingCause`. |
 | [`nominatedClusterNames`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L796), [`clusterName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/apis/kueue/v1beta2/workload_types.go#L807) | MultiKueue placement. They are mutually exclusive, and `clusterName` cannot change once set (CEL). |
@@ -323,6 +327,8 @@ A Workload with **zero** `OwnerReferences` has no job reconciler to clear its re
 - [workload-resource-adjustment](workload-resource-adjustment.md) — how the requests that count against quota are recomputed from LimitRange defaults, and the raw-vs-adjusted split in `workload.Info`.
 
 [^pr-17573]: [PR #17573](https://github.com/kubernetes-sigs/kueue/pull/17573)
+[^issue-21431]: [issue #21431](https://github.com/kubernetes-sigs/kueue/issues/21431)
+[^pkg-workload-patching-patching.go-354e]: [`pkg/workload/patching/patching.go` L320-L332](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/patching/patching.go#L320-L332)
 [^pr-17727]: [PR #17727](https://github.com/kubernetes-sigs/kueue/pull/17727)
 [^pr-17810]: [PR #17810](https://github.com/kubernetes-sigs/kueue/pull/17810)
 [^issue-14811]: [issue #14811](https://github.com/kubernetes-sigs/kueue/issues/14811)

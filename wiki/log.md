@@ -4,6 +4,21 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 5/9)
+
+Sources used: issue-19971, issue-19972, issue-20626, issue-20667, issue-20719, issue-20730, issue-21197, issue-21262, issue-21339, issue-21431, issue-18780. Code checked at kueue@354e0027e. The wiki already covers these closed issues: issue-16666, issue-17022, issue-17542, issue-17907, issue-18653, issue-19933, issue-19937, issue-20663, issue-21079, issue-21083, issue-21152, issue-16276. The other files of this part are feature requests, umbrellas, investigations, flakes, cleanups and test changes, issues with only an open fix PR and too little detail (for example issue-21433, issue-21466), and issue-21434, which a comment names a duplicate of issue-13320 (already on [fair-sharing](fair-sharing.md)).
+
+- [preemption](preemption.md): The classical borrowing attempts at HEAD: a ClusterQueue at or above nominal quota now also gets the `allowBorrowing=false` attempt, so a same-queue preemption plus a cohort reclaim is found (issue-19971, PR #20498).
+- [configurable-preemptions](configurable-preemptions.md): A change of the `preemption-config-name` annotation on a ClusterQueue retries its inadmissible Workloads (`preemptionConfigChangedEffectively`; issue-20730, PR #20737).
+- [dynamic-quota-orchestration](dynamic-quota-orchestration.md): `applyEffectiveQuotas` writes increases, then mixed, then decreases, and defers the rest after a failed increase (issue-21262, PR #21271). Code-map row updated.
+- [provisioning-request](provisioning-request.md): How a PodSet matches `managedResources`, including the `ResourceUsage` check for DRA logical resources (issue-20719, PR #20829).
+- [dra](dra.md): DeviceClass names are validated as DNS-1123 subdomains (issue-18780, PR #18990). New known limitation: a mapping with capacity sources for two drivers refuses or double-charges requests (issue-21197).
+- [kueuectl](kueuectl.md): `list workload` continues with an empty position column and a warning on a Forbidden visibility call (issue-19972, PR #20065).
+- [deployment](deployment.md): New Helm value `metrics.serviceMonitor.authorization` (issue-21339, PR #21411).
+- [local-queue-defaulting](local-queue-defaulting.md): New known limitation: a held `default` LocalQueue lets jobs run outside Kueue (issue-20626).
+- [cluster-queue](cluster-queue.md): New known limitation: a PodSet with only skipped requests stops flavor assignment (issue-20667).
+- [workload](workload.md): New known limitation: `status.resourceRequests` is not cleared at quota reservation with `WorkloadRequestUseMergePatch` (issue-21431).
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 4/9)
 
 Sources used: pr-21471, pr-21333, pr-21338, pr-21373, pr-21401, pr-21399, issue-13320, issue-20725. Code checked at kueue@354e0027e. The other files of this part are WAS PRs that the wiki already covers (pr-13045, pr-13192, pr-13261, pr-16483, pr-17679, pr-17680, pr-17681, pr-21134 with issue-21121, pr-15001), open PRs and KEPs (for example pr-17402, pr-20798, pr-20861, pr-20968, pr-21119, pr-21127, pr-21199, pr-21352, pr-21445, pr-21474), test, CI, fixture and docs-site changes (for example pr-21162, pr-21193, pr-21253, pr-21268, pr-21270, pr-21294 to pr-21297, pr-21314, pr-21316, pr-21422, pr-21440, pr-21205, pr-18119, pr-21194, pr-21315, pr-21468), the closed pr-21403, open feature requests, and issues that the triage bot closed as not planned. Issue-15838 (Concurrent Admission) is already on [concurrent-admission](concurrent-admission.md). Issue-12913, issue-13697 and issue-12480 are closed, and the wiki already has their changes.

@@ -238,6 +238,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/dra/capacity.go#L189-L251
   - id: pkg-controller-core-workload_controller.go-handlers-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/workload_controller.go#L2625-L2750
+  - id: issue-18780
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18780
+  - id: issue-21197
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21197
+  - id: pkg-dra-capacity.go-processcap-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/dra/capacity.go#L137-L187
+  - id: pkg-config-validation.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/config/validation.go#L632-L637
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -365,6 +373,8 @@ The fields of the DRA configuration at the fixed commit:[^apis-config-v1beta2-co
 
 Each `sources[]` entry sets exactly one of `counter` and `capacity`. Kueue compiles the `deviceSelector` CEL expression when it loads the Configuration.
 
+`validateDeviceClassName` checks each entry of `deviceClassMappings[].deviceClassNames` and of `excludeDeviceClassNames` as a DNS-1123 subdomain (`IsDNS1123Subdomain`), the naming rule of a DeviceClass object.[^pkg-config-validation.go-354e] Before [PR #18990](https://github.com/kubernetes-sigs/kueue/pull/18990), both lists used label-key validation. That rejected valid DeviceClass names longer than 63 characters, for example 60 `a` characters plus `.example.com`, and the controller manager did not start with such a Configuration.[^issue-18780]
+
 ### Qualified-name validation: more than one slash is now rejected
 
 `validateQualifiedName` (`pkg/config/validation.go`) — a port of upstream Kubernetes' DRA resource validation, and today reached only from `DeviceClassMapping.Sources[].Capacity.Name` — switched on the number of `/`-separated parts and handled **only** `len(parts) == 1` and `len(parts) == 2`. A name with two or more slashes (`a/b/c`) matched neither case, so `allErrs` stayed empty and the value was **silently accepted**, producing a mapping that could never match any device. [PR #14951](https://github.com/kubernetes-sigs/kueue/pull/14951) (fixes [issue #14846](https://github.com/kubernetes-sigs/kueue/issues/14846), cherry-picked to release-0.19 as [PR #14953](https://github.com/kubernetes-sigs/kueue/pull/14953)) adds a `default:` case emitting `field.Invalid`. **Correction to an earlier reading in this wiki**: [issue #14846](https://github.com/kubernetes-sigs/kueue/issues/14846) was previously logged as closed-not-a-bug on the assumption the `IsLabelKey` refactor already covered it; the merged fix and its release note ("Fixed config validation silently accepting capacity names with more than one slash, which produced a mapping that never matched any device") show the gap was real.
@@ -391,6 +401,7 @@ Note the ratcheting argument that made failing fast acceptable here: this field 
 - **No Topology-Aware Scheduling** — this alpha limit is superseded for feasibility: `KueueDRADeviceFeasibility` runs inside the TAS placement path.[^keps-2941-DRA-README.md]
 - ~~**No CEL selectors**~~ / ~~**No AdminAccess or device constraints**~~ — **Correction (2026-10-21)**: these two bullets are outdated. In the snapshot code (`pkg/dra/claims.go` at kueue@8922c563e), CEL selectors are compiled (`validateCELSelectors`) and checked against devices (`validateCELSelectorsAgainstDevices`). The CHANGELOG dates CEL support to v0.18.0 (#9742) and acceptance of `devices.constraints` / device config to v0.19 (#12451). `adminAccess: true` has been accepted with zero charge since v0.20.0 (pr-13642.md), and `firstAvailable` is supported behind `KueueDRAIntegrationPrioritizedList` (see *Prioritized lists* below). The earlier text cited the same file at an older revision[^pkg-dra-claims.go][^CHANGELOG-CHANGELOG-0.18.md][^CHANGELOG-CHANGELOG-0.19.md][^pr-13642].
 - **Docs correction (pr-19988, 2026-11-30).** The concept page still listed device `constraints`, `config` and `adminAccess: true` as unsupported. `constraints` and `config` have been accepted since v0.19.0 (#12451) and are charged like any other claim: the quota check does not read constraints, and the TAS device check passes the whole claim spec to the kube-scheduler allocator (`pkg/cache/scheduler/dra/claims.go`). `adminAccess: true` requests are skipped ahead of the `allocationMode: All` check since v0.20.0 (#13642), in the counter and capacity paths too, so the exceptions to "`All` is not supported" also include `adminAccess` requests. Kueue still checks CEL selectors of an `adminAccess` request (a MultiKueue manager skips that check)[^pr-19988].
+- **Capacity sources for two drivers in one mapping (known limitation).** `processCapacityCharge` walks all `capacity` sources of the mapping for each request. For each source it matches devices of that source's driver, fails when fewer devices match than `count`, and adds the charge to the quota resource.[^pkg-dra-capacity.go-processcap-354e] Thus, with sources for `driver-a` and `driver-b` in one mapping, a request that reaches only one driver fails with `insufficient matching devices for capacity driver: 0 device(s) match but 1 requested`. A request that reaches both drivers is charged two times (`921600` becomes `1843200`). The `firstAvailable` path (`servableCapacityCharge`) has the same problem.[^issue-21197]
 - **AllocationMode=All not supported** — `chargesForClaimSpec` rejects it with `AllocationMode 'All' is not supported`. Two exceptions: an `adminAccess` request, and a request for a class in `excludeDeviceClassNames`. Kueue skips both before the check.[^pkg-dra-claims.go]
 - **GPU time-slicing / MPS through extended resources** — not supported. Correct quota for shared devices needs consumable-capacity support in the DRA driver and in Kueue. MPS also needs KEP-5691 (restricted sharing). The KEP tracks this in issue #15550.[^keps-2941-DRA-README.md]
 
@@ -697,6 +708,10 @@ Two queues can hold a DRA Workload back. They react to a ResourceSlice event in 
 [^pr-17294]: [PR #17294](https://github.com/kubernetes-sigs/kueue/pull/17294)
 [^pr-16857]: [PR #16857](https://github.com/kubernetes-sigs/kueue/pull/16857)
 [^pr-18632]: [PR #18632](https://github.com/kubernetes-sigs/kueue/pull/18632)
+[^issue-18780]: [issue #18780](https://github.com/kubernetes-sigs/kueue/issues/18780)
+[^issue-21197]: [issue #21197](https://github.com/kubernetes-sigs/kueue/issues/21197)
+[^pkg-dra-capacity.go-processcap-354e]: [`pkg/dra/capacity.go` L137-L187](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/dra/capacity.go#L137-L187)
+[^pkg-config-validation.go-354e]: [`pkg/config/validation.go` L632-L637](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/config/validation.go#L632-L637)
 [^pr-17916]: [PR #17916](https://github.com/kubernetes-sigs/kueue/pull/17916)
 [^pr-18133]: [PR #18133](https://github.com/kubernetes-sigs/kueue/pull/18133)
 [^pr-18809]: [PR #18809](https://github.com/kubernetes-sigs/kueue/pull/18809)

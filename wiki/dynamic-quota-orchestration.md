@@ -108,7 +108,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/core.go
   - id: pkg-features-kube_features.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:27:13Z" }
+  - id: issue-21262
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21262
+  - id: pkg-controller-core-dqo-distribution.go-354e002
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution.go#L306-L388
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -203,7 +207,7 @@ The object has one field, `spec.managerSubtreeRootRef` (`kind` and `name`). A CE
 | [`calculateAllocations`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L272) | Splits each `(flavor, resource)` pair over the participants. |
 | [`distributeCapacityProportionally`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L440) | The largest-remainder method. |
 | [`buildEffectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L515) | Copies `spec.resourceGroups` and puts in the allocated `nominalQuota`. |
-| [`applyEffectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L299) | Writes the status of each ClusterQueue, then each Cohort, and returns the renewal time. |
+| [`applyEffectiveQuotas`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution.go#L323) | Writes the status of each target in the order increases, mixed, decreases (see *Write order of a redistribution*), and returns the renewal time. |
 | [`nextExpirationTime`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/dqo/distribution.go#L368) | Keeps or renews `expirationTime`. |
 | [`resourcegroups.EffectiveResourceGroups`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/resourcegroups/effective.go#L27) | The switch between effective and spec quota for all consumers. |
 | [`dqo.SetActiveCondition`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/util/dqo/effective.go#L51) | Sets `EffectiveQuotaActive` on a ClusterQueue or Cohort. |
@@ -320,6 +324,7 @@ Source: pr-18314.md (implements the KEP-12382 update pr-18111.md). Problem: afte
 ## Distribution condition reporting
 
 - **`DistributionIncomplete` ([PR #18552](https://github.com/kubernetes-sigs/kueue/pull/18552); v0.20.6 via pr-18675).** If a participant's status update fails mid-redistribution, the reconcile errors but used to keep `Distributed=True` although persisted quotas were a mix of old and new. It now sets `Distributed=Unknown` with reason `DistributionIncomplete` (Unknown, not False, so DQO ownership/takeover rules, which key off `Distributed=False`, are unaffected) and restores `True/QuotasDistributed` after a successful reconcile. This does **not** make redistribution atomic or admission-safe: briefly, reservations can exceed discovered capacity. This is a known limitation on main ([issue #18548](https://github.com/kubernetes-sigs/kueue/issues/18548)).
+- **Write order of a redistribution ([PR #21271](https://github.com/kubernetes-sigs/kueue/pull/21271), fixes [issue #21262](https://github.com/kubernetes-sigs/kueue/issues/21262)).** The DQO writes `status.effectiveQuotas` one object at a time, and the scheduler cache sees each write separately. Before the fix, the DQO wrote all ClusterQueues and then all Cohorts in list order. If a decrease came before its compensating increase, the sum of nominal quota in the subtree went below the usage for a short time. The scheduler then saw a negative available capacity at the root and preempted more Workloads than necessary. The issue example preempts 576 units for a 64-unit Workload.[^issue-21262] Now `applyEffectiveQuotas` puts each target in one of three groups and writes them in this order: targets with only increases, targets with increases and decreases, and targets with only decreases or renewals. If an update that has an increase fails, the DQO does no more quota changes in this reconcile. It continues only the renewals of `expirationTime`, and retries the rest at the next reconcile.[^pkg-controller-core-dqo-distribution.go-354e002] The order accepts a short overcommit, so it does not fix [issue #18548](https://github.com/kubernetes-sigs/kueue/issues/18548). The redistribution is still not atomic.[^issue-21262]
 - **Message truncation ([PR #18578](https://github.com/kubernetes-sigs/kueue/pull/18578), fixes issue-18570; v0.20.6).** `setDistributionCondition` passes messages through `api.TruncateConditionMessage`; messages over 32 KiB were rejected by the API server. `setDiscoveryCondition` was not changed in that PR.
 
 ## Handoff after subtree changes ([PR #18594](https://github.com/kubernetes-sigs/kueue/pull/18594))
@@ -391,3 +396,5 @@ Source: pr-18382.md (KEP-17401), raw/kueue/pkg/controller/admissionchecks/multik
 [^pr-20270]: [PR #20270](https://github.com/kubernetes-sigs/kueue/pull/20270)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md)
+[^issue-21262]: [issue #21262](https://github.com/kubernetes-sigs/kueue/issues/21262)
+[^pkg-controller-core-dqo-distribution.go-354e002]: [`pkg/controller/core/dqo/distribution.go` L306-L388](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/dqo/distribution.go#L306-L388)

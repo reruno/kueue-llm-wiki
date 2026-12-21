@@ -34,7 +34,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/processing-plan.yaml
   - id: pr-16312
     resource: https://github.com/kubernetes-sigs/kueue/pull/16312
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:29:57Z" }
+  - id: issue-21339
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21339
+  - id: charts-kueue-templates-prometheus-monitor.yaml-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/templates/prometheus/monitor.yaml#L31-L40
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -104,6 +108,7 @@ The chart is `charts/kueue`. `Chart.yaml` has the chart version (`APP_VERSION`) 
 | `controllerManager.podDisruptionBudget.enabled` | `false` | Adds a PodDisruptionBudget with `minAvailable: 1`. |
 | `enableCertManager`, `certManager.issuerRef` | `false`, `{}` | Use cert-manager for certificates (see below). |
 | `enablePrometheus`, `metrics.prometheusNamespace`, `metrics.serviceMonitor.tlsConfig` | `false`, `monitoring`, `{}` | Add the `ServiceMonitor` and its Role. |
+| `metrics.serviceMonitor.authorization` | `{}` | An `authorization` block for the ServiceMonitor endpoint, for example `type: Bearer` and `credentials: {name, key}` of a Secret in the release namespace. When set, the chart renders `authorization` and omits `bearerTokenFile`. When empty, the endpoint keeps `bearerTokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token`.[^charts-kueue-templates-prometheus-monitor.yaml-354e] Use it when Prometheus sets `arbitraryFSAccessThroughSMs.deny: true`, because the Prometheus Operator then rejects a ServiceMonitor with `bearerTokenFile`.[^issue-21339] Added by [PR #21411](https://github.com/kubernetes-sigs/kueue/pull/21411). |
 | `enableVisibilityAPF` | `false` | Add the visibility FlowSchema and PriorityLevelConfiguration. |
 | `enableVisibilityAuthReaderRoleBinding` | `true` | Create the RoleBinding in `kube-system`. Set `false` when a GitOps project cannot write to `kube-system`, and create it out of band. |
 | `enableMutatingAdmissionPolicy` | `false` | Install the MutatingAdmissionPolicy that clears `nominatedClusterNames` (Kubernetes 1.36+). |
@@ -160,6 +165,8 @@ The visibility API is an aggregated API server inside the manager. It starts whe
 - [release-process](release-process.md) — how releases build and publish these files.
 
 [^config-default-kustomization.yaml]: [`config/default/kustomization.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/default/kustomization.yaml)
+[^issue-21339]: [issue #21339](https://github.com/kubernetes-sigs/kueue/issues/21339)
+[^charts-kueue-templates-prometheus-monitor.yaml-354e]: [`charts/kueue/templates/prometheus/monitor.yaml` L31-L40](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/templates/prometheus/monitor.yaml#L31-L40)
 [^config-alpha-enabled-manager_config_patch.yaml]: [`config/alpha-enabled/manager_config_patch.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/alpha-enabled/manager_config_patch.yaml)
 [^Makefile-artifacts]: [`Makefile` L416-L430](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L416-L430)
 [^charts-kueue-values.yaml]: [`charts/kueue/values.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/charts/kueue/values.yaml)
