@@ -327,6 +327,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go#L1164
   - id: pr-18125
     resource: https://github.com/kubernetes-sigs/kueue/pull/18125
+  - id: issue-18115
+    resource: https://github.com/kubernetes-sigs/kueue/issues/18115
   - id: pr-19181
     resource: https://github.com/kubernetes-sigs/kueue/pull/19181
   - id: pr-20670
@@ -999,6 +1001,7 @@ The lookup now uses a new `Cache.ClusterQueueForLocalQueue` on the scheduler cac
 [^pkg-controller-jobframework-reconciler.go-bb9d]: [`pkg/controller/jobframework/reconciler.go` at `bb9d0e8ab`](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/controller/jobframework/reconciler.go#L1056-L1078)
 [^pkg-features-kube_features.go-bb9d]: [`pkg/features/kube_features.go` at `bb9d0e8ab`](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go#L1164)
 [^pr-18125]: [PR #18125](https://github.com/kubernetes-sigs/kueue/pull/18125)
+[^issue-18115]: [Issue #18115](https://github.com/kubernetes-sigs/kueue/issues/18115)
 [^pr-19181]: [PR #19181](https://github.com/kubernetes-sigs/kueue/pull/19181)
 [^pr-20670]: [PR #20670](https://github.com/kubernetes-sigs/kueue/pull/20670)
 [^pkg-controller-admissionchecks-multikueue-multikueuecluster.go-354e]: [`pkg/controller/admissionchecks/multikueue/multikueuecluster.go` at `354e0027e`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/multikueue/multikueuecluster.go#L408-L506)

@@ -5,17 +5,17 @@ description: The review process of the Kueue project and the review rules that c
 tags: [reviewers-and-code-quality]
 sources:
   - id: OWNERS
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/OWNERS
   - id: OWNERS_ALIASES
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS_ALIASES
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/OWNERS_ALIASES
   - id: AGENTS.md
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/AGENTS.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/AGENTS.md
   - id: cmd-experimental-skills-OWNERS
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/OWNERS
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/experimental/skills/OWNERS
   - id: .golangci-kal.yaml
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/.golangci-kal.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.golangci-kal.yaml
   - id: hack-make-verify.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk
   - id: pr-4444
     resource: https://github.com/kubernetes-sigs/kueue/pull/4444
   - id: pr-7392
@@ -122,8 +122,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18712
   - id: pr-18799
     resource: https://github.com/kubernetes-sigs/kueue/pull/18799
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:06:28Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:41:19Z" }
+x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 ---
 
 # Review Practices in Kueue
@@ -254,7 +254,7 @@ The lifecycle of a gate is on [Feature Gates](feature-gates.md) and [Code Qualit
 
 ## Correctness and consistency
 
-- Before you change the scheduler or the cache, list the invariants that the change can break. Examples are sticky Workloads, the prevention of preemption loops, and cache coherency under churn (the last from a review comment on PR #10082)[^pr-7392][^pr-10082][^pr-8484]. See [Code Quality: Scheduler/cache performance and correctness](code-quality.md#6-schedulercache-performance-and-correctness).
+- Before you change the scheduler or the cache, list the invariants that the change can break. Examples are sticky Workloads, the prevention of preemption loops, and cache coherency under churn. A review comment on PR #10082 named the sticky Workload invariant[^pr-10082]. A review on PR #7392 named preemption loops[^pr-7392]. A review on PR #8484 named a cache value that Pod, node, flavor and topology changes can make stale[^pr-8484]. See [Code Quality: Scheduler/cache performance and correctness](code-quality.md#6-schedulercache-performance-and-correctness).
 - If code checks one member of a family of annotations, examine the other members too. For TAS, a check for `podset-slice-required-topology` must also cover `podset-slice-required-topology-constraints`[^pr-10282].
 - Keep code that existing cluster objects need for two releases. Add a `TODO` with the target version and an issue for the removal[^pr-8530].
 - If a change moves which object owns a Workload, test the upgrade on a real cluster with an existing job[^pr-8341].
@@ -344,12 +344,12 @@ Other skill fixes: the flake-debugger skill got a correct `gh issue` command[^pr
 - [Release Process](release-process.md)
 - [Security Best Practices](security-best-practices.md)
 
-[^OWNERS]: [`OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS)
-[^OWNERS_ALIASES]: [`OWNERS_ALIASES`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/OWNERS_ALIASES)
-[^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/AGENTS.md)
-[^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/cmd/experimental/skills/OWNERS)
-[^.golangci-kal.yaml]: [`.golangci-kal.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/.golangci-kal.yaml)
-[^hack-make-verify.mk]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk#L198-L223), recipes `_ci_lint_recipe` (uses `.golangci.yaml`) and `_lint_api_recipe` (uses `.golangci-kal.yaml`); targets `ci-lint` and `lint-api` ([L484-L495](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/hack/make/verify.mk#L484-L495))
+[^OWNERS]: [`OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/OWNERS)
+[^OWNERS_ALIASES]: [`OWNERS_ALIASES`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/OWNERS_ALIASES)
+[^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/AGENTS.md)
+[^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/experimental/skills/OWNERS)
+[^.golangci-kal.yaml]: [`.golangci-kal.yaml`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.golangci-kal.yaml)
+[^hack-make-verify.mk]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L201-L226), recipes `_ci_lint_recipe` (uses `.golangci.yaml`) and `_lint_api_recipe` (uses `.golangci-kal.yaml`); targets `ci-lint` and `lint-api` ([L504-L527](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L504-L527))
 [^pr-4444]: [PR #4444](https://github.com/kubernetes-sigs/kueue/pull/4444)
 [^pr-7392]: [PR #7392](https://github.com/kubernetes-sigs/kueue/pull/7392)
 [^pr-8082]: [PR #8082](https://github.com/kubernetes-sigs/kueue/pull/8082)
@@ -363,7 +363,7 @@ Other skill fixes: the flake-debugger skill got a correct `gh issue` command[^pr
 [^pr-8861]: [PR #8861](https://github.com/kubernetes-sigs/kueue/pull/8861)
 [^pr-9359]: [PR #9359](https://github.com/kubernetes-sigs/kueue/pull/9359)
 [^pr-9619]: [PR #9619](https://github.com/kubernetes-sigs/kueue/pull/9619)
-[^pr-10082]: [PR #10082](https://github.com/kubernetes-sigs/kueue/pull/10082)
+[^pr-10082]: [PR #10082](https://github.com/kubernetes-sigs/kueue/pull/10082), review comments on the sticky Workload fix ([link](https://github.com/kubernetes-sigs/kueue/pull/10082#issuecomment-4141356164)) and on requeue batching ([link](https://github.com/kubernetes-sigs/kueue/pull/10082#issuecomment-4141731413))
 [^pr-10145]: [PR #10145](https://github.com/kubernetes-sigs/kueue/pull/10145)
 [^pr-10244]: [PR #10244](https://github.com/kubernetes-sigs/kueue/pull/10244)
 [^pr-10282]: [PR #10282](https://github.com/kubernetes-sigs/kueue/pull/10282)

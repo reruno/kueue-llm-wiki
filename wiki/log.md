@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Audit of review-practices against kueue@354e0027e
+
+Audit of review-practices against kueue@354e0027e: 36 claims checked, 2 fixed.
+
+- [review-practices](review-practices.md): The page said that the "cache coherency under churn" invariant came from a review on PR #10082. That review named the sticky Workload invariant. The cache point came from the review on PR #8484. The page now gives each invariant its own source.
+- [review-practices](review-practices.md): The line anchors of the `hack/make/verify.mk` footnote were stale. They now point to the lint recipes (L201-L226) and to the `ci-lint` and `lint-api` targets (L504-L527). All code links now use commit 354e0027e.
+- [multikueue](multikueue.md): Lint fix only. Added the missing source entry and footnote definition for issue #18115.
+
 ### Audit of multikueue against kueue@354e0027e
 
 Audit of multikueue against kueue@354e0027e: 40 claims checked, 9 fixed.
