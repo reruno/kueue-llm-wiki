@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Audit of workload-lifecycle against kueue@354e0027e
+
+Audit of workload-lifecycle against kueue@354e0027e: 64 claims checked, 4 fixed.
+
+- [workload-lifecycle](workload-lifecycle.md): The writers of `Finished` did not list the job reconciler paths `reconcileSuspendedJob` (`FailedToStart`) and `ensurePrebuiltWorkloadInSync` (`OutOfSync`). The table now names them (errata `2026-12-20-workload-lifecycle-finished-writers`).
+- [workload-lifecycle](workload-lifecycle.md): Step 11 of `Reconcile` and the `QuotaReserved` row said that the Workload reconciler writes only the reason of a missing or stopped queue. With `UnadmittedWorkloadsObservability` (Beta, on by default since 0.20), it also writes `Deactivated`, `Misconfigured`, `AdmissionGated`, a cached no-fit reason and `PendingEvaluation`.
+- [workload-lifecycle](workload-lifecycle.md): `handleUpdate` removes a pending Workload from the queue when it is not admissible, not only when it is on hold. The text now says so.
+- [workload-lifecycle](workload-lifecycle.md): The code links now use kueue@354e0027e. The line numbers of `prepareWorkload`, `backoffWaitingTimeExpired`, `SetupWithManager` and the `SkipReassignmentForPodOwnedWorkloads` gate moved.
+
 ### Audit of scheduler-internals against kueue@354e0027e
 
 Audit of scheduler-internals against kueue@354e0027e: 62 claims checked, 3 fixed.
