@@ -78,7 +78,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21370
   - id: pr-21241
     resource: https://github.com/kubernetes-sigs/kueue/pull/21241
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-18T09:38:24Z" }
+  - id: pr-21471
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21471
+  - id: cmd-experimental-skills-kueue-why-pending-SKILL.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/experimental/skills/kueue-why-pending/SKILL.md
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "71dbd206ee043505f32cd83987c363a1836dc69b"
 ---
 
@@ -159,7 +163,7 @@ The file imports `cmd/experimental/skills/README.md` and the reviewer README wit
 
 ### Skills (`cmd/experimental/skills/`)
 
-The folder has 18 skills. The README lists each skill with its trigger phrases[^cmd-experimental-skills-README.md]:
+The folder has 19 skills. The README lists each skill with its trigger phrases[^cmd-experimental-skills-README.md]:
 
 | Group | Skills |
 |---|---|
@@ -167,12 +171,24 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 | PRs, issues and releases | `kueue-pr-issue-workflow`, `kueue-release-notes`, `kueue-pr-evidence-common`, `kueue-pr-evidence-state-diff`, `kueue-pr-evidence-red-green` |
 | Review | `reviewer/` (code review rules) |
 | KEPs and docs | `kep-review`, `kep-writing`, `kueue-doc-writing` |
-| Cluster debugging | `kueue-who-preempted`, `kueue-lineage` |
+| Cluster debugging | `kueue-who-preempted`, `kueue-lineage`, `kueue-why-pending` |
 | Test clusters | `kueue-e2e-cluster-singlecluster`, `kueue-e2e-cluster-multikueue`, `was-cluster` |
 
 - `make verify-skills-lint` checks the skills with skillsaw against the agentskills.io specification. The config is `cmd/experimental/skills/.skillsaw.yaml`[^hack-make-verify.mk-L486].
 - The `OWNERS` file uses the aliases `agent-approvers` and `agent-reviewers`[^cmd-experimental-skills-OWNERS].
 - `.coderabbit.yaml` uses `AGENTS.md` as code guidelines for all files, and the KEP skills for `keps/**`. Its PR summary follows the `kueue-release-notes` skill[^.coderabbit.yaml].
+
+#### `kueue-why-pending`
+
+This skill explains why a Workload is not admitted. It came in PR #21471 (fixes issue #21470)[^pr-21471]. The steps of the skill[^cmd-experimental-skills-kueue-why-pending-SKILL.md]:
+
+1. Check RBAC first with `kubectl auth can-i` on ClusterQueues and ResourceFlavors. Batch users usually cannot read them.
+2. Find the Workload. A Pod group uses the `kueue.x-k8s.io/pod-group-name` value. A prebuilt Workload uses the `kueue.x-k8s.io/prebuilt-workload-name` value. Other objects use the `kueue.x-k8s.io/job-uid` label, then the owner chain.
+3. Read the `QuotaReserved`, `Admitted` and `Evicted` conditions, and map the reason to a cause: queue configuration, quota, AdmissionChecks, topology or queue position.
+
+The skill knows both sets of `QuotaReserved` reasons. With `UnadmittedWorkloadsObservability` (Beta, on) the reasons are detailed, for example `WaitingForQuota` and `Misconfigured`. With the gate off, the reason is `Inadmissible` or `Pending`, and the message carries the cause. See [unadmitted-workloads-observability](unadmitted-workloads-observability.md).
+
+Several Workloads can share one job UID. A LeaderWorkerSet has one for each group. An elastic Job keeps old slices with the `Finished` reason `WorkloadSliceReplaced`. A Deployment has one for each Pod[^cmd-experimental-skills-kueue-why-pending-SKILL.md].
 
 ### History
 
@@ -187,6 +203,7 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 | 2026-06-25 | pr-12511 | Canary marker in `AGENTS.md`[^pr-12511] |
 | 2026-09-22 | pr-15760 | KEP review skill[^pr-15760] |
 | 2026-09-28 | pr-16258 | Reviewer rule: verify that new tests run in CI[^pr-16258] |
+| 2026-12-20 | pr-21471 | `kueue-why-pending` skill[^pr-21471] |
 
 ## Related pages
 
@@ -217,6 +234,8 @@ The folder has 18 skills. The README lists each skill with its trigger phrases[^
 [^cmd-experimental-skills-README.md]: [`cmd/experimental/skills/README.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/skills/README.md)
 [^cmd-experimental-skills-OWNERS]: [`cmd/experimental/skills/OWNERS`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/cmd/experimental/skills/OWNERS)
 [^hack-make-verify.mk-L486]: [`hack/make/verify.mk`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/hack/make/verify.mk#L486-L487)
+[^pr-21471]: [PR #21471](https://github.com/kubernetes-sigs/kueue/pull/21471)
+[^cmd-experimental-skills-kueue-why-pending-SKILL.md]: [`cmd/experimental/skills/kueue-why-pending/SKILL.md`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/experimental/skills/kueue-why-pending/SKILL.md)
 [^AGENTS.md]: [`AGENTS.md`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/AGENTS.md)
 [^.coderabbit.yaml]: [`.coderabbit.yaml`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/.coderabbit.yaml)
 [^pr-10744]: [PR #10744](https://github.com/kubernetes-sigs/kueue/pull/10744)

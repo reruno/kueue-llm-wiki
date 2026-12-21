@@ -4,6 +4,18 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 4/9)
+
+Sources used: pr-21471, pr-21333, pr-21338, pr-21373, pr-21401, pr-21399, issue-13320, issue-20725. Code checked at kueue@354e0027e. The other files of this part are WAS PRs that the wiki already covers (pr-13045, pr-13192, pr-13261, pr-16483, pr-17679, pr-17680, pr-17681, pr-21134 with issue-21121, pr-15001), open PRs and KEPs (for example pr-17402, pr-20798, pr-20861, pr-20968, pr-21119, pr-21127, pr-21199, pr-21352, pr-21445, pr-21474), test, CI, fixture and docs-site changes (for example pr-21162, pr-21193, pr-21253, pr-21268, pr-21270, pr-21294 to pr-21297, pr-21314, pr-21316, pr-21422, pr-21440, pr-21205, pr-18119, pr-21194, pr-21315, pr-21468), the closed pr-21403, open feature requests, and issues that the triage bot closed as not planned. Issue-15838 (Concurrent Admission) is already on [concurrent-admission](concurrent-admission.md). Issue-12913, issue-13697 and issue-12480 are closed, and the wiki already has their changes.
+
+- [experimental-tools](experimental-tools.md): New `kueue-why-pending` skill (pr-21471): the RBAC check, the Workload lookup, the two sets of `QuotaReserved` reasons. The skill count is now 19.
+- [build-system](build-system.md): New `make verify-commit-subjects` check, with the reason (the v0.20.11 release notes linked the wrong PR) and the presubmit-only behaviour (pr-21333).
+- [testing](testing.md): Flat case structs and `wantErr error` in table-driven unit tests (pr-21401). The `forbidigo` rule that bans the Gomega `*WithOffset` variants (pr-21338, pr-21373).
+- [code-quality](code-quality.md): The `forbidigo` row now names the `*WithOffset` ban and `analyze-types` (pr-21338).
+- [testing-performance](testing-performance.md): New section on the Fair Sharing, `FairSharingRefill` and refill budget knobs of the scheduler harness (pr-21399).
+- [fair-sharing](fair-sharing.md): New known limitation: `FairSharingPrioritizeNonBorrowing` uses the subtree borrowing state at each tournament level, not the leaf ClusterQueue, with the maintainer mitigation (issue-13320).
+- [workload-aware-scheduling](workload-aware-scheduling.md): New known limitation: a Workload that the deep planner does not support blocks a `StrictFIFO` queue and retries with the 10 ms backoff (issue-20725).
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 3/9)
 
 Sources used: pr-20416, issue-20415, pr-21412, pr-21413, pr-15219, pr-17515, pr-21178, pr-19570, pr-21153, pr-20675, issue-20340, issue-20396, pr-20146, issue-20129, pr-21209, pr-21335, pr-21336, pr-21337, pr-21345, issue-20935, issue-20936. Code checked at kueue@354e0027e. The other files of this part are open PRs and proposals (for example the release coordinator series pr-21210 to pr-21214, and many TAS PRs), closed PRs that did not merge, test, CI and fixture cleanups (for example pr-16893, pr-16996, pr-20205, pr-20606, pr-20974, pr-20777, pr-20818), small performance or refactor changes (pr-20519, pr-21196, pr-21280, pr-21281), open release tracking issues, and merged PRs that the wiki already covers (pr-13956, pr-15111, pr-16468, pr-18503, pr-20699, pr-20716, pr-20740, pr-21157, pr-14089, pr-20963, pr-21010).

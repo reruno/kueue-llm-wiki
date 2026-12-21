@@ -48,7 +48,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L251-L335
   - id: Makefile-rel
     resource: https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/Makefile#L382-L475
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-18T09:41:14Z" }
+  - id: pr-21333
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21333
+  - id: hack-make-verify.mk-L146
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L146-L147
+  - id: hack-make-verify.mk-L410
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L410-L416
+  - id: hack-testing-verify-commit-subjects.sh
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/testing/verify-commit-subjects.sh#L33-L57
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "71dbd206ee043505f32cd83987c363a1836dc69b"
 ---
 
@@ -178,8 +186,15 @@ Lint and check targets that you can also run alone:
 | `make helm-lint`, `make helm-verify`, `make helm-unit-test` | `helm lint`, rendering with many value combinations, and the helm-unittest suites in `charts/kueue/tests`. |
 | `make gomod-verify` | `go mod tidy` leaves `go.mod` and `go.sum` unchanged. |
 | `make verify-skills-lint` | skillsaw on the agent skills. |
+| `make verify-commit-subjects` | Fails when a commit of the pull request has `(#<number>)` in its subject. `make verify-commit-subjects-test` tests the script without network. |
 
 To add a new check, put a generator under one of the `verify-*-prereqs` targets, and a read-only check under `verify-checks`. The comment above `verify` in `hack/make/verify.mk` gives the rules. See [code-quality](code-quality.md#11-tooling-that-enforces-the-bar) for the linters and [testing](testing.md#presubmit-verification-not-tests-but-co-gated) for the history of the verify changes.
+
+### Commit subjects without a PR number
+
+`make verify` runs `verify-commit-subjects` and `verify-commit-subjects-test` in its check phase[^hack-make-verify.mk-L146][^hack-make-verify.mk-L410]. The script `hack/testing/verify-commit-subjects.sh` works only in a Prow presubmit. When `PULL_BASE_SHA` or `PULL_PULL_SHA` is empty, it prints "Skipped" and exits with 0. Else it reads the non-merge commits of `PULL_BASE_SHA..PULL_PULL_SHA` and fails if a subject matches `\(#[0-9]+\)`[^hack-testing-verify-commit-subjects.sh].
+
+The reason: GitHub adds `(#<pull>)` to the squash commit subject at merge. A subject that already has a number then has two numbers, and the release-notes tool uses the first one. This occurred in the v0.20.11 release notes. The manual cherry-pick PR #21048 reused the subject of the main commit of PR #19068, and the notes linked PR #19068 instead of PR #21048. PR #21333 added the check[^pr-21333]. A number only in the commit body, or `#123` without parentheses, passes.
 
 ## Tests
 
@@ -264,3 +279,7 @@ See [deployment](deployment.md#helm-chart) for the chart values.
 [^pr-18066]: [PR #18066](https://github.com/kubernetes-sigs/kueue/pull/18066)
 [^pr-21265]: [PR #21265](https://github.com/kubernetes-sigs/kueue/pull/21265)
 [^pr-21370]: [PR #21370](https://github.com/kubernetes-sigs/kueue/pull/21370)
+[^pr-21333]: [PR #21333](https://github.com/kubernetes-sigs/kueue/pull/21333)
+[^hack-make-verify.mk-L146]: [`hack/make/verify.mk` L146-L147](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L146-L147)
+[^hack-make-verify.mk-L410]: [`hack/make/verify.mk` L410-L416](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L410-L416)
+[^hack-testing-verify-commit-subjects.sh]: [`hack/testing/verify-commit-subjects.sh` L33-L57](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/testing/verify-commit-subjects.sh#L33-L57)

@@ -151,6 +151,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/21486
   - id: pkg-scheduler-preemption-fairsharing-strategy.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/fairsharing/strategy.go#L38-L48
+  - id: issue-13320
+    resource: https://github.com/kubernetes-sigs/kueue/issues/13320
+  - id: issue-13320-c5069334893
+    resource: https://github.com/kubernetes-sigs/kueue/issues/13320#issuecomment-5069334893
+  - id: pkg-scheduler-fair_sharing_iterator.go-L225
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/fair_sharing_iterator.go#L222-L299
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
 ---
@@ -253,6 +259,10 @@ Reading the comparison goes top-down. At each Cohort, the tournament compares th
 ## `FairSharingPrioritizeNonBorrowing`
 
 A policy variant prefers admitting a workload to a CQ from its nominal quota over admitting it to a CQ that would need to borrow. Misordering between these classes caused a bug where borrowers were admitted before non-borrowers ([issue #10126](https://github.com/kubernetes-sigs/kueue/issues/10126) — Incorrect admission ordering with FairSharingPrioritizeNonBorrowing).
+
+**Known limitation: the check uses the subtree at each level, not the leaf ClusterQueue (issue #13320).** At a Cohort, `less` compares the DRS values that `computeDRS` stored for that parent Cohort. For a level above the leaf, the value is the DRS of the child Cohort that holds the ClusterQueue, with the Workload added[^pkg-scheduler-fair_sharing_iterator.go-L225]. Thus a Workload that fits in the nominal quota of its own ClusterQueue counts as "borrowing" at the root when a sibling ClusterQueue makes the child Cohort borrow. If both sides borrow, the tie-break goes to DRS, and a large request has a higher DRS. In the report, a large Workload came last in each cycle for about 12 hours. Its preemption targets overlapped with the targets of earlier entries, so the scheduler skipped it each cycle[^issue-13320].
+
+The maintainers did not change the ordering. They added a recompute of the assignment when preemption targets overlap, behind `RecomputeAssignmentUponPreemptionTargetsOverlap` (Beta, on since 0.20). See [scheduler-internals](scheduler-internals.md) and [feature-gates](feature-gates.md)[^issue-13320-c5069334893]. The ordering gap of issue #13320 stays on main. The temporary mitigation in the issue: set `borrowingLimit: 0` (and, if necessary, `lendingLimit: 0`) on the parent Cohort of that ClusterQueue, or detach that Cohort from its parent[^issue-13320-c5069334893].
 
 ## Subtree accounting in hierarchical cohorts
 
@@ -483,6 +493,9 @@ The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in 
 [^issue-17525-comment-pajakd]: [Issue #17525, comment of a fair-sharing maintainer](https://github.com/kubernetes-sigs/kueue/issues/17525#issuecomment-6972086769)
 [^issue-21486]: [Issue #21486](https://github.com/kubernetes-sigs/kueue/issues/21486)
 [^pkg-scheduler-fair_sharing_iterator.go]: [`pkg/scheduler/fair_sharing_iterator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/fair_sharing_iterator.go)
+[^issue-13320]: [Issue #13320](https://github.com/kubernetes-sigs/kueue/issues/13320)
+[^issue-13320-c5069334893]: [Issue #13320, comment of the maintainers on the fix and the mitigation](https://github.com/kubernetes-sigs/kueue/issues/13320#issuecomment-5069334893)
+[^pkg-scheduler-fair_sharing_iterator.go-L225]: [`pkg/scheduler/fair_sharing_iterator.go` L222-L299](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/fair_sharing_iterator.go#L222-L299)
 [^pkg-cache-scheduler-fair_sharing.go]: [`pkg/cache/scheduler/fair_sharing.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go)
 [^pkg-scheduler-preemption-fairsharing-least_common_ancestor.go]: [`pkg/scheduler/preemption/fairsharing/least_common_ancestor.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/least_common_ancestor.go)
 [^pkg-scheduler-preemption-fairsharing-ordering.go]: [`pkg/scheduler/preemption/fairsharing/ordering.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fairsharing/ordering.go)

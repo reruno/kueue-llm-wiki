@@ -149,7 +149,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go
   - id: test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T13:30:48Z" }
+  - id: pr-21401
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21401
+  - id: pr-21338
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21338
+  - id: coding_guidelines.md-L326
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/content/en/community/contribution_guidelines/coding_guidelines.md#L326-L342
+  - id: .golangci.yaml-L113
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.golangci.yaml#L113-L124
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
 
@@ -437,6 +445,7 @@ Same Ginkgo + Gomega patterns, but every assertion crosses a real apiserver over
 - Prefer testing complete operations (`Reconcile`, a scheduling cycle) or established logic layers. Test all exported functions; avoid testing unexported helpers directly.
 - Use Go's `testing` package with plain checks and `cmp`, not assertion libraries.
 - Extend an existing **map-based** table and reuse its runner. Add a runner setting rather than a separate setup, and start a new table only when setup really differs.
+- Keep the case struct **flat**. Put the inputs and the expected values directly in the struct, not in nested `args`, `fields`, `want`, `req` or `resp` structs. A struct type is correct when it is one compared value or a list of steps, for example `wantEvents []Event` or `steps []switchStep`. Name the expected error `wantErr error` and compare it with `cmpopts.EquateErrors()`. An existing `wantError` field does not need a rename only for the name. PR #21401 wrote this rule in the coding guidelines (issue #20776)[^coding_guidelines.md-L326][^pr-21401].
 - Assert on the error details that matter (type or structure), not just a boolean "error/no error".
 - Use the existing fake clocks for deadlines, and hooks or channels to coordinate concurrency. No fixed sleeps and no repeated attempts to win a race.
 
@@ -444,6 +453,7 @@ Same Ginkgo + Gomega patterns, but every assertion crosses a real apiserver over
 
 - Let event handlers trigger the work. Do not call `Reconcile` directly.
 - Use `Eventually` to retry transient errors (update conflicts) and fail on anything else.
+- Start each helper that calls Ginkgo or Gomega with `ginkgo.GinkgoHelper()`, so that a failure points at the caller. Do not use the `*WithOffset` variants. Since PR #21338, a `forbidigo` rule in `.golangci.yaml` makes `make ci-lint` fail on `ExpectWithOffset`, `EventuallyWithOffset`, `ConsistentlyWithOffset` and `.WithOffset(n)` from the Gomega packages[^.golangci.yaml-L113][^pr-21338]. Before the rule, cleanups removed these calls (PR #16996, 105 calls; PR #18318, 21 calls), but a later PR added 3 again.
 - Use `Consistently` only for "stays unchanged over time". To check the outcome of an operation, prefer a single assertion (for example on a counter metric), and only after all relevant asynchronous processing has finished.
 - Clean up explicitly with the suite's helpers, so the test can run in a loop.
 
@@ -549,6 +559,10 @@ Other verify-workflow changes in this window:
 [^pr-17694]: [PR #17694](https://github.com/kubernetes-sigs/kueue/pull/17694)
 [^pr-20500]: [PR #20500](https://github.com/kubernetes-sigs/kueue/pull/20500)
 [^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/hack/tools/ruleguard/rules.go)
+[^pr-21401]: [PR #21401](https://github.com/kubernetes-sigs/kueue/pull/21401)
+[^pr-21338]: [PR #21338](https://github.com/kubernetes-sigs/kueue/pull/21338)
+[^coding_guidelines.md-L326]: [`site/content/en/community/contribution_guidelines/coding_guidelines.md` L326-L342](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/content/en/community/contribution_guidelines/coding_guidelines.md#L326-L342)
+[^.golangci.yaml-L113]: [`.golangci.yaml` L113-L124](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.golangci.yaml#L113-L124)
 [^hack-make-test.mk]: [`hack/make/test.mk`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/make/test.mk#L121-L134): the `test` target (L121-L134), the e2e extended label taxonomy (L316-L338), `setup-e2e-env` (L1117-L1120) and `test-e2e-kueueviz` (L1138-L1150).
 [^OWNERS_ALIASES]: [`OWNERS_ALIASES`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/OWNERS_ALIASES#L84-L93)
 [^pr-19455]: [PR #19455](https://github.com/kubernetes-sigs/kueue/pull/19455)

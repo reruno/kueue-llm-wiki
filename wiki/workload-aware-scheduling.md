@@ -142,7 +142,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21134
   - id: pkg-cache-scheduler-was-virtual_podgroups.go-228b
     resource: https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/cache/scheduler/was/virtual_podgroups.go#L83-L126
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-20T20:54:59Z" }
+  - id: issue-20725
+    resource: https://github.com/kubernetes-sigs/kueue/issues/20725
+  - id: pkg-scheduler-scheduler.go-L1108
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1108-L1117
+  - id: pkg-cache-queue-cluster_queue.go-L881
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L881-L894
+  - id: pkg-util-wait-backoff.go-L95
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/wait/backoff.go#L95-L98
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "228b26ad08dacbf52323bf1e0847acd7a78bf6e7"
 ---
 
@@ -350,6 +358,7 @@ Limits of the deep planner at this commit:
 
 - A preferred topology request returns `ErrUnsupportableWorkload` with the reason `PreferredTopologyNotSupported`. A tree deeper than 4 returns `HierarchyDepthExceeded`.[^pkg-cache-scheduler-was-virtual_podgroups.go] The job then stays suspended without a Warning event ([issue #17427](https://github.com/kubernetes-sigs/kueue/issues/17427)).[^issue-17427]
 - Workloads with DRA devices are rejected (see above).
+- An unsupported Workload blocks a `StrictFIFO` ClusterQueue ([issue #20725](https://github.com/kubernetes-sigs/kueue/issues/20725)). When `getAssignments` returns an error, `nominate` logs it, sets the `QuotaReserved` reason `AssignmentError`, and leaves the requeue reason empty (`RequeueReasonGeneric`)[^pkg-scheduler-scheduler.go-L1108]. `ClusterQueue.RequeueIfNotPresent` puts the Workload back in `active` for `StrictFIFO`, because only `RequeueReasonNamespaceMismatch` is not immediate there. `BestEffortFIFO` puts it in the inadmissible list[^pkg-cache-queue-cluster_queue.go-L881]. Thus, in a `StrictFIFO` queue, the Workload retries with the scheduler backoff (at most 10 ms), logs an error each time, and blocks the Workloads behind it[^pkg-util-wait-backoff.go-L95][^issue-20725]. Before PR #19154, the webhook rejected a preferred topology request, so such a Workload could not enter the queue.
 - Known bugs on main: a scheduler panic when the library places a Pod on a node outside the TAS topology ([issue #20265](https://github.com/kubernetes-sigs/kueue/issues/20265)), wrong Pod mapping for Concurrent Admission Variants ([issue #18192](https://github.com/kubernetes-sigs/kueue/issues/18192)), and no preemption of quota-reserving Workloads without Pods ([issue #18962](https://github.com/kubernetes-sigs/kueue/issues/18962)).[^issue-20265][^issue-18192][^issue-18962]
 
 ### The node-outside-topology panic (issue-20265)
@@ -466,4 +475,8 @@ See [testing-e2e](testing-e2e.md).
 [^pr-21134]: [PR #21134](https://github.com/kubernetes-sigs/kueue/pull/21134)
 [^pkg-cache-scheduler-was-virtual_podgroups.go-228b]: [`pkg/cache/scheduler/was/virtual_podgroups.go`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/pkg/cache/scheduler/was/virtual_podgroups.go#L83-L126)
 [^pkg-cache-scheduler-was-committed-a3b8]: [`pkg/cache/scheduler/was/scheduler_simulator.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/was/scheduler_simulator.go#L212-L224)
+[^issue-20725]: [Issue #20725](https://github.com/kubernetes-sigs/kueue/issues/20725)
+[^pkg-scheduler-scheduler.go-L1108]: [`pkg/scheduler/scheduler.go` L1108-L1117](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1108-L1117)
+[^pkg-cache-queue-cluster_queue.go-L881]: [`pkg/cache/queue/cluster_queue.go` L881-L894](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L881-L894)
+[^pkg-util-wait-backoff.go-L95]: [`pkg/util/wait/backoff.go` L95-L98](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/wait/backoff.go#L95-L98)
 [^pkg-cache-scheduler-tas_nodes_cache.go-a3b8]: [`pkg/cache/scheduler/tas_nodes_cache.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/cache/scheduler/tas_nodes_cache.go#L57-L77)

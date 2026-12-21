@@ -65,7 +65,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/10082
   - id: pr-21010
     resource: https://github.com/kubernetes-sigs/kueue/pull/21010
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-20T20:57:36Z" }
+  - id: pr-21338
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21338
+  - id: .golangci.yaml-L113
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.golangci.yaml#L113-L124
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "228b26ad08dacbf52323bf1e0847acd7a78bf6e7"
 ---
 
@@ -392,7 +396,7 @@ Enabled linters relevant to review feedback above:
 | `nilerr`, `nilnesserr` | Nil-error handling bugs |
 | `durationcheck` | Multiplying durations incorrectly |
 | `perfsprint` (`errorf: true`) | Bad `fmt.Errorf` formatting |
-| `forbidigo` | Banned APIs: the `sort.Slice`/`Sort`/`Stable`/`String` family (use `slices`), and `ptr.To` (use the Go 1.26 `new(expr)` form)[^.golangci.yaml][^pr-18581] |
+| `forbidigo` | Banned APIs: the `sort.Slice`/`Sort`/`Stable`/`String` family (use `slices`), and `ptr.To` (use the Go 1.26 `new(expr)` form)[^.golangci.yaml][^pr-18581]. With `analyze-types: true`, a pattern can apply to one package. The Gomega `*WithOffset` variants are banned: start the helper with `ginkgo.GinkgoHelper()` (pr-21338)[^.golangci.yaml-L113][^pr-21338] |
 | `gocritic` with `ruleguard` | Kueue rules in `hack/tools/ruleguard/rules.go`: a discarded `context.Context`, slice-based table tests that name subtests with a field (use a map keyed by name), `Eventually`/`Consistently` callbacks without `g gomega.Gomega`, `Quantity.Cmp(...) == 0` (use `Equal`), and `BeForbiddenError()`/`BeInvalidError()` with a separate message check (use the `*WithMessage` matchers)[^hack-tools-ruleguard-rules.go][^pr-20500][^pr-21010] |
 | `makezero` | `make([]T, n)` followed by `append` (length bug) |
 | `fatcontext` | Context captured by hot-loop variable |
@@ -452,3 +456,5 @@ A condensed pre-flight version of everything above:
 [^hack-tools-ruleguard-rules.go]: [`hack/tools/ruleguard/rules.go`](https://github.com/kubernetes-sigs/kueue/blob/228b26ad08dacbf52323bf1e0847acd7a78bf6e7/hack/tools/ruleguard/rules.go#L31-L105)
 [^pr-10082]: [PR #10082](https://github.com/kubernetes-sigs/kueue/pull/10082)
 [^pr-21010]: [PR #21010](https://github.com/kubernetes-sigs/kueue/pull/21010)
+[^pr-21338]: [PR #21338](https://github.com/kubernetes-sigs/kueue/pull/21338)
+[^.golangci.yaml-L113]: [`.golangci.yaml` L113-L124](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.golangci.yaml#L113-L124)
