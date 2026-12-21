@@ -88,7 +88,15 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/afs/usage.go
   - id: pkg-controller-core-workload_controller.go-0d9e
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:14:49Z" }
+  - id: pr-12697
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12697
+  - id: pr-12891
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12891
+  - id: pkg-cache-queue-afs-usage_ledger.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/afs/usage_ledger.go#L111-L146
+  - id: pkg-controller-core-localqueue_controller.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/localqueue_controller.go#L373-L417
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -189,6 +197,20 @@ These fixes predate or sit beside the `AfsUsageLedger` above and were backported
 - **Leak on the AdmissionCheck path (pr-12786, fixes #12539; backports pr-13795/0.19, pr-13805/0.18; v0.20.0).** After the consumed-resources cache refactor (#7780) settlement ran only in the `Pending -> Admitted` branch of the workload status-transition switch, so Workloads admitted through `Pending -> QuotaReserved -> Admitted` ([admission-check](admission-check.md)s: ProvisioningRequest, MultiKueue, TAS) kept their penalty forever and their LocalQueue was deprioritized. The PR centralized the settle call after the switch, covering every transition into `Admitted`, and made `AfsEntryPenalties.Sub` clamp at zero so a settle without a matching in-memory penalty (e.g. after a manager restart) cannot become a permanent usage discount. On main, `AfsEntryPenalties` does not exist: the per-Workload records of `AfsUsageLedger` (above) replace it, and a missing record folds nothing[^pkg-controller-core-workload_controller.go-0d9e]. Rollback paths (`QuotaReserved -> Pending`, deletion while reserved) were left to #12787[^pr-12786].
 - **Push only where it will be settled (pr-13844, fixes #13495; backports pr-13851/0.19, pr-13853/0.18).** The scheduler pushes an entry penalty at assume time only for ClusterQueues with `UsageBasedAdmissionFairSharing` and only for Workloads that do not already hold a reservation (no re-push on a TAS second pass); the same predicate gates the rollback on a failed admission write. See [scheduler-internals: AFS entry penalties are pushed only where they will be settled (pr-13844)](scheduler-internals.md#afs-entry-penalties-are-pushed-only-where-they-will-be-settled-pr-13844).
 - **Tick race (pr-12946, cherry-pick of #12939 to 0.17).** A sampling tick running concurrently with settlement could persist a skewed `ConsumedResources` in LocalQueue status; the tick computation is clamped and a future `LastUpdate` is handled[^pr-12946].
+- **Lost penalty updates (pr-12697, fixes #12546, v0.19).** Concurrent Workload operations did a read-modify-write of the penalty map without a lock. One update could overwrite another, and a LocalQueue got an incorrect priority. The PR added an atomic `Update` / `UpdateOrDelete` to the synchronized map in `pkg/util/maps`[^pr-12697]. On main, the ledger keeps this contract: each write is a whole-entry rewrite through `AfsUsageLedger.Update` under the write lock of the map[^pkg-cache-queue-afs-usage_ledger.go-354e].
+
+## Seeding the ledger from the persisted status (pr-12891)
+
+Before PR #12891, the LocalQueue controller seeded the AFS cache from the live admitted usage. The scheduler can assume a Workload and push its entry penalty before the seed. Then the same admission counted two times: one time in the seed and one time in the penalty. The inflated usage changed the victim order of cohort preemption (#12783). Fixes #12783 and #12911; milestone v0.19[^pr-12891].
+
+On main, `LocalQueueReconciler.initializeAfsIfNeeded` does these steps[^pkg-controller-core-localqueue_controller.go-354e]:
+
+1. If `status.fairSharing.admissionFairSharingStatus` is nil, it creates it with `lastUpdate` set to now.
+2. It reads the seed from the persisted `consumedResources` only. A LocalQueue without a persisted status starts at zero. Its first admissions come in through their entry penalties.
+3. If the ledger has no entry, it writes the seed with `LastUpdate` set to now and `StatusAccounted: true`. The first sample in the same reconcile sees an elapsed time of about zero, so it does not fold live usage into the seed.
+4. If settlement created the entry first (an admission after a restart, before the LocalQueue reconcile), it adds the persisted history to that entry one time. `StatusAccounted` records that the merge occurred.
+
+The code comment gives one known limit of step 4. A second settlement before the reconcile can fold a small part of live usage that the persisted status also contains. The over-count is small, and it decays within one half-life[^pkg-controller-core-localqueue_controller.go-354e].
 
 ## Sub-milli usage is no longer truncated (pr-13621)
 
@@ -294,6 +316,10 @@ Before, a LocalQueue with a pending AFS entry penalty skipped `usageSamplingInte
 [^pkg-controller-core-workload_controller.go]: [`pkg/controller/core/workload_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/core/workload_controller.go)
 [^pr-12786]: [PR #12786](https://github.com/kubernetes-sigs/kueue/pull/12786)
 [^pr-12946]: [PR #12946](https://github.com/kubernetes-sigs/kueue/pull/12946)
+[^pr-12697]: [PR #12697](https://github.com/kubernetes-sigs/kueue/pull/12697)
+[^pr-12891]: [PR #12891](https://github.com/kubernetes-sigs/kueue/pull/12891)
+[^pkg-cache-queue-afs-usage_ledger.go-354e]: [`pkg/cache/queue/afs/usage_ledger.go#L111-L146`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/afs/usage_ledger.go#L111-L146)
+[^pkg-controller-core-localqueue_controller.go-354e]: [`pkg/controller/core/localqueue_controller.go#L373-L417`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/localqueue_controller.go#L373-L417)
 [^pr-13621]: [PR #13621](https://github.com/kubernetes-sigs/kueue/pull/13621)
 [^pkg-util-resource-resource.go]: [`pkg/util/resource/resource.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/util/resource/resource.go)
 [^pr-13481]: [PR #13481](https://github.com/kubernetes-sigs/kueue/pull/13481)

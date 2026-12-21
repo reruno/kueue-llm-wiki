@@ -64,6 +64,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20416
   - id: pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463
+  - id: pr-12510
+    resource: https://github.com/kubernetes-sigs/kueue/pull/12510
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
@@ -90,6 +92,8 @@ Precedence, strongest first (KEP README, `workload_types.go`):
 `TopologyPlacementFailed` versus `WaitingForQuota` when there is no preemption target: since PR #20416, a TAS Workload whose quota fits, but whose topology placement fails, reports `TopologyPlacementFailed`. Before, it reported `WaitingForQuota`. `Assignment.BlockedPreemptionReason` still returns `WaitingForQuota` when the quota does not fit, also when earlier entries of the cycle or preemption victims hold that quota[^pr-20416][^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e]. See [topology-aware-scheduling](topology-aware-scheduling.md).
 
 The tier list above comes from the KEP. The workload controller code uses a different order: `Deactivated`, `OnHold`, the queue blockers (`Misconfigured` or `Suspended` for a missing or inactive LocalQueue or ClusterQueue), the namespace selector and admissibility checks (`Misconfigured`), `AdmissionGated`, the equivalence-hash bypass, and then the kept scheduler reasons. The controller does not set `NoMatchingFlavor`. The scheduler sets it[^pkg-controller-core-workload_controller.go-L2864].
+
+History: PR #12510 (v0.19, part of #10852) added this reason resolution to the workload controller. Its release note names `Misconfigured`, `Suspended` and `AdmissionGated` as examples. The PR also changed the controller so that it keeps a more specific quota reason from the scheduler and does not replace it with a generic `Pending` reason. It covers missing, inactive and on-hold queues, and gated admission[^pr-12510].
 
 `Admitted=False` uses `NoReservation`, `UnsatisfiedAdmissionChecks`, `PendingDelayedTopologyRequests`; the hybrid `NoReservationUnsatisfiedChecks` is deliberately not used. The API marks the legacy reasons `Pending` and `Waiting` as deprecated. It does not mark `Inadmissible` as deprecated, and the code still uses `Inadmissible` when the gate is off[^apis-kueue-v1beta2-workload_types.go-L1205]. With the gate off, `requeueAndUpdate` collapses every scheduler verdict to `Pending`.
 
@@ -163,6 +167,7 @@ issue-11843 asked for one; it was closed in favour of this feature's `kueue_unad
 [^pkg-cache-queue-unadmitted_workloads.go-L306]: [`pkg/cache/queue/unadmitted_workloads.go#L306`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L306)
 [^pkg-cache-queue-unadmitted_workloads.go-L159]: [`pkg/cache/queue/unadmitted_workloads.go#L159`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/unadmitted_workloads.go#L159)
 [^pr-17782]: [PR #17782](https://github.com/kubernetes-sigs/kueue/pull/17782)
+[^pr-12510]: [PR #12510](https://github.com/kubernetes-sigs/kueue/pull/12510)
 [^pkg-controller-core-workload_controller.go-L2864]: [`pkg/controller/core/workload_controller.go#L2864`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L2864)
 [^pkg-controller-core-workload_controller.go-L1770]: [`pkg/controller/core/workload_controller.go#L1770`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1770)
 [^apis-kueue-v1beta2-workload_types.go-L1205]: [`apis/kueue/v1beta2/workload_types.go#L1205`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1205)

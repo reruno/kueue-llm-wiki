@@ -116,6 +116,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/20730
   - id: pkg-controller-core-clusterqueue_controller.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/core/clusterqueue_controller.go#L425-L453
+  - id: issue-21489
+    resource: https://github.com/kubernetes-sigs/kueue/issues/21489
+  - id: pkg-scheduler-preemption-config-filters-numeric_label_filters.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/config/filters/numeric_label_filters.go#L37-L84
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
@@ -175,6 +179,7 @@ Numeric-label semantics worth remembering[^pkg-scheduler-preemption-config-filte
 
 - Labels are parsed as int32 base 10. A missing or unparsable label uses `fallbackValue`; **without a fallback the candidate is excluded**. Kubernetes label values cannot start with `-`, so a negative `fallbackValue` is how you make unlabeled workloads compare smaller than every labeled one.
 - If the *preemptor* lacks the label and there is no fallback, a `comparison` matches no candidate. This is logged at V(2) on v0.20.x releases; on main pr-17746 moved it to V(4), with a parse failure at V(5) and an unsupported comparison at V(1).
+- Known limitation: the log line is the only signal. The preemptor Workload gets no condition message about the missing or invalid label. Users who cannot read the controller logs do not see the misconfiguration. Issue #21489 asks for a note in the no-fit message[^issue-21489][^pkg-scheduler-preemption-config-filters-numeric_label_filters.go-354e].
 - Labels are not copied from the job to the Workload automatically; add them to the Kueue configuration's label-copy list first.
 - With none of `comparison`/`minValue`/`maxValue`, the constraint only requires the key to exist with a valid integer.
 - A CEL rule rejects `minValue > maxValue` ("minValue must be less than or equal to maxValue"); `minValue`/`maxValue` are `>= 0`[^pr-16124]. This validation is done by the API server (CRD), not a webhook.
@@ -327,6 +332,8 @@ With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionL
 [^pkg-cache-scheduler-clusterqueue.go]: [`pkg/cache/scheduler/clusterqueue.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/cache/scheduler/clusterqueue.go)
 [^pkg-scheduler-preemption-config-evaluator.go]: [`pkg/scheduler/preemption/config/evaluator.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/config/evaluator.go)
 [^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go)
+[^issue-21489]: [issue #21489](https://github.com/kubernetes-sigs/kueue/issues/21489)
+[^pkg-scheduler-preemption-config-filters-numeric_label_filters.go-354e]: [`pkg/scheduler/preemption/config/filters/numeric_label_filters.go#L37-L84`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/config/filters/numeric_label_filters.go#L37-L84)
 [^pkg-scheduler-preemption-config-filters-numeric_label_filters.go]: [`pkg/scheduler/preemption/config/filters/numeric_label_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/numeric_label_filters.go)
 [^pr-16124]: [PR #16124](https://github.com/kubernetes-sigs/kueue/pull/16124)
 [^pr-16684]: [PR #16684](https://github.com/kubernetes-sigs/kueue/pull/16684)

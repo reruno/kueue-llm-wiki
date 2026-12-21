@@ -109,6 +109,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/provisioning/controller.go#L695-L762
   - id: pkg-util-admissioncheck-admissioncheck.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/admissioncheck/admissioncheck.go#L246-L270
+  - id: pr-18627
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18627
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
 ---
@@ -232,7 +234,7 @@ After creating the ProvisioningRequest, `syncProvisionRequestsPodTemplates` move
 
 ## `IdenticalWorkloadSchedulingRequirements` merge compares limits-derived requests (pr-18627)
 
-With `ProvisioningRequestConfig.spec.podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets with identical scheduling requirements are merged into one ProvisioningRequest PodSet. The merge compared only explicit container requests. A resource set **only in container limits** (typically a GPU, where Kubernetes derives the request from the limit) was ignored, so two PodSets with equal explicit requests but a GPU in only one PodSet's limits were wrongly merged and the autoscaler was asked for the wrong capacity. The controller now takes requests from limits (via `utilresource`) before comparing, so such PodSets stay separate and the ProvisioningRequest gets one PodTemplate each. This matters because some cluster autoscalers accept only one PodTemplate per ProvisioningRequest. Backported to release-0.21 (pr-20068) and release-0.20 (pr-20070); the release-0.20 pick differs only in imports[^pr-20068][^pr-20070].
+With `ProvisioningRequestConfig.spec.podSetMergePolicy: IdenticalWorkloadSchedulingRequirements`, PodSets with identical scheduling requirements are merged into one ProvisioningRequest PodSet. The merge compared only explicit container requests. A resource set **only in container limits** (typically a GPU, where Kubernetes derives the request from the limit) was ignored, so two PodSets with equal explicit requests but a GPU in only one PodSet's limits were wrongly merged and the autoscaler was asked for the wrong capacity. The controller now takes requests from limits (via `utilresource`) before comparing, so such PodSets stay separate and the ProvisioningRequest gets one PodTemplate each. This matters because some cluster autoscalers accept only one PodTemplate per ProvisioningRequest. Backported to release-0.21 (pr-20068) and release-0.20 (pr-20070); the release-0.20 pick differs only in imports[^pr-18627][^pr-20068][^pr-20070].
 
 **Known limitation ([issue #20045](https://github.com/kubernetes-sigs/kueue/issues/20045)):** the fix only affects requests created after it. A *pending* ProvisioningRequest created by an older Kueue is reused on reconcile and keeps the incorrectly merged PodSets after upgrade. The issue asks Kueue to find and repair these requests, and to keep live bookings[^issue-20045].
 
@@ -334,6 +336,7 @@ The merge policy also keeps PodSets that need different capacity apart (limits-o
 [^issue-19799]: [issue #19799](https://github.com/kubernetes-sigs/kueue/issues/19799)
 [^pr-19803]: [PR #19803](https://github.com/kubernetes-sigs/kueue/pull/19803)
 [^pr-19712]: [PR #19712](https://github.com/kubernetes-sigs/kueue/pull/19712)
+[^pr-18627]: [PR #18627](https://github.com/kubernetes-sigs/kueue/pull/18627)
 [^pr-20068]: [PR #20068](https://github.com/kubernetes-sigs/kueue/pull/20068)
 [^pr-20070]: [PR #20070](https://github.com/kubernetes-sigs/kueue/pull/20070)
 [^issue-20045]: [issue #20045](https://github.com/kubernetes-sigs/kueue/issues/20045)

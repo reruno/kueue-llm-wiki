@@ -75,7 +75,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/visibility/storage/utils.go#L35
   - id: config-components-visibility-service.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/config/components/visibility/service.yaml
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:10:19Z" }
+  - id: pr-1554
+    resource: https://github.com/kubernetes-sigs/kueue/pull/1554
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -133,7 +135,7 @@ Both roles aggregate to the `view`, `edit` and `admin` ClusterRoles, and carry t
 
 - The older `QueueVisibility` feature gate was a different feature. It wrote pending Workloads into the ClusterQueue status (`.status.pendingWorkloadsStatus`) ([issue #1102](https://github.com/kubernetes-sigs/kueue/issues/1102) — Add `QueueVisibility` to featureGate). The Visibility API on this page is the `VisibilityOnDemand` feature (Alpha in 0.6)[^pkg-features-kube_features.go].
 - Position-in-queue report was added ([issue #1657](https://github.com/kubernetes-sigs/kueue/issues/1657)).
-- Integration tests landed ([issue #1377](https://github.com/kubernetes-sigs/kueue/issues/1377)) and HA of the extension apiserver was considered ([issue #1510](https://github.com/kubernetes-sigs/kueue/issues/1510)).
+- Integration tests landed ([issue #1377](https://github.com/kubernetes-sigs/kueue/issues/1377)) and HA of the extension apiserver was considered ([issue #1510](https://github.com/kubernetes-sigs/kueue/issues/1510)). PR #1554 (v0.6) fixed #1510: every replica serves the API, because the controllers that feed the queue manager run on every replica. See [controller-manager: Leader election and replica roles](controller-manager.md#leader-election-and-replica-roles)[^pr-1554].
 - Cohort-level visibility was proposed ([issue #2272](https://github.com/kubernetes-sigs/kueue/issues/2272)) but closed as not planned.
 - "Deprecate the `QueueVisibility` feature gate and corresponding API" ([issue #2256](https://github.com/kubernetes-sigs/kueue/issues/2256)) replaced the ClusterQueue status field with the Visibility API. v0.9 deprecated `QueueVisibility`. v0.14 stopped serving it. v0.15 removed it from the configuration API[^CHANGELOG-CHANGELOG-0.9.md][^CHANGELOG-CHANGELOG-0.14.md][^CHANGELOG-CHANGELOG-0.15.md].
 - A flaky e2e test ([issue #10575](https://github.com/kubernetes-sigs/kueue/issues/10575)) showed that the LocalQueue endpoint did not filter by namespace. PR #10672 added the namespace filter in `pendingWorkloadsInLqREST`[^pr-10672][^pkg-visibility-storage-pending_workloads_lq.go-L65].
@@ -174,6 +176,7 @@ The cert-manager visibility e2e test no longer deletes the first Job's Workload 
 - [kueuectl](kueuectl.md) — `kueuectl list workload`/pending views built on this API.
 
 [^pr-16485]: [PR #16485](https://github.com/kubernetes-sigs/kueue/pull/16485)
+[^pr-1554]: [PR #1554](https://github.com/kubernetes-sigs/kueue/pull/1554)
 [^apis-visibility-v1beta2-types.go]: [`apis/visibility/v1beta2/types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/visibility/v1beta2/types.go)
 [^pr-14411]: [PR #14411](https://github.com/kubernetes-sigs/kueue/pull/14411)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)

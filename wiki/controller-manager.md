@@ -40,7 +40,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/16630
   - id: pr-20963
     resource: https://github.com/kubernetes-sigs/kueue/pull/20963
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:51:52Z" }
+  - id: pr-1554
+    resource: https://github.com/kubernetes-sigs/kueue/pull/1554
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -172,6 +174,8 @@ The work splits between the replicas as follows:
 - `WithLeadingManager` ([`pkg/controller/core/leader_aware_reconciler.go:45`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/leader_aware_reconciler.go#L45)) wraps `Reconcile`. On a follower, it requeues the request after the lease duration and does not write. Without leader election, it returns the reconciler without a wrapper[^pkg-controller-core-leader_aware_reconciler.go].
 - The `RoleTracker` reports the role of the replica: `leader`, `follower` or `standalone`. Logs and metrics use it. It exists only when leader election is on[^pkg-util-roletracker-tracker.go][^cmd-kueue-app-server.go].
 
+History: PR #1554 (v0.6, fixes #1510) added this split for HA of the [visibility-api](visibility-api.md). Each replica must have a filled queue manager to answer pending-Workload requests. Thus the PR started the controllers that feed the queue manager on every replica, and added `WithLeadingManager` so that only the leader reconciles. Scheduling decisions stayed on the leader[^pr-1554].
+
 Before the first cycle, `Scheduler.Start` waits for `Cache.WaitForInitialSync` (pr-16630), so a new leader does not schedule against a partial cache[^pr-16630]. See [cache-architecture: Initial-sync barrier and Cohorts on every replica](cache-architecture.md#initial-sync-barrier-and-cohorts-on-every-replica).
 
 ## Health and readiness probes
@@ -214,5 +218,6 @@ Before the first cycle, `Scheduler.Start` waits for `Cache.WaitForInitialSync` (
 [^pkg-debugger-debugger.go]: [`pkg/debugger/debugger.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/debugger/debugger.go)
 [^pr-19568]: [PR #19568](https://github.com/kubernetes-sigs/kueue/pull/19568)
 [^pr-16630]: [PR #16630](https://github.com/kubernetes-sigs/kueue/pull/16630)
+[^pr-1554]: [PR #1554](https://github.com/kubernetes-sigs/kueue/pull/1554)
 [^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go)
 [^pr-20963]: [PR #20963](https://github.com/kubernetes-sigs/kueue/pull/20963)

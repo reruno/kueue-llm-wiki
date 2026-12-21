@@ -4,6 +4,21 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-21
 
+### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 6/9)
+
+Sources used: pr-13116, pr-13497, pr-13514, pr-12697, pr-12891, pr-12510, pr-13154, pr-11872, pr-10463, pr-18627, pr-1554, issue-3279, issue-21489. Code checked at kueue@354e0027e. The wiki already covers these merged PRs and closed issues: pr-1039, pr-11255, pr-11502, pr-12838, pr-13067, pr-13797, pr-13863, pr-14490, pr-14590, pr-14616, pr-14784, pr-15562, pr-15623, pr-16343, pr-16436, pr-16493, pr-16850, pr-17285, pr-17675, pr-18176, pr-18180, pr-18314, pr-18404, pr-18552, pr-18594, pr-18613, pr-18654, pr-18706, pr-18874, pr-18990, pr-19068, issue-21470. The other files of this part are open PRs, KEPs and feature requests, PRs closed without a merge, and CI, test, build and release changes.
+
+- [feature-gates](feature-gates.md): The removal PRs of `MultiKueueBatchJobWithManagedBy` (PR #13116), `ObjectRetentionPolicies` (PR #13514) and `MultiKueueAllowInsecureKubeconfigs` (PR #13497), with their ranges in `removed_feature_list.yaml`.
+- [admission-fair-sharing](admission-fair-sharing.md): New section on how `initializeAfsIfNeeded` seeds the ledger from the persisted status (PR #12891); the lost-update race fix and the atomic `Update` contract (PR #12697).
+- [unadmitted-workloads-observability](unadmitted-workloads-observability.md): History of the reason resolution in the workload controller (PR #12510).
+- [fair-sharing](fair-sharing.md): The verbose DRS tournament log and the `+Inf` JSON fix (PR #13154).
+- [concurrent-admission](concurrent-admission.md): History of the Concurrent Admission preemption gate (PR #11872); the gate backfill of the PR is not confirmed in the code.
+- [failure-recovery](failure-recovery.md): History of the Node watch for a taint that comes after the threshold (PR #10463).
+- [provisioning-request](provisioning-request.md): Cited PR #18627 for the merge of PodSets with requests from limits.
+- [controller-manager](controller-manager.md), [visibility-api](visibility-api.md): History of the replica split for visibility API HA (PR #1554).
+- [integration-statefulset](integration-statefulset.md): Issue #3279 is closed without resize support; the webhook `TODO` stays.
+- [configurable-preemptions](configurable-preemptions.md): Known limitation: a missing preemptor numeric label shows only in the logs, not in a Workload condition (issue #21489).
+
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 5/9)
 
 Sources used: issue-19971, issue-19972, issue-20626, issue-20667, issue-20719, issue-20730, issue-21197, issue-21262, issue-21339, issue-21431, issue-18780. Code checked at kueue@354e0027e. The wiki already covers these closed issues: issue-16666, issue-17022, issue-17542, issue-17907, issue-18653, issue-19933, issue-19937, issue-20663, issue-21079, issue-21083, issue-21152, issue-16276. The other files of this part are feature requests, umbrellas, investigations, flakes, cleanups and test changes, issues with only an open fix PR and too little detail (for example issue-21433, issue-21466), and issue-21434, which a comment names a duplicate of issue-13320 (already on [fair-sharing](fair-sharing.md)).

@@ -38,7 +38,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/cmd/kueue/app/server.go#L432
   - id: test-integration-singlecluster-controller-failurerecovery-suite_test.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/test/integration/singlecluster/controller/failurerecovery/suite_test.go#L63
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T16:21:02Z" }
+  - id: pr-10463
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10463
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -95,6 +97,8 @@ flowchart TD
 7. It deletes the Pod with `GracePeriodSeconds: 0`. This removes the Pod from etcd[^pkg-controller-failurerecovery-pod_termination_controller.go-L136].
 
 This unblocks the Job controller, which then starts replacement pods.[^keps-6757-failure-recovery-README.md]
+
+History: PR #10463 (milestone v0.18) added the Node watch. Before it, the controller reconciled a Pod only from Pod events. A node can get the `unreachable` taint after the threshold passes. Then step 4 stopped, nothing queued the Pod again, and the Pod stayed `Terminating`[^pr-10463].
 
 ### Wiring and RBAC
 
@@ -164,6 +168,7 @@ The `KueueFailureRecovery` condition and the Warning event reported the wrong gr
 - [testing](testing.md)
 
 [^keps-6757-failure-recovery-kep.yaml]: [`keps/6757-failure-recovery/kep.yaml`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/6757-failure-recovery/kep.yaml)
+[^pr-10463]: [PR #10463](https://github.com/kubernetes-sigs/kueue/pull/10463)
 [^keps-6757-failure-recovery-README.md]: [`keps/6757-failure-recovery/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/6757-failure-recovery/README.md)
 [^pkg-controller-failurerecovery-pod_termination_controller.go]: [`pkg/controller/failurerecovery/pod_termination_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/failurerecovery/pod_termination_controller.go)
 [^pr-16033]: [PR #16033](https://github.com/kubernetes-sigs/kueue/pull/16033)

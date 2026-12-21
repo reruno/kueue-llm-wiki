@@ -205,6 +205,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21198
   - id: site-data-featuregates-removed_feature_list.yaml-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/data/featuregates/removed_feature_list.yaml#L301-L310
+  - id: site-data-featuregates-removed_feature_list.yaml-354e-L156
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/data/featuregates/removed_feature_list.yaml#L156-L220
+  - id: apis-config-v1beta2-configuration_types.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/config/v1beta2/configuration_types.go#L114-L117
+  - id: pr-13116
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13116
+  - id: pr-13514
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13514
+  - id: pr-13497
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13497
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe"
 ---
@@ -339,7 +349,10 @@ All entries below are **merged and shipped**. Where a gate has a different stage
 ### Removed
 
 - **`LendingLimit`** — the gate is **removed** ([PR #13067](https://github.com/kubernetes-sigs/kueue/pull/13067)); `lendingLimit` is now unconditional. See [borrowing-and-lending](borrowing-and-lending.md).
-- **`MultiKueueBatchJobWithManagedBy`**, **`HierarchicalCohorts`**, **`ObjectRetentionPolicies`** — checked off as removed in the gate-cleanup umbrella below, i.e. the corresponding behaviour is unconditional; the removal PRs themselves are not in the ingested corpus. See [multikueue](multikueue.md), [cohort](cohort.md), [workload-garbage-collection](workload-garbage-collection.md).
+- **`MultiKueueBatchJobWithManagedBy`**, **`HierarchicalCohorts`**, **`ObjectRetentionPolicies`** — checked off as removed in the gate-cleanup umbrella below, i.e. the corresponding behaviour is unconditional. See [multikueue](multikueue.md), [cohort](cohort.md), [workload-garbage-collection](workload-garbage-collection.md).
+  - [PR #13116](https://github.com/kubernetes-sigs/kueue/pull/13116) (milestone v0.19) removed `MultiKueueBatchJobWithManagedBy`. `removed_feature_list.yaml` records it as GA from 0.17 to 0.18[^pr-13116][^site-data-featuregates-removed_feature_list.yaml-354e-L156].
+  - [PR #13514](https://github.com/kubernetes-sigs/kueue/pull/13514) (milestone v0.20) removed `ObjectRetentionPolicies`. The `objectRetentionPolicies` configuration field stays. A nil value disables all automatic deletions[^pr-13514][^apis-config-v1beta2-configuration_types.go-354e][^site-data-featuregates-removed_feature_list.yaml-354e-L156].
+- **`MultiKueueAllowInsecureKubeconfigs`** — [PR #13497](https://github.com/kubernetes-sigs/kueue/pull/13497) (milestone v0.20, fixes #12284) removed the gate. It was deprecated in 0.17. In 0.19 it was locked to `false` by #12366, and the insecure code path was already removed. The list records it as Deprecated from 0.17 to 0.19. Setting it now makes the manager fail at startup, like any removed gate[^pr-13497][^site-data-featuregates-removed_feature_list.yaml-354e-L156].
 
 ### The gate-cleanup umbrella ([issue #12927](https://github.com/kubernetes-sigs/kueue/issues/12927))
 
@@ -820,6 +833,11 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^pr-19177]: [PR #19177](https://github.com/kubernetes-sigs/kueue/pull/19177)
 [^pr-21198]: [PR #21198](https://github.com/kubernetes-sigs/kueue/pull/21198)
 [^site-data-featuregates-removed_feature_list.yaml-354e]: [`site/data/featuregates/removed_feature_list.yaml#L301-L310`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/data/featuregates/removed_feature_list.yaml#L301-L310)
+[^site-data-featuregates-removed_feature_list.yaml-354e-L156]: [`site/data/featuregates/removed_feature_list.yaml#L156-L220`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/data/featuregates/removed_feature_list.yaml#L156-L220)
+[^apis-config-v1beta2-configuration_types.go-354e]: [`apis/config/v1beta2/configuration_types.go#L114-L117`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/config/v1beta2/configuration_types.go#L114-L117)
+[^pr-13116]: [PR #13116](https://github.com/kubernetes-sigs/kueue/pull/13116)
+[^pr-13514]: [PR #13514](https://github.com/kubernetes-sigs/kueue/pull/13514)
+[^pr-13497]: [PR #13497](https://github.com/kubernetes-sigs/kueue/pull/13497)
 [^site-data-featuregates-removed_feature_list.yaml]: [`site/data/featuregates/removed_feature_list.yaml`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml)
 [^pr-20919]: [PR #20919](https://github.com/kubernetes-sigs/kueue/pull/20919)
 [^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go` L95-L96](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L95-L96)

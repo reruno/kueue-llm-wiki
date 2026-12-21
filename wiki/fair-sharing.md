@@ -157,6 +157,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/13320#issuecomment-5069334893
   - id: pkg-scheduler-fair_sharing_iterator.go-L225
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/fair_sharing_iterator.go#L222-L299
+  - id: pr-13154
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13154
+  - id: pkg-scheduler-fair_sharing_iterator.go-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/fair_sharing_iterator.go#L305-L333
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
 ---
@@ -200,7 +204,7 @@ The `DRS` struct ([`fair_sharing.go:47`](https://github.com/kubernetes-sigs/kueu
 | `ZeroWeightBorrows()` | Weight 0 and `borrowing`. The share is `+Inf`. |
 | `IsBorrowing()`, `IsBorrowingOn(frq)`, `IsBorrowingOnAny(frs)` | Borrowing on any flavor-resource, or on the given ones. The tournament and the preemption ordering use the last two. |
 | `PreciseWeightedShare()` | The float64 share. A positive share never rounds down to 0 (pr-16528). |
-| `PreciseWeightedShareSerialized()` | The share as a string for logs, so that `+Inf` does not break JSON. |
+| `PreciseWeightedShareSerialized()` | The share as a string for logs, so that `+Inf` does not break JSON. At log level 4, `logDrsValuesWhenVerbose` writes the message `DominantResourceShare values used during tournament` with a sorted `drsValues` list of `{parentCohort, workload, drs}`. Before PR #13154, a zero-weight share made the JSON logger write only `drsValuesError: json: unsupported value: +Inf`[^pr-13154][^pkg-scheduler-fair_sharing_iterator.go-354e]. |
 | `roundedWeightedShare()` | The int64 value (ceiling, saturated at `MaxInt64`) for `status.fairSharing.weightedShare`. |
 
 The weight comes from `spec.fairSharing.weight` of the ClusterQueue or Cohort ([`parseFairWeight`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/scheduler/fair_sharing.go#L228), default `1.0`).
@@ -456,6 +460,8 @@ The PR reports that a concentrated backlog drained in 4 cycles instead of 32 in 
 [^pkg-scheduler-preemption-fair_strategy.go]: [`pkg/scheduler/preemption/fair_strategy.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/fair_strategy.go)
 [^pkg-scheduler-preemption-preemption.go]: [`pkg/scheduler/preemption/preemption.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go)
 [^pr-13307]: [PR #13307](https://github.com/kubernetes-sigs/kueue/pull/13307)
+[^pr-13154]: [PR #13154](https://github.com/kubernetes-sigs/kueue/pull/13154)
+[^pkg-scheduler-fair_sharing_iterator.go-354e]: [`pkg/scheduler/fair_sharing_iterator.go#L305-L333`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/fair_sharing_iterator.go#L305-L333)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
 [^issue-16665]: [issue #16665](https://github.com/kubernetes-sigs/kueue/issues/16665)

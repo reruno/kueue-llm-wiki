@@ -102,7 +102,11 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.20.md
   - id: CHANGELOG-CHANGELOG-0.19.md-a3b8
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/CHANGELOG/CHANGELOG-0.19.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-16T09:45:38Z" }
+  - id: pr-11872
+    resource: https://github.com/kubernetes-sigs/kueue/pull/11872
+  - id: pkg-controller-concurrentadmission-controller.go-gate-354e
+    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L464-L465
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
 ---
 
@@ -211,6 +215,8 @@ The Parent never enters the scheduling loop. `ClusterQueue.PushOrUpdate` and `Ad
 6. `deactivateVariants` ([line 572](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L572)) and `activateVariants` ([line 642](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L642)) apply the migration mode.
 7. `syncAdmissionStatus` ([line 760](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L760)) copies `status.admission`, `Admitted` and the AdmissionChecks of the admitted Variant to the Parent. If no Variant is admitted and the Parent is admitted, it evicts the Parent (`Evicted` reason `ConcurrentAdmission`, message "No variant is running").
 8. `selectVariantToOpenPreemptionGate` ([line 912](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/concurrentadmission/controller.go#L912)) examines the admissible Variants in flavor order and skips the Variants with an open gate. It picks the first Variant that needs preemption (it has the `BlockedOnPreemptionGates` condition). It skips a Variant that the scheduler evaluated and that needs no preemption. If it finds a Variant that the scheduler did not evaluate yet (no `QuotaReserved` condition, or reason `PendingEvaluation`), it picks no Variant.[^pkg-controller-concurrentadmission-controller.go-firstcandidate-a3b8] It opens the gate of that Variant only when no gate opened in the last 5 minutes, and only when every more favorable flavor has a Variant that is not being deleted. The reconcile requeues itself after the remaining wait.
+
+History: PR #11872 (fixes #10920) added the `kueue.x-k8s.io/concurrent-admission` preemption gate. Its goal is that at most one Variant issues preemptions at a time. The PR also made the scheduler treat a closed gate of this name as preemption-gated when Concurrent Admission is enabled. Its description says that it backfilled the gate on old Variants. The current code adds the gate only in `generateVariant` (`EnsurePreemptionGateOnSpec`), so a backfill is not confirmed in the code[^pr-11872][^pkg-controller-concurrentadmission-controller.go-gate-354e].
 
 In the scheduler, three places handle Variants ([scheduler-internals: Phase 5](scheduler-internals.md#phase-5-process-each-entry)):
 
@@ -392,6 +398,8 @@ An admitted Parent whose Variants wait for a migration to a better flavor counts
 [^pr-19787]: [PR #19787](https://github.com/kubernetes-sigs/kueue/pull/19787)
 [^pr-19860]: [PR #19860](https://github.com/kubernetes-sigs/kueue/pull/19860)
 [^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
+[^pr-11872]: [PR #11872](https://github.com/kubernetes-sigs/kueue/pull/11872)
+[^pkg-controller-concurrentadmission-controller.go-gate-354e]: [`pkg/controller/concurrentadmission/controller.go#L464-L465`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L464-L465)
 [^pkg-controller-constants-constants.go]: [`pkg/controller/constants/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go)
 [^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/cache/queue/cluster_queue.go)
 [^pr-19114]: [PR #19114](https://github.com/kubernetes-sigs/kueue/pull/19114)

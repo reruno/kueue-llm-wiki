@@ -98,7 +98,9 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/indexer/indexer.go
   - id: CHANGELOG-CHANGELOG-0.21.md
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:42:18Z" }
+  - id: issue-3279
+    resource: https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2934074953
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
 x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 ---
 
@@ -125,7 +127,7 @@ All links are at commit `0d9e8990`.
 | Workload name | [`findWorkload`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L263) falls back to the legacy name without the UID while `DisableStatefulSetWorkloadNameFallback` (Beta, on) is off. A `TODO(#17936)` removes the fallback when the gate is GA. |
 | Scale to zero | [`putWorkloadOnHold`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L454) after the owned Pods stop ([`hasActiveOwnedPods`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L405)). |
 | MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go#L40) |
-| Elastic | Not supported. For a managed StatefulSet, the webhook rejects a change of `replicas`, except a scale down to zero and a scale up from zero (`TODO(#3279)`, [`ValidateUpdate`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_webhook.go#L240-L248)). On a scale up from zero, the reconciler sets the PodSet count to the new `replicas` before it clears `OnHold`. |
+| Elastic | Not supported. For a managed StatefulSet, the webhook rejects a change of `replicas`, except a scale down to zero and a scale up from zero (`TODO(#3279)`, [`ValidateUpdate`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_webhook.go#L240-L248)). On a scale up from zero, the reconciler sets the PodSet count to the new `replicas` before it clears `OnHold`. Issue #3279 is closed as "completed", but no resize support was added: the maintainer closed it in 2025 because there was no use case and the work is complex. The `TODO` in the code still points to it[^issue-3279]. |
 
 ## What is StatefulSet?
 
@@ -278,6 +280,7 @@ The StatefulSet reconciler already treated `AlreadyExists` as created; LWS now m
 - [integration-leaderworkerset](integration-leaderworkerset.md)
 - [workload-priority](workload-priority.md)
 
+[^issue-3279]: [issue #3279 (closing comment)](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2934074953)
 [^pkg-controller-jobs-statefulset-statefulset_controller.go]: [`pkg/controller/jobs/statefulset/statefulset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_controller.go)
 [^pkg-controller-jobs-statefulset-statefulset_multikueue_adapter.go]: [`pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go)
 [^pkg-controller-jobs-statefulset-statefulset_webhook.go]: [`pkg/controller/jobs/statefulset/statefulset_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_webhook.go)
