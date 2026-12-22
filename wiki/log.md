@@ -4,6 +4,15 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-22
 
+### Audit of dashboard.md against kueue@8b7997538: 64 claims checked, 5 fixed.
+
+- Frontend layout: `utils/`, `hooks/` and `context/` are `.ts`/`.tsx` since PR #21446; replaced the removed `constants/` row with `types/`, and added the `.test.ts(x)` test names.
+- `WorkloadConditionType` is now a TypeScript enum in `types/kueue.ts` with `Evicted` added; kept PR #21208 (`constants/workloadConditions.js`) as history.
+- Added the `typecheck` npm script, `verify-npm-typecheck` and `make npm-typecheck`; moved the `package.json` and `verify.mk` links to the audit commit.
+- `utils/taints.js` is now `utils/taints.ts`.
+- `getWorkloadStatus` lives in `utils/workloadStatus.ts`; moved the `workloadStatus` footnote from the removed `.js` file to the `.ts` file.
+- Checked, no change: PR #21208 and PR #21242 are merged, and the page already described them as merged.
+
 ### Audit of provisioning-request.md against kueue@8b7997538: 58 claims checked, 3 fixed.
 
 - [provisioning-request](provisioning-request.md): The section about issue #20802 was a known limitation. PR #20803 merged, so the section now describes main. A `Pending` check of an admitted Workload becomes `Ready` without a request. A `Ready` or `Rejected` check of an admitted Workload keeps its request when the config is missing or changed. `CapacityRevoked` still rejects it. The old behaviour is now history.

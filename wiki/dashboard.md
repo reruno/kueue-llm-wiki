@@ -191,8 +191,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/20921
   - id: issue-16276
     resource: https://github.com/kubernetes-sigs/kueue/issues/16276
-  - id: cmd-kueueviz-frontend-src-utils-workloadStatus.js
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38
+  - id: cmd-kueueviz-frontend-src-utils-workloadStatus.ts
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/cmd/kueueviz/frontend/src/utils/workloadStatus.ts#L42-L45
   - id: pr-21040
     resource: https://github.com/kubernetes-sigs/kueue/pull/21040
   - id: cmd-kueueviz-backend-handlers-workloads_dashboard.go
@@ -223,14 +223,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21160
   - id: pr-21242
     resource: https://github.com/kubernetes-sigs/kueue/pull/21242
-  - id: cmd-kueueviz-frontend-src-constants-workloadConditions.js
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/src/constants/workloadConditions.js#L17-L22
+  - id: cmd-kueueviz-frontend-src-types-kueue.ts
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/cmd/kueueviz/frontend/src/types/kueue.ts#L19-L25
   - id: cmd-kueueviz-frontend-package.json
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/package.json#L10-L20
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/cmd/kueueviz/frontend/package.json#L8-L22
   - id: hack-make-verify.mk
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L462-L578
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "71dbd206ee043505f32cd83987c363a1836dc69b"
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/hack/make/verify.mk#L509-L523
+  - id: pr-21446
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21446
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:42:54Z" }
+x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
 ---
 
 # Dashboard (KueueViz)
@@ -248,23 +250,23 @@ KueueViz has two images in `cmd/kueueviz/`. They are not part of the `kueue-cont
 
 ### Frontend source layout and checks
 
-Since pr-21284, `cmd/kueueviz/frontend/src` groups the files by role. The PR also went to release-0.21 and release-0.20 (pr-21326, pr-21327), so the paths are the same on these branches[^pr-21284]:
+PR #21284 grouped the files of `cmd/kueueviz/frontend/src` by role (backports PR #21326 and PR #21327)[^pr-21284]. PR #21446 then added TypeScript. It converted `utils/`, `hooks/` and `context/` to `.ts` and `.tsx`, and added the `types/` folder. The pages and components stay `.jsx`[^pr-21446]. The layout on main:
 
 | Folder | Content |
 |---|---|
 | `pages/` | One component for each route, for example `Workloads.jsx`, `WorkloadDetail.jsx`, `ClusterQueueDetail.jsx`, `Login.jsx`. |
 | `components/` | Shared parts: `Navbar`, `FlavorTable`, `UsageBar`, `YamlViewer`, `ViewYamlButton`, `ErrorMessage`. |
-| `context/` | `AuthContext.jsx`. |
-| `hooks/` | `useWebSocket.js`. |
-| `utils/` | `workloadStatus.js`, `urlHelper.js`, `taints.js`. |
-| `constants/` | `workloadConditions.js`. |
+| `context/` | `AuthContext.tsx`. |
+| `hooks/` | `useWebSocket.ts`. |
+| `utils/` | `workloadStatus.ts`, `urlHelper.ts`, `taints.ts`. |
+| `types/` | `index.ts`, `kubernetes.ts`, `kueue.ts`: the types of the fields that the frontend reads. |
 | `testing/` | Test helpers. |
 
-`App.jsx`, `index.jsx` and `env.js` stay at the top of `src/`. Each source file has its test next to it (`*.test.jsx` or `*.test.js`).
+`App.jsx`, `index.jsx` and `env.js` stay at the top of `src/`. Each source file has its test next to it (`*.test.jsx`, `*.test.ts` or `*.test.tsx`).
 
-`constants/workloadConditions.js` exports the frozen object `WorkloadConditionType` with `Admitted`, `QuotaReserved`, `Finished` and `Preempted`. `utils/workloadStatus.js`, `pages/Workloads.jsx` and `pages/Dashboard.jsx` use it instead of string literals (pr-21208)[^cmd-kueueviz-frontend-src-constants-workloadConditions.js][^pr-21208].
+`types/kueue.ts` exports the enum `WorkloadConditionType` with `Admitted`, `QuotaReserved`, `Finished`, `Preempted` and `Evicted`. `utils/workloadStatus.ts`, `pages/Workloads.jsx` and `pages/Dashboard.jsx` use it instead of string literals[^cmd-kueueviz-frontend-src-types-kueue.ts]. History: PR #21208 added the constants as a frozen object in `constants/workloadConditions.js`. PR #21446 moved them to the TypeScript enum[^pr-21208][^pr-21446].
 
-The frontend has ESLint (pr-20954, React rules added by pr-21242) and Prettier (pr-21160). The npm scripts are `lint` (`eslint . --max-warnings 0`), `lint:fix`, `format` and `format:check`[^cmd-kueueviz-frontend-package.json][^pr-20954][^pr-21160][^pr-21242]. `make verify` runs `verify-npm-lint` and `verify-npm-format-check` for the frontend and the Cypress e2e package (`test/e2e/kueueviz`). `make npm-lint` and `make npm-format-check` run the checks in a container. `make npm-lint-fix` and `make npm-format` fix the files and need a local Node.js[^hack-make-verify.mk].
+The frontend has ESLint (pr-20954, React rules added by pr-21242) and Prettier (pr-21160). The npm scripts are `lint` (`eslint . --max-warnings 0`), `lint:fix`, `typecheck` (`tsc --noEmit`), `format` and `format:check`[^cmd-kueueviz-frontend-package.json][^pr-20954][^pr-21160][^pr-21242]. `make verify` runs `verify-npm-lint` and `verify-npm-format-check` for the frontend and the Cypress e2e package (`test/e2e/kueueviz`). It also runs `verify-npm-typecheck` for the frontend. `make npm-lint`, `make npm-format-check` and `make npm-typecheck` run the checks in a container. `make npm-lint-fix` and `make npm-format` fix the files and need a local Node.js[^hack-make-verify.mk].
 
 ### Routes
 
@@ -399,7 +401,7 @@ Review rule from this fix: authorizing a route is not enough. **Every informer t
 
 - **ClusterQueue name disclosure in Workload details** (pr-17906, release-0.20 pr-18025, v0.20.5): the page used to read the ClusterQueue name through the Workload's LocalQueue without checking that the caller may read the LocalQueue. Now `fetchWorkloadDetails` uses `status.admission.clusterQueue` first. Only when that is empty, it checks `get localqueues` for the caller and reads the LocalQueue. If the check denies access, the check fails, or the LocalQueue does not exist, the page shows `Unknown`[^cmd-kueueviz-backend-handlers-workloads.go]. On release-0.19, which has no per-user authorization, the v0.19.12 fix instead shows the admitted ClusterQueue after a LocalQueue is deleted and recreated (#18049).
 - **Helm values schema validates the auth mode** (pr-17908, 2026-11-16): `kueueViz.backend.auth.mode` accepts only `Disabled` and `TokenReview`. A misspelling such as `tokenreview`, an empty string, `null` or a non-string now fails `helm template`/install, instead of silently serving requests without authentication. This complements the backend fix that fails startup on an unknown `KUEUEVIZ_AUTH_MODE`.
-- **Taint/toleration labels** (pr-18014, shipped v0.20.5 / v0.19.12): `utils/taints.js` `formatTaint` / `formatToleration` follow `kubectl describe` (`key=value:Effect`, `key:Effect`, `op=Exists`, `for 300s`) so omitted optional fields no longer print `undefined`. Used for flavor taints, flavor tolerations and node taints.
+- **Taint/toleration labels** (pr-18014, shipped v0.20.5 / v0.19.12): `utils/taints.ts` (`.js` before PR #21446) `formatTaint` / `formatToleration` follow `kubectl describe` (`key=value:Effect`, `key:Effect`, `op=Exists`, `for 300s`) so omitted optional fields no longer print `undefined`. Used for flavor taints, flavor tolerations and node taints.
 - **YAML dialogs** no longer switch resources across namespaces (#18028 / #18030) and **"Pod Sets Count"** shows the number of pod sets rather than the first pod set's pod count (pr-18678 / pr-18679, v0.20.6 / v0.19.13).
 - **Ownership:** pr-18349 added a `kueueviz-reviewers` alias (akram, danylott, mykysha) for `cmd/kueueviz` and `test/e2e/kueueviz`. On main, the alias lists danylott and mykysha[^OWNERS_ALIASES]. KueueViz CI was trimmed to reuse test setup and race compilation (pr-18633, pr-18667); `cmd/kueueviz/backend` depends on `sigs.k8s.io/kueue`, which Dependabot bumps with each patch release.
 
@@ -438,13 +440,13 @@ The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handl
 
 After the move to the typed client (pr-7663) the handlers returned bare objects. The workload detail handler `fetchWorkloadDetails` dropped `clusterQueueName` and `preemption`, so the page showed no ClusterQueue and linked to `/cluster-queue/undefined` ([issue #16275](https://github.com/kubernetes-sigs/kueue/issues/16275)). Fixed by #16279, shipped in v0.20.1 and v0.19.8[^pr-16608][^pr-16905][^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md].
 
-**Update (2026-12-14):** the "Preempted" column of the Workloads page always showed "No", and "Preemption Reason" always showed "N/A", because the frontend read `workload.preemption`, which a Workload does not have. PR #20921 fixes issue #16276: the columns now read the `Preempted` condition in `status.conditions`. `getPreemptionReason` returns the reason of the first `Preempted` condition with status `True`[^pr-20921][^issue-16276][^cmd-kueueviz-frontend-src-utils-workloadStatus.js]. **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724). Backports: PR #21040 (release-0.21)[^pr-21040] and PR #21128 (release-0.20)[^pr-21128].
+**Update (2026-12-14):** the "Preempted" column of the Workloads page always showed "No", and "Preemption Reason" always showed "N/A", because the frontend read `workload.preemption`, which a Workload does not have. PR #20921 fixes issue #16276: the columns now read the `Preempted` condition in `status.conditions`. `getPreemptionReason` returns the reason of the first `Preempted` condition with status `True`[^pr-20921][^issue-16276][^cmd-kueueviz-frontend-src-utils-workloadStatus.ts]. **Correction (2026-10-21):** this page earlier named pr-17104 as the fix for issue-16276; pr-17104 fixes the Status column (issue-17102), not the Preempted column. Backend tests run in CI[^pr-16257]; the frontend image build retries `npm install` and backend tests retry `go mod download` against transient network failures (pr-16719, pr-16724). Backports: PR #21040 (release-0.21)[^pr-21040] and PR #21128 (release-0.20)[^pr-21128].
 
 ## UI fixes in this window (2026-10)
 
 | Symptom | Fix | main PR | Release |
 |---|---|---|---|
-| Workload Status column shows `QuotaReserved` (the first condition type) for every Workload | `getWorkloadStatus` (`frontend/src/utils/workloadStatus.js`) mirrors `workload.Status` in `pkg/workload`, which `kueuectl list workload` uses: `Finished`, then `Admitted`, then `QuotaReserved`, else `Pending`. Used by the Workloads page and the LocalQueue detail table (issue-17102) | pr-17104 | v0.20.2 (pr-17191) / v0.19.9 (pr-17192) |
+| Workload Status column shows `QuotaReserved` (the first condition type) for every Workload | `getWorkloadStatus` (`frontend/src/utils/workloadStatus.ts`) mirrors `workload.Status` in `pkg/workload`, which `kueuectl list workload` uses: `Finished`, then `Admitted`, then `QuotaReserved`, else `Pending`. Used by the Workloads page and the LocalQueue detail table (issue-17102) | pr-17104 | v0.20.2 (pr-17191) / v0.19.9 (pr-17192) |
 | Workload details page fails for a Workload whose LocalQueue was deleted | `fetchWorkloadDetails` treats a NotFound LocalQueue as missing: the ClusterQueue comes from `status.admission` if admitted, else `Unknown`; other lookup errors are still returned (issue-17103) | pr-17105 | **v0.20.3 / v0.19.10** (#17275, #17364) |
 | Local Queues / Cluster Queues / Cohorts / Resource Flavors pages spin forever on an empty cluster | backend returns `[]` instead of `null` (see above) | pr-16739 | v0.20.2 (pr-17175) / v0.19.9 (pr-17179) |
 | "N/A" links to `/cluster-queue/undefined`, "Unknown" to `/cluster-queue/Unknown`, a cohort-less ClusterQueue to `/cohort/` | missing names render as plain text (issue-17232) | pr-17235 | **v0.20.3 / v0.19.10** (#17405, #17406) |
@@ -549,7 +551,7 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^pr-19388]: [PR #19388](https://github.com/kubernetes-sigs/kueue/pull/19388)
 [^pr-20921]: [PR #20921](https://github.com/kubernetes-sigs/kueue/pull/20921)
 [^issue-16276]: [Issue #16276](https://github.com/kubernetes-sigs/kueue/issues/16276)
-[^cmd-kueueviz-frontend-src-utils-workloadStatus.js]: [`cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/frontend/src/utils/workloadStatus.js#L38)
+[^cmd-kueueviz-frontend-src-utils-workloadStatus.ts]: [`cmd/kueueviz/frontend/src/utils/workloadStatus.ts#L42-L45`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/cmd/kueueviz/frontend/src/utils/workloadStatus.ts#L42-L45)
 [^pr-21040]: [PR #21040](https://github.com/kubernetes-sigs/kueue/pull/21040)
 [^cmd-kueueviz-backend-handlers-workloads_dashboard.go]: [`cmd/kueueviz/backend/handlers/workloads_dashboard.go#L338`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/cmd/kueueviz/backend/handlers/workloads_dashboard.go#L338)
 [^OWNERS_ALIASES]: [`OWNERS_ALIASES#L24`](https://github.com/kubernetes-sigs/kueue/blob/71dbd206ee043505f32cd83987c363a1836dc69b/OWNERS_ALIASES#L24)
@@ -565,7 +567,8 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^pr-20954]: [PR #20954](https://github.com/kubernetes-sigs/kueue/pull/20954)
 [^pr-21160]: [PR #21160](https://github.com/kubernetes-sigs/kueue/pull/21160)
 [^pr-21242]: [PR #21242](https://github.com/kubernetes-sigs/kueue/pull/21242)
-[^cmd-kueueviz-frontend-src-constants-workloadConditions.js]: [`cmd/kueueviz/frontend/src/constants/workloadConditions.js#L17-L22`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/src/constants/workloadConditions.js#L17-L22)
-[^cmd-kueueviz-frontend-package.json]: [`cmd/kueueviz/frontend/package.json#L10-L20`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/cmd/kueueviz/frontend/package.json#L10-L20)
-[^hack-make-verify.mk]: [`hack/make/verify.mk#L462-L578`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/hack/make/verify.mk#L462-L578)
+[^cmd-kueueviz-frontend-src-types-kueue.ts]: [`cmd/kueueviz/frontend/src/types/kueue.ts#L19-L25`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/cmd/kueueviz/frontend/src/types/kueue.ts#L19-L25)
+[^cmd-kueueviz-frontend-package.json]: [`cmd/kueueviz/frontend/package.json#L8-L22`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/cmd/kueueviz/frontend/package.json#L8-L22)
+[^hack-make-verify.mk]: [`hack/make/verify.mk#L509-L523`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/hack/make/verify.mk#L509-L523)
+[^pr-21446]: [PR #21446](https://github.com/kubernetes-sigs/kueue/pull/21446)
 [^pr-17536]: [PR #17536](https://github.com/kubernetes-sigs/kueue/pull/17536)
