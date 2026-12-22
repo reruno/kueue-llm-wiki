@@ -14,7 +14,7 @@ sources:
   - id: site-data-featuregates-removed_feature_list.yaml
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/site/data/featuregates/removed_feature_list.yaml
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go
   - id: pkg-controller-jobframework-reconciler.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/controller/jobframework/reconciler.go#L1056-L1078
   - id: pr-20212
@@ -215,8 +215,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13514
   - id: pr-13497
     resource: https://github.com/kubernetes-sigs/kueue/pull/13497
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:45:19Z" }
+x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
 ---
 
 # Feature gates
@@ -245,7 +245,7 @@ The manager sets the gates at startup (`cmd/kueue/app/server.go`). Step 1 runs b
 
 1. `parseFlagsAndInitLogger` reads `--config` and `--feature-gates`.
 2. `apply` calls `config.Load`, which decodes the Configuration file (or uses the defaults).
-3. `features.LoadAndValidateFeatureGates` (`pkg/features/kube_features.go`) applies either the `--feature-gates` string or the `featureGates` map of the Configuration. If you set both, the manager stops with the error "feature gates for CLI and configuration cannot both specified".[^pkg-features-kube_features.go] The two sources are not merged. History: before PR #20963, this function was `config.LoadAndValidateFeatureGates` in `pkg/config/validation.go`.[^pr-20963]
+3. `features.LoadAndValidateFeatureGates` (`pkg/features/kube_features.go`) applies either the `--feature-gates` string or the `featureGates` map of the Configuration. If you set both, the manager stops with the error "feature gates for CLI and configuration cannot both be specified".[^pkg-features-kube_features.go] The two sources are not merged. History: before PR #20963, this function was `config.LoadAndValidateFeatureGates` in `pkg/config/validation.go`.[^pr-20963]
 4. `scheme.Default(&cfg)` runs a second time, so that defaults that depend on a gate (for example `metrics.accessControlMode` and `inadmissibleWorkloadRequeuer.batchPeriod`) see the configured gates. See [configuration-api](configuration-api.md).
 5. `config.Validate` checks the Configuration. Some checks read gates (see [configuration-api: Validation](configuration-api.md#validation)).
 6. `features.LogFeatureGates` logs all Kueue gates at `V(1)`.
@@ -546,157 +546,158 @@ v0.21.0 is released (`CHANGELOG/CHANGELOG-0.21.md`), and `main` now registers sp
 - `TASResidualPodAccounting`: on main it is **0.21 Beta on** (pr-16339) and requires `TopologyAwareScheduling`. Only the 0.20 and 0.19 backports are Alpha off.[^pr-16339]
 - `PriorityBoost` (0.17 Alpha off): Kueue no longer reads the `kueue.x-k8s.io/priority-boost` annotation. The boost is now the `spec.priorityBoost` field of the Workload (pr-19177).[^pr-19177]
 
-### Full stage table at kueue@272f3f31 (main, after v0.21.0)
+### Full stage table at kueue@8b7997538 (main, after v0.21.0)
 
-The script that made this table read `defaultVersionedFeatureGates` in `pkg/features/kube_features.go` at the fixed commit. It has all 145 registered gates. "GA on (locked)" means `LockToDefault: true`. The "Spec" column links to the `VersionedSpecs` entry.[^pkg-features-kube_features.go] A spec with version `0.22` exists only on main. A release branch can carry a gate with a different spec (see the next section).
+This table is from `defaultVersionedFeatureGates` in `pkg/features/kube_features.go` at the fixed commit. It has all 146 registered gates. "GA on (locked)" means `LockToDefault: true`. The "Spec" column links to the `VersionedSpecs` entry.[^pkg-features-kube_features.go] A spec with version `0.22` exists only on main. A release branch can carry a gate with a different spec (see the next section).
 
 | Gate | Stage history (Kueue version, stage, default) | Spec |
 |---|---|---|
-| `AdmissionFairSharing` | 0.12 Alpha off → 0.15 Beta on | [L1248](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1248) |
-| `AdmissionFairSharingAnchorAtQuotaReservation` | 0.20 Beta on | [L1252](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1252) |
-| `AdmissionGatedBy` | 0.17 Alpha off → 0.19 Beta on | [L1395](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1395) |
-| `AllowAddingPodTemplateTolerations` | 0.21 Beta on | [L1664](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1664) |
-| `AllowMutatingContainersWhenEffectiveRequestsDontChange` | 0.21 Beta on | [L1688](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1688) |
-| `AnnotationKeysToCopy` | 0.21 Beta on | [L1695](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1695) |
-| `AssignQueueLabelsForPods` | 0.17 Beta on → 0.21 GA on (locked) | [L1360](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1360) |
-| `CapacityBufferACC` | 0.21 Alpha off | [L1703](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1703) |
-| `ClassicalPreemptionCandidateOrderCache` | 0.21 Beta on | [L1523](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1523) |
-| `CleanupProvisioningRequestsOnEviction` | 0.19 Beta on | [L1445](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1445) |
-| `ConcurrentAdmission` | 0.18 Alpha off | [L1421](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1421) |
-| `ConfigurableInadmissibleWorkloadRequeuer` | 0.21 Beta on | [L1719](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1719) |
-| `ConfigurablePreemptionLimits` | 0.21 Alpha off | [L1707](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1707) |
-| `ConfigurablePreemptions` | 0.20 Alpha off | [L1609](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1609) |
-| `CustomMetricLabels` | 0.17 Alpha off → 0.21 Beta on | [L1381](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1381) |
-| `DeclareWorkloadFailureOnUnretriablePodGroups` | 0.21 Beta on | [L1648](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1648) |
-| `DeferRayServiceFinalizationForRedisCleanup` | 0.19 Beta on → 0.20 Deprecated off | [L1474](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1474) |
-| `DeploymentJobUIDLabel` | 0.20 Beta on | [L1605](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1605) |
-| `DisableStatefulSetWorkloadNameFallback` | 0.21 Beta on | [L1656](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1656) |
-| `DisableWaitForPodsReady` | 0.19 Alpha off → 0.21 Deprecated off | [L1206](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1206) |
-| `DisaggregatedSetIntegration` | 0.21 Alpha off | [L1691](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1691) |
-| `DQOLocalCapacityProvider` | 0.21 Alpha off | [L1594](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1594) |
-| `DQOMultiKueueCapacityProvider` | 0.21 Alpha off | [L1660](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1660) |
-| `DynamicQuotaOrchestration` | 0.20 Alpha off | [L1590](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1590) |
-| `ElasticJobsViaWorkloadSlices` | 0.13 Alpha off → 0.18 Beta on | [L1259](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1259) |
-| `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` | 0.20 Alpha off | [L1269](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1269) |
-| `ElasticJobsViaWorkloadSlicesForProvisioningRequests` | 0.20 Alpha off | [L1263](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1263) |
-| `ElasticJobsViaWorkloadSlicesForSparkApplication` | 0.21 Alpha off | [L1272](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1272) |
-| `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` | 0.20 Alpha off | [L1196](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1196) |
-| `ElasticJobsViaWorkloadSlicesWithTAS` | 0.17 Alpha off | [L1266](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1266) |
-| `EnforceProvisioningPodTemplateContents` | 0.20 Beta on | [L1527](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1527) |
-| `FailureRecoveryPolicy` | 0.15 Alpha off | [L1346](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1346) |
-| `FairSharingPreemptWithinClusterQueueFallback` | 0.21 Beta on | [L1715](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1715) |
-| `FairSharingPreemptWithinNominal` | 0.17 Beta on | [L1216](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1216) |
-| `FairSharingPrioritizeNonBorrowing` | 0.17 Beta on | [L1219](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1219) |
-| `FairSharingReevaluatePreemptionCandidates` | 0.20 Alpha off → 0.21 Beta on | [L1585](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1585) |
-| `FairSharingRefill` | 0.20 Alpha off | [L1222](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1222) |
-| `FairSharingVerifyFinalTargets` | 0.21 Beta on | [L1640](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1640) |
-| `FastQuotaReleaseInPodIntegration` | 0.17 Alpha off | [L1402](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1402) |
-| `FinalizeTerminatingPodGroups` | 0.20 Beta on | [L1405](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1405) |
-| `FinishOrphanedWorkloads` | 0.18 Beta on | [L1412](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1412) |
-| `FlavorFungibility` | 0.5 Beta on | [L1199](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1199) |
-| `FlavorFungibilityPreserveScanProgress` | 0.20 Beta on | [L1556](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1556) |
-| `HighMaxParallelismWithinReconcile` | 0.20 Beta on | [L1628](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1628) |
-| `JobsWatchWorkloadPriorityClasses` | 0.22 Beta on | [L1731](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1731) |
-| `KubeRayEvictOnInconsistentTopologyRequest` | 0.21 Alpha off | [L1636](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1636) |
-| `KubeRayServiceUsingTopLevelSuspend` | 0.21 Beta on | [L1487](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1487) |
-| `KueueDRADeviceFeasibility` | 0.20 Alpha off | [L1511](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1511) |
-| `KueueDRAExcludeDeviceClasses` | 0.21 Alpha off | [L1684](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1684) |
-| `KueueDRAIntegration` | 0.18 Beta on | [L1298](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1298) |
-| `KueueDRAIntegrationConsumableCapacity` | 0.19 Alpha off → 0.21 Beta on | [L1318](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1318) |
-| `KueueDRAIntegrationDeviceTaints` | 0.20 Alpha off | [L1515](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1515) |
-| `KueueDRAIntegrationExtendedResource` | 0.18 Alpha off → 0.19 Beta on | [L1301](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1301) |
-| `KueueDRAIntegrationPartitionableDevices` | 0.18 Alpha off → 0.19 Beta on | [L1313](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1313) |
-| `KueueDRAIntegrationPrioritizedList` | 0.20 Alpha off → 0.21 Beta on | [L1323](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1323) |
-| `KueueDRARejectWorkloadsWhenDRADisabled` | 0.18 Beta on | [L1309](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1309) |
-| `LeaderWorkerSetRejectGroupIdentityHash` | 0.21 Beta on | [L1676](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1676) |
-| `LocalQueueMetrics` | 0.10 Alpha off → 0.17 Beta on | [L1239](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1239) |
-| `LWSImmutableGroupSize` | 0.20 Beta on | [L1552](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1552) |
-| `MetricForWorkloadCreationLatency` | 0.18 Beta on → 0.21 GA on (locked) | [L1428](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1428) |
-| `MetricsAccessControl` | 0.21 Alpha off | [L1378](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1378) |
-| `MetricsForCohorts` | 0.18 Beta on | [L1442](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1442) |
-| `MultiKueue` | 0.6 Alpha off → 0.9 Beta on | [L1225](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1225) |
-| `MultiKueueAdaptersForCustomJobs` | 0.14 Alpha off → 0.15 Beta on | [L1328](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1328) |
-| `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` | 0.20 Alpha off | [L1229](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1229) |
-| `MultiKueueClusterProfile` | 0.15 Alpha off → 0.21 Beta on | [L1342](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1342) |
-| `MultiKueueIncrementalDispatcherConfig` | 0.19 Beta on | [L1415](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1415) |
-| `MultiKueueIncrementalDispatcherRespectConfigOrder` | 0.19 Beta on | [L1418](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1418) |
-| `MultiKueueJobSuspendedWorkaroundDisabled` | 0.21 Alpha off | [L1672](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1672) |
-| `MultiKueueKubeConfigPathValidation` | 0.19 Alpha off → 0.20 Beta on | [L1335](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1335) |
-| `MultiKueueOrchestratedPreemption` | 0.17 Alpha off → 0.20 Beta on | [L1388](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1388) |
-| `MultiKueueRayInTreeAutoscaling` | 0.20 Alpha off | [L1232](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1232) |
-| `MultiKueueRemoteSpecSync` | 0.20 Beta on | [L1568](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1568) |
-| `MultiKueueReuseClientConnectionConfigForWorkers` | 0.20 Beta on | [L1598](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1598) |
-| `PartialAdmission` | 0.4 Alpha off → 0.5 Beta on | [L1192](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1192) |
-| `PartialPreemption` | 0.21 Alpha off | [L1699](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1699) |
-| `PodGroupSchedulingShapeOrdering` | 0.20 Beta on | [L1375](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1375) |
-| `PodGroupValidateTotalCountAnnotation` | 0.21 Beta on | [L1723](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1723) |
-| `PodIntegrationCountSucceededPodsAsReady` | 0.20 Beta on | [L1613](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1613) |
-| `PodIntegrationValidateGroupOwner` | 0.18 Beta on | [L1576](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1576) |
-| `PodIntegrationVerifyRoleRequests` | 0.21 Beta on | [L1644](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1644) |
-| `PrioritizePreemptorWorkloads` | 0.20 Alpha off | [L1548](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1548) |
-| `PriorityBoost` | 0.17 Alpha off | [L1392](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1392) |
-| `PrioritySortingWithinCohort` | 0.6 Beta on | [L1213](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1213) |
-| `QuotaCheckStrategy` | 0.18 Alpha off → 0.19 Beta on | [L1424](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1424) |
-| `RayClusterHeadPodReady` | 0.21 Beta on | [L1479](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1479) |
-| `RayServiceValidateUpgradeStrategy` | 0.20 Beta on | [L1483](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1483) |
-| `ReclaimablePods` | 0.15 Beta on | [L1339](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1339) |
-| `RecomputeAssignmentUponPreemptionTargetsOverlap` | 0.20 Beta on | [L1572](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1572) |
-| `RejectUpdatesToCQWithInvalidOnFlavors` | 0.18 Alpha off → 0.20 Beta on | [L1408](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1408) |
-| `RemoveFinalizersWithStrictPatch` | 0.17 Beta on → 0.21 GA on (locked) | [L1353](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1353) |
-| `ReservedResourceNameValidation` | 0.20 Beta on | [L1305](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1305) |
-| `SchedulerLibraryDeepIntegration` | 0.21 Alpha off | [L1632](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1632) |
-| `SchedulerLibraryIntegration` | 0.19 Alpha off | [L1507](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1507) |
-| `SchedulingEquivalenceHashing` | 0.17 Beta off → 0.18 Beta on | [L1368](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1368) |
-| `SchedulingEquivalenceHashingIgnorePodSetName` | 0.20 Beta on | [L1372](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1372) |
-| `ShortWorkloadNames` | 0.17 Alpha off | [L1399](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1399) |
-| `SkipAncestorCheckForDeletedWorkloads` | 0.20 Beta on | [L1560](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1560) |
-| `SkipChildJobSuspension` | 0.20 Alpha off | [L1564](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1564) |
-| `SkipReassignmentForPodOwnedWorkloads` | 0.19 Beta on | [L1289](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1289) |
-| `SparkApplicationIntegration` | 0.17 Alpha off | [L1385](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1385) |
-| `TASAncestorCapacityTieBreak` | 0.21 Beta on | [L1668](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1668) |
-| `TASAssignmentsEncodingByHostnamePrefix` | 0.19 Beta on | [L1295](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1295) |
-| `TASBalancedPlacement` | 0.15 Alpha off | [L1292](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1292) |
-| `TASCacheNodeMatchResults` | 0.19 Beta on | [L1491](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1491) |
-| `TASCacheTopologyTree` | 0.20 Beta on | [L1499](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1499) |
-| `TASCachingRemainingResources` | 0.19 Beta on | [L1495](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1495) |
-| `TASFailedNodeReplacement` | 0.12 Alpha off → 0.14 Beta on | [L1255](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1255) |
-| `TASFailedNodeReplacementFailFast` | 0.13 Alpha off → 0.14 Beta on | [L1275](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1275) |
-| `TASGroupedPodSetSlicing` | 0.20 Beta on | [L1503](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1503) |
-| `TASHandleOverlappingFlavors` | 0.18 Beta on → 0.21 GA on (locked) | [L1448](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1448) |
-| `TASLeaderPodSetFeasibility` | 0.20 Beta on | [L1458](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1458) |
-| `TASMultiLayerTopology` | 0.17 Alpha off → 0.19 Beta on | [L1364](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1364) |
-| `TASNodeFeasibilityForAllLevels` | 0.20 Beta on | [L1455](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1455) |
-| `TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions` | 0.21 Beta on | [L1279](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1279) |
-| `TASPartialSlices` | 0.20 Beta on | [L1620](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1620) |
-| `TASProfileMixed` | 0.10 Alpha off → 0.15 Beta on → 0.21 GA on (locked) | [L1243](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1243) |
-| `TASRecomputeAssignmentWithinSchedulingCycle` | 0.19 Beta on | [L1466](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1466) |
-| `TASRejectFalseUnconstrainedTopology` | 0.20 Alpha off | [L1540](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1540) |
-| `TASRejectInvalidPodIndexLabel` | 0.21 Beta on | [L1652](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1652) |
-| `TASReplaceMultipleFailedNodes` | 0.20 Alpha off | [L1286](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1286) |
-| `TASReplaceNodeOnNodeTaints` | 0.17 Beta on | [L1357](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1357) |
-| `TASReplaceNodeOnPodTermination` | 0.13 Alpha off → 0.14 Beta on | [L1282](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1282) |
-| `TASResidualPodAccounting` | 0.21 Beta on | [L1452](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1452) |
-| `TASRespectNodeAffinityPreferred` | 0.18 Alpha off | [L1432](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1432) |
-| `TASTopologySpreading` | 0.20 Alpha off | [L1601](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1601) |
-| `TASValidateWorkloadSliceSize` | 0.20 Beta on → 0.21 GA on (locked) | [L1535](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1535) |
-| `TLSOptions` | 0.16 Beta on → 0.20 GA on (locked) | [L1349](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1349) |
-| `TopologyAwareScheduling` | 0.9 Alpha off → 0.14 Beta on | [L1235](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1235) |
-| `UnadmittedWorkloadsExplicitStatus` | 0.19 Alpha off | [L1470](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1470) |
-| `UnadmittedWorkloadsObservability` | 0.19 Alpha off → 0.20 Beta on | [L1461](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1461) |
-| `ValidateEffectiveRequestsOnPodTemplateUpdate` | 0.22 Beta on | [L1727](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1727) |
-| `ValidateRayAndSparkJobUpdates` | 0.18 Beta on → 0.21 GA on (locked) | [L1580](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1580) |
-| `VectorizedResourceRequests` | 0.19 Beta on | [L1519](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1519) |
-| `VisibilityOnDemand` | 0.6 Alpha off → 0.9 Beta on | [L1202](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1202) |
-| `WaitForPodsReadyMaxNotReady` | 0.20 Alpha off | [L1624](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1624) |
-| `WaitForPodsReadyUnscheduledTimeout` | 0.20 Alpha off | [L1210](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1210) |
-| `WorkloadIdentifierAnnotations` | 0.18 Beta on | [L1435](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1435) |
-| `WorkloadLevelWaitForPodsReady` | 0.20 Alpha off | [L1616](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1616) |
-| `WorkloadPriorityClassDefaulting` | 0.18 Alpha off → 0.20 Beta on | [L1438](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1438) |
-| `WorkloadPriorityClassWatchesWorkloads` | 0.21 Beta on | [L1680](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1680) |
-| `WorkloadRequestUseMergePatch` | 0.14 Alpha off | [L1332](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1332) |
-| `WorkloadValidateResourcesAreNonNegative` | 0.20 Beta on | [L1531](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1531) |
-| `WorkloadValidateUniquePodSetUpdates` | 0.21 Beta on | [L1711](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1711) |
-| `WorkloadValidationForPodSetMetadata` | 0.20 Beta on | [L1544](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1544) |
+| `AdmissionFairSharing` | 0.12 Alpha off → 0.15 Beta on | [L1255](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1255) |
+| `AdmissionFairSharingAnchorAtQuotaReservation` | 0.20 Beta on | [L1259](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1259) |
+| `AdmissionGatedBy` | 0.17 Alpha off → 0.19 Beta on | [L1405](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1405) |
+| `AllowAddingPodTemplateTolerations` | 0.21 Beta on | [L1669](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1669) |
+| `AllowMutatingContainersWhenEffectiveRequestsDontChange` | 0.21 Beta on | [L1693](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1693) |
+| `AnnotationKeysToCopy` | 0.21 Beta on | [L1700](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1700) |
+| `AssignQueueLabelsForPods` | 0.17 Beta on → 0.21 GA on (locked) | [L1370](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1370) |
+| `CapacityBufferACC` | 0.21 Alpha off | [L1708](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1708) |
+| `ClassicalPreemptionCandidateOrderCache` | 0.21 Beta on | [L1528](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1528) |
+| `CleanupProvisioningRequestsOnEviction` | 0.19 Beta on | [L1455](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1455) |
+| `ConcurrentAdmission` | 0.18 Alpha off | [L1431](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1431) |
+| `ConfigurableInadmissibleWorkloadRequeuer` | 0.21 Beta on | [L1724](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1724) |
+| `ConfigurablePreemptionLimits` | 0.21 Alpha off | [L1712](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1712) |
+| `ConfigurablePreemptions` | 0.20 Alpha off | [L1614](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1614) |
+| `CustomMetricLabels` | 0.17 Alpha off → 0.21 Beta on | [L1391](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1391) |
+| `DeclareWorkloadFailureOnUnretriablePodGroups` | 0.21 Beta on | [L1653](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1653) |
+| `DeploymentJobUIDLabel` | 0.20 Beta on | [L1610](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1610) |
+| `DisableStatefulSetWorkloadNameFallback` | 0.21 Beta on | [L1661](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1661) |
+| `DisableWaitForPodsReady` | 0.19 Alpha off → 0.21 Deprecated off | [L1213](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1213) |
+| `DisaggregatedSetIntegration` | 0.21 Alpha off | [L1696](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1696) |
+| `DQOLocalCapacityProvider` | 0.21 Alpha off | [L1599](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1599) |
+| `DQOMultiKueueCapacityProvider` | 0.21 Alpha off | [L1665](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1665) |
+| `DynamicQuotaOrchestration` | 0.20 Alpha off | [L1595](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1595) |
+| `ElasticJobsViaWorkloadSlices` | 0.13 Alpha off → 0.18 Beta on | [L1266](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1266) |
+| `ElasticJobsViaWorkloadSlicesFlavorChangeFromZero` | 0.20 Alpha off | [L1276](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1276) |
+| `ElasticJobsViaWorkloadSlicesForProvisioningRequests` | 0.20 Alpha off | [L1270](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1270) |
+| `ElasticJobsViaWorkloadSlicesForSparkApplication` | 0.21 Alpha off | [L1279](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1279) |
+| `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` | 0.20 Alpha off | [L1203](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1203) |
+| `ElasticJobsViaWorkloadSlicesWithTAS` | 0.17 Alpha off | [L1273](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1273) |
+| `EnforceProvisioningPodTemplateContents` | 0.20 Beta on | [L1532](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1532) |
+| `FailureRecoveryPolicy` | 0.15 Alpha off | [L1356](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1356) |
+| `FairSharingPreemptWithinClusterQueueFallback` | 0.21 Beta on | [L1720](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1720) |
+| `FairSharingPreemptWithinNominal` | 0.17 Beta on | [L1223](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1223) |
+| `FairSharingPrioritizeNonBorrowing` | 0.17 Beta on | [L1226](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1226) |
+| `FairSharingReevaluatePreemptionCandidates` | 0.20 Alpha off → 0.21 Beta on | [L1590](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1590) |
+| `FairSharingRefill` | 0.20 Alpha off | [L1229](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1229) |
+| `FairSharingVerifyFinalTargets` | 0.21 Beta on | [L1645](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1645) |
+| `FastQuotaReleaseInPodIntegration` | 0.17 Alpha off | [L1412](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1412) |
+| `FinalizeTerminatingPodGroups` | 0.20 Beta on | [L1415](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1415) |
+| `FinishOrphanedWorkloads` | 0.18 Beta on | [L1422](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1422) |
+| `FlavorFungibility` | 0.5 Beta on | [L1206](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1206) |
+| `FlavorFungibilityPreserveScanProgress` | 0.20 Beta on | [L1561](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1561) |
+| `HighMaxParallelismWithinReconcile` | 0.20 Beta on | [L1633](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1633) |
+| `JobsWatchWorkloadPriorityClasses` | 0.22 Beta on | [L1736](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1736) |
+| `KubeRayEvictOnInconsistentTopologyRequest` | 0.21 Alpha off | [L1641](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1641) |
+| `KubeRayServiceUsingTopLevelSuspend` | 0.21 Beta on | [L1492](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1492) |
+| `KueueDRADeviceFeasibility` | 0.20 Alpha off | [L1516](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1516) |
+| `KueueDRAExcludeDeviceClasses` | 0.21 Alpha off | [L1689](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1689) |
+| `KueueDRAIntegration` | 0.18 Beta on | [L1308](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1308) |
+| `KueueDRAIntegrationConsumableCapacity` | 0.19 Alpha off → 0.21 Beta on | [L1328](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1328) |
+| `KueueDRAIntegrationDeviceTaints` | 0.20 Alpha off | [L1520](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1520) |
+| `KueueDRAIntegrationExtendedResource` | 0.18 Alpha off → 0.19 Beta on | [L1311](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1311) |
+| `KueueDRAIntegrationPartitionableDevices` | 0.18 Alpha off → 0.19 Beta on | [L1323](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1323) |
+| `KueueDRAIntegrationPrioritizedList` | 0.20 Alpha off → 0.21 Beta on | [L1333](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1333) |
+| `KueueDRARejectWorkloadsWhenDRADisabled` | 0.18 Beta on | [L1319](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1319) |
+| `LeaderWorkerSetRejectGroupIdentityHash` | 0.21 Beta on | [L1681](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1681) |
+| `LocalQueueMetrics` | 0.10 Alpha off → 0.17 Beta on | [L1246](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1246) |
+| `LWSImmutableGroupSize` | 0.20 Beta on | [L1557](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1557) |
+| `MetricForWorkloadCreationLatency` | 0.18 Beta on → 0.21 GA on (locked) | [L1438](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1438) |
+| `MetricsAccessControl` | 0.21 Alpha off | [L1388](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1388) |
+| `MetricsForCohorts` | 0.18 Beta on | [L1452](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1452) |
+| `MultiKueue` | 0.6 Alpha off → 0.9 Beta on | [L1232](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1232) |
+| `MultiKueueAdaptersForCustomJobs` | 0.14 Alpha off → 0.15 Beta on | [L1338](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1338) |
+| `MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster` | 0.20 Alpha off | [L1236](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1236) |
+| `MultiKueueClusterProfile` | 0.15 Alpha off → 0.21 Beta on | [L1352](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1352) |
+| `MultiKueueIncrementalDispatcherConfig` | 0.19 Beta on | [L1425](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1425) |
+| `MultiKueueIncrementalDispatcherRespectConfigOrder` | 0.19 Beta on | [L1428](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1428) |
+| `MultiKueueJobSuspendedWorkaroundDisabled` | 0.21 Alpha off | [L1677](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1677) |
+| `MultiKueueKubeConfigPathValidation` | 0.19 Alpha off → 0.20 Beta on | [L1345](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1345) |
+| `MultiKueueOrchestratedPreemption` | 0.17 Alpha off → 0.20 Beta on | [L1398](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1398) |
+| `MultiKueueRayInTreeAutoscaling` | 0.20 Alpha off | [L1239](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1239) |
+| `MultiKueueRemoteSpecSync` | 0.20 Beta on | [L1573](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1573) |
+| `MultiKueueReuseClientConnectionConfigForWorkers` | 0.20 Beta on | [L1603](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1603) |
+| `PartialAdmission` | 0.4 Alpha off → 0.5 Beta on | [L1199](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1199) |
+| `PartialPreemption` | 0.21 Alpha off | [L1704](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1704) |
+| `PodGroupSchedulingShapeOrdering` | 0.20 Beta on | [L1385](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1385) |
+| `PodGroupValidateTotalCountAnnotation` | 0.21 Beta on | [L1728](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1728) |
+| `PodIntegrationCountSucceededPodsAsReady` | 0.20 Beta on | [L1618](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1618) |
+| `PodIntegrationValidateGroupOwner` | 0.18 Beta on | [L1581](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1581) |
+| `PodIntegrationVerifyRoleRequests` | 0.21 Beta on | [L1649](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1649) |
+| `PrioritizePreemptorWorkloads` | 0.20 Alpha off | [L1553](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1553) |
+| `PriorityBoost` | 0.17 Alpha off | [L1402](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1402) |
+| `PrioritySortingWithinCohort` | 0.6 Beta on | [L1220](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1220) |
+| `QuotaCheckStrategy` | 0.18 Alpha off → 0.19 Beta on | [L1434](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1434) |
+| `RayClusterHeadPodReady` | 0.21 Beta on | [L1484](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1484) |
+| `RayJobRetainQuotaUntilClusterShutdown` | 0.22 Alpha off | [L1740](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1740) |
+| `RayServiceValidateUpgradeStrategy` | 0.20 Beta on | [L1488](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1488) |
+| `ReclaimablePods` | 0.15 Beta on | [L1349](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1349) |
+| `RecomputeAssignmentUponPreemptionTargetsOverlap` | 0.20 Beta on | [L1577](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1577) |
+| `RejectUpdatesToCQWithInvalidOnFlavors` | 0.18 Alpha off → 0.20 Beta on | [L1418](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1418) |
+| `RemoveFinalizersWithStrictPatch` | 0.17 Beta on → 0.21 GA on (locked) | [L1363](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1363) |
+| `ReservedResourceNameValidation` | 0.20 Beta on | [L1315](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1315) |
+| `SchedulerLibraryDeepIntegration` | 0.21 Alpha off | [L1637](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1637) |
+| `SchedulerLibraryIntegration` | 0.19 Alpha off | [L1512](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1512) |
+| `SchedulingEquivalenceHashing` | 0.17 Beta off → 0.18 Beta on | [L1378](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1378) |
+| `SchedulingEquivalenceHashingIgnorePodSetName` | 0.20 Beta on | [L1382](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1382) |
+| `ShortWorkloadNames` | 0.17 Alpha off | [L1409](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1409) |
+| `SkipAncestorCheckForDeletedWorkloads` | 0.20 Beta on | [L1565](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1565) |
+| `SkipChildJobSuspension` | 0.20 Alpha off | [L1569](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1569) |
+| `SkipReassignmentForPodOwnedWorkloads` | 0.19 Beta on | [L1299](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1299) |
+| `SparkApplicationIntegration` | 0.17 Alpha off | [L1395](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1395) |
+| `TASAncestorCapacityTieBreak` | 0.21 Beta on | [L1673](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1673) |
+| `TASAssignmentsEncodingByHostnamePrefix` | 0.19 Beta on | [L1305](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1305) |
+| `TASBalancedPlacement` | 0.15 Alpha off | [L1302](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1302) |
+| `TASCacheNodeMatchResults` | 0.19 Beta on | [L1496](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1496) |
+| `TASCacheTopologyTree` | 0.20 Beta on | [L1504](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1504) |
+| `TASCachingRemainingResources` | 0.19 Beta on | [L1500](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1500) |
+| `TASFailedNodeReplacement` | 0.12 Alpha off → 0.14 Beta on | [L1262](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1262) |
+| `TASFailedNodeReplacementFailFast` | 0.13 Alpha off → 0.14 Beta on | [L1282](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1282) |
+| `TASGroupedPodSetSlicing` | 0.20 Beta on | [L1508](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1508) |
+| `TASHandleOverlappingFlavors` | 0.18 Beta on → 0.21 GA on (locked) | [L1458](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1458) |
+| `TASKeepNodeWithSucceededPods` | 0.22 Beta on | [L1293](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1293) |
+| `TASLeaderPodSetFeasibility` | 0.20 Beta on | [L1468](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1468) |
+| `TASMultiLayerTopology` | 0.17 Alpha off → 0.19 Beta on | [L1374](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1374) |
+| `TASNodeFeasibilityForAllLevels` | 0.20 Beta on | [L1465](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1465) |
+| `TASNodeReplacementDeferFailFastWhenUsefulInflightEvictions` | 0.21 Beta on | [L1286](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1286) |
+| `TASPartialSlices` | 0.20 Beta on | [L1625](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1625) |
+| `TASProfileMixed` | 0.10 Alpha off → 0.15 Beta on → 0.21 GA on (locked) | [L1250](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1250) |
+| `TASRecomputeAssignmentWithinSchedulingCycle` | 0.19 Beta on | [L1476](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1476) |
+| `TASRejectFalseUnconstrainedTopology` | 0.20 Alpha off | [L1545](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1545) |
+| `TASRejectInvalidPodIndexLabel` | 0.21 Beta on | [L1657](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1657) |
+| `TASReplaceMultipleFailedNodes` | 0.20 Alpha off | [L1296](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1296) |
+| `TASReplaceNodeOnNodeTaints` | 0.17 Beta on | [L1367](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1367) |
+| `TASReplaceNodeOnPodTermination` | 0.13 Alpha off → 0.14 Beta on | [L1289](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1289) |
+| `TASResidualPodAccounting` | 0.21 Beta on | [L1462](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1462) |
+| `TASRespectNodeAffinityPreferred` | 0.18 Alpha off | [L1442](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1442) |
+| `TASTopologySpreading` | 0.20 Alpha off | [L1606](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1606) |
+| `TASValidateWorkloadSliceSize` | 0.20 Beta on → 0.21 GA on (locked) | [L1540](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1540) |
+| `TLSOptions` | 0.16 Beta on → 0.20 GA on (locked) | [L1359](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1359) |
+| `TopologyAwareScheduling` | 0.9 Alpha off → 0.14 Beta on | [L1242](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1242) |
+| `UnadmittedWorkloadsExplicitStatus` | 0.19 Alpha off | [L1480](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1480) |
+| `UnadmittedWorkloadsObservability` | 0.19 Alpha off → 0.20 Beta on | [L1471](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1471) |
+| `ValidateEffectiveRequestsOnPodTemplateUpdate` | 0.22 Beta on | [L1732](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1732) |
+| `ValidateRayAndSparkJobUpdates` | 0.18 Beta on → 0.21 GA on (locked) | [L1585](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1585) |
+| `VectorizedResourceRequests` | 0.19 Beta on | [L1524](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1524) |
+| `VisibilityOnDemand` | 0.6 Alpha off → 0.9 Beta on | [L1209](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1209) |
+| `WaitForPodsReadyMaxNotReady` | 0.20 Alpha off | [L1629](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1629) |
+| `WaitForPodsReadyUnscheduledTimeout` | 0.20 Alpha off | [L1217](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1217) |
+| `WorkloadIdentifierAnnotations` | 0.18 Beta on | [L1445](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1445) |
+| `WorkloadLevelWaitForPodsReady` | 0.20 Alpha off | [L1621](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1621) |
+| `WorkloadPriorityClassDefaulting` | 0.18 Alpha off → 0.20 Beta on | [L1448](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1448) |
+| `WorkloadPriorityClassWatchesWorkloads` | 0.21 Beta on | [L1685](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1685) |
+| `WorkloadRequestUseMergePatch` | 0.14 Alpha off | [L1342](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1342) |
+| `WorkloadValidateResourcesAreNonNegative` | 0.20 Beta on | [L1536](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1536) |
+| `WorkloadValidateUniquePodSetUpdates` | 0.21 Beta on | [L1716](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1716) |
+| `WorkloadValidationForPodSetMetadata` | 0.20 Beta on | [L1549](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go#L1549) |
 
 #### Removed gates
 
@@ -723,11 +724,11 @@ The `to` field is not always the last version. Five gates have `to: "0.20"`, but
 | `ManagedJobsNamespaceSelectorAlwaysRespected` | GA | 0.20 (removed in 0.21 by pr-17989) |
 | `MultiKueueManagerQuotaAutomation` | Alpha | 0.20 (removed in 0.21 by pr-18382) |
 | `TASReplaceNodeDueToNotReadyOverFixedTime` | Deprecated | 0.20 |
-| `DeferRayServiceFinalizationForRedisCleanup` | Deprecated (off) | 0.21 (removed on main by PR #21198; the list gives `to: "0.21"`). The stage table above is at `272f3f31` and still lists it.[^pr-21198][^site-data-featuregates-removed_feature_list.yaml-354e] |
+| `DeferRayServiceFinalizationForRedisCleanup` | Deprecated (off) | 0.21 (removed on main by PR #21198; the list gives `to: "0.21"`).[^pr-21198][^site-data-featuregates-removed_feature_list.yaml-354e] |
 
 ### Gate dependencies at the fixed commit
 
-This table is at kueue@bb9d0e8ab. `defaultFeatureGateDependencies` lists 39 gates that require other gates. If a required gate is off while the dependent gate is on, the manager does not start.[^pkg-features-kube_features.go] The map leaves out GA TAS gates (`TASProfileMixed`, `TASHandleOverlappingFlavors`), because a locked GA gate cannot depend on the Beta `TopologyAwareScheduling`. Their code stays inactive when TAS is off.
+This table is at kueue@8b7997538. `defaultFeatureGateDependencies` lists 39 gates that require other gates. If a required gate is off while the dependent gate is on, the manager does not start.[^pkg-features-kube_features.go] The map leaves out GA TAS gates (`TASProfileMixed`, `TASHandleOverlappingFlavors`), because a locked GA gate cannot depend on the Beta `TopologyAwareScheduling`. Their code stays inactive when TAS is off.
 
 | Gate | Requires |
 |---|---|
@@ -802,7 +803,7 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^pr-13719]: [PR #13719](https://github.com/kubernetes-sigs/kueue/pull/13719)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^issue-12927]: [issue #12927](https://github.com/kubernetes-sigs/kueue/issues/12927)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/features/kube_features.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/features/kube_features.go)
 [^pkg-controller-jobframework-reconciler.go]: [`pkg/controller/jobframework/reconciler.go` L1056-L1078](https://github.com/kubernetes-sigs/kueue/blob/bb9d0e8aba3c76c18967550aaecbdfb6e334f0fe/pkg/controller/jobframework/reconciler.go#L1056-L1078)
 [^pr-20212]: [PR #20212](https://github.com/kubernetes-sigs/kueue/pull/20212)
 [^pr-20963]: [PR #20963](https://github.com/kubernetes-sigs/kueue/pull/20963)

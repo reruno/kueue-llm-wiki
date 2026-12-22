@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-22
 
+### Audit of feature-gates.md against kueue@8b7997538: 211 claims checked, 5 fixed.
+
+- [feature-gates](feature-gates.md): Corrected the quote of the error for CLI and Configuration gates together: "cannot both be specified".
+- [feature-gates](feature-gates.md): Stage table: removed `DeferRayServiceFinalizationForRedisCleanup`, because main no longer registers it (PR #21198). The removed-gates table keeps it.
+- [feature-gates](feature-gates.md): Stage table: added `TASKeepNodeWithSucceededPods` (0.22 Beta on).
+- [feature-gates](feature-gates.md): Stage table: added `RayJobRetainQuotaUntilClusterShutdown` (0.22 Alpha off).
+- [feature-gates](feature-gates.md): Moved the stage table, the dependency table and the `kube_features.go` source to kueue@8b7997538, with the new line numbers. The table now has 146 gates.
+
 ### Audit of dashboard.md against kueue@8b7997538: 64 claims checked, 5 fixed.
 
 - Frontend layout: `utils/`, `hooks/` and `context/` are `.ts`/`.tsx` since PR #21446; replaced the removed `constants/` row with `types/`, and added the `.test.ts(x)` test names.
