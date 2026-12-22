@@ -4,6 +4,11 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-22
 
+### Audit of admission.md against kueue@8b7997538: 31 claims checked, 2 fixed.
+
+- [admission](admission.md): State machine, `Evicted`: Kueue releases the quota when `IsActive()` of the job is false, not when the job has no active Pods. For a `batch/v1` Job, `IsActive()` reads only `status.active` (errata report).
+- [admission](admission.md): When quota is released: the same fix. The text no longer says "when Pods get a `deletionTimestamp`". It says that Kueue does not look at the Pods, and that `status.active` does not count terminating Pods. Cites KEP-10076 (errata report).
+
 ### Audit of scheduler-internals.md against kueue@8b7997538: 46 claims checked, 4 fixed.
 
 - [scheduler-internals](scheduler-internals.md): PR #11502 fixed only scenario 1 of issue #11480 (the stuck preemption, seen in production). Scenario 2 (the oversubscription) was only reproduced, and main does not fix it (errata report).

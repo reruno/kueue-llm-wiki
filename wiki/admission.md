@@ -55,8 +55,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/keps/10076-quota-release-strategy/README.md
   - id: pkg-scheduler-scheduler.go-admit
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L1344
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T15:33:15Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pkg-controller-jobframework-reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/controller/jobframework/reconciler.go#L794-L811
+  - id: pkg-controller-jobs-job-job_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/controller/jobs/job/job_controller.go#L168-L170
+  - id: keps-10076-quota-release-strategy-README.md-L219
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/keps/10076-quota-release-strategy/README.md#L219
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:39:28Z" }
+x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
 ---
 
 # Admission
@@ -94,7 +100,7 @@ stateDiagram-v2
 ```
 
 - `Pending`: no `QuotaReserved=True`. With `UnadmittedWorkloadsObservability` (Beta, on), the reason of `QuotaReserved=False` tells why ([unadmitted-workloads-observability](unadmitted-workloads-observability.md)).
-- `Evicted`: the `Evicted` condition is `True`. Kueue suspends the job and releases the quota only after the job has no active Pods.
+- `Evicted`: the `Evicted` condition is `True`. Kueue suspends the job. It releases the quota when `IsActive()` of the job returns false. Each integration defines `IsActive()`. For a `batch/v1` Job, it is `status.active != 0`[^pkg-controller-jobframework-reconciler.go][^pkg-controller-jobs-job-job_controller.go]. See [When quota is released](#when-quota-is-released).
 - `Pending` to `Admitted` in one step: if no AdmissionCheck applies to the Workload, the scheduler sets `QuotaReserved=True` and `Admitted=True` in the same status write. `prepareWorkload` calls [`SyncAdmittedCondition`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go#L39) when [`HasAllRequiredChecks`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/workload/admissionchecks.go#L142) is true[^pkg-workload-admissionchecks.go]. If a delayed TAS topology request is still pending, `Admitted` stays `False` with the reason `PendingDelayedTopologyRequests` until the second pass ends.
 - `Inactive`: `spec.active: false`. The scheduler ignores the Workload until a user sets `spec.active` back to `true`.
 
@@ -141,7 +147,7 @@ Between `QuotaReserved` and `Admitted` a Workload may wait for AdmissionChecks; 
 
 ## When quota is released
 
-**Correction (2026-10-21)**: this section said quota release is governed by the Configuration field `scheduling.quotaReleaseStrategy` ([PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224), KEP-6143). That field was **reverted by pr-15371** before v0.20 and does not exist at this snapshot. KEP-10076 designs a per-integration replacement (`.integrations.frameworkConfigs[].quotaReleaseStrategy`). This is KEP design, not implemented: the code has no such field or feature gate[^keps-10076-quota-release-strategy-README.md]. Quota is therefore released per each integration's existing behaviour (for batch/v1 Jobs, when Pods get a `deletionTimestamp`). On eviction, the job reconciler releases the reservation only after the job has no active Pods; a webhook-rejected `reclaimablePods` decrease used to stop it before that step and leave quota reserved forever (fixed by pr-17147, v0.20.2 / v0.19.9; [workload: `reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)](workload.md#reclaimablepods-must-not-block-eviction-pr-17147-fixes-issue-14811)). See [cluster-queue: Configuration: `scheduling.quotaReleaseStrategy` (removed before v0.20)](cluster-queue.md#configuration-schedulingquotareleasestrategy-removed-before-v020)[^pr-15371].
+**Correction (2026-10-21)**: this section said quota release is governed by the Configuration field `scheduling.quotaReleaseStrategy` ([PR #13224](https://github.com/kubernetes-sigs/kueue/pull/13224), KEP-6143). That field was **reverted by pr-15371** before v0.20 and does not exist at this snapshot. KEP-10076 designs a per-integration replacement (`.integrations.frameworkConfigs[].quotaReleaseStrategy`). This is KEP design, not implemented: the code has no such field or feature gate[^keps-10076-quota-release-strategy-README.md]. Quota is therefore released per each integration's existing behaviour. On eviction, `reconcileEvicted` stops the job, and clears the reservation when `job.IsActive()` returns false[^pkg-controller-jobframework-reconciler.go]. Each integration defines `IsActive()`. For a `batch/v1` Job, `IsActive()` reads only `status.active`[^pkg-controller-jobs-job-job_controller.go]. Kueue does not look at the Pods of the Job. The Kubernetes Job controller does not count terminating Pods in `status.active`, so Kueue can release the quota while Pods still terminate. KEP-10076 records the same behaviour for `batch/job`[^keps-10076-quota-release-strategy-README.md-L219]. A webhook-rejected `reclaimablePods` decrease used to stop it before that step and leave quota reserved forever (fixed by pr-17147, v0.20.2 / v0.19.9; [workload: `reclaimablePods` must not block eviction (pr-17147, fixes issue-14811)](workload.md#reclaimablepods-must-not-block-eviction-pr-17147-fixes-issue-14811)). See [cluster-queue: Configuration: `scheduling.quotaReleaseStrategy` (removed before v0.20)](cluster-queue.md#configuration-schedulingquotareleasestrategy-removed-before-v020)[^pr-15371].
 
 ## Admission is not the same as "checks passed"
 
@@ -181,3 +187,6 @@ These fixes are in the v0.21.0 release[^CHANGELOG-CHANGELOG-0.21.md].
 [^CHANGELOG-CHANGELOG-0.21.md]: [CHANGELOG-0.21.md, v0.21.0](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md)
 [^keps-10076-quota-release-strategy-README.md]: [KEP-10076](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/keps/10076-quota-release-strategy/README.md#L45)
 [^pkg-scheduler-scheduler.go-admit]: [`Scheduler.admit` in `pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L1344)
+[^pkg-controller-jobframework-reconciler.go]: [`JobReconciler.reconcileEvicted` in `pkg/controller/jobframework/reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/controller/jobframework/reconciler.go#L794-L811)
+[^pkg-controller-jobs-job-job_controller.go]: [`Job.IsActive` in `pkg/controller/jobs/job/job_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/controller/jobs/job/job_controller.go#L168-L170)
+[^keps-10076-quota-release-strategy-README.md-L219]: [KEP-10076, Integration Release Behavior Summary](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/keps/10076-quota-release-strategy/README.md#L219)
