@@ -115,8 +115,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/18627
   - id: pr-19909
     resource: https://github.com/kubernetes-sigs/kueue/pull/19909
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+  - id: pr-20803
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20803
+  - id: pkg-controller-admissionchecks-provisioning-controller.go-8b79-sync
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/controller/admissionchecks/provisioning/controller.go#L218-L266
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:41:11Z" }
+x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
 ---
 
 # ProvisioningRequest
@@ -136,7 +140,7 @@ The controller names each request `<workload>-<check>-<attempt>` (`ProvisioningR
 | `Accepted` | `Pending`. The message shows the message of the `Provisioned` condition, for example an ETA. |
 | No condition | `Pending`. |
 
-A `Retry` state also sets the requeue time with exponential backoff from `backoffBaseSeconds` to `backoffMaxSeconds`. If the ProvisioningRequestConfig is missing, the check stays `Pending` with the message that the check is not active. If no PodSet requests a managed resource, the check becomes `Ready` without a request.[^pkg-controller-admissionchecks-provisioning-controller.go-272f]
+A `Retry` state also sets the requeue time with exponential backoff from `backoffBaseSeconds` to `backoffMaxSeconds`. If the ProvisioningRequestConfig is missing, the check stays `Pending` with the message that the check is not active. If no PodSet requests a managed resource, the check becomes `Ready` without a request.[^pkg-controller-admissionchecks-provisioning-controller.go-272f] Admitted Workloads are an exception. A `Ready` or `Rejected` check of an admitted Workload keeps its state and its latest request when the config is missing or changed. A `CapacityRevoked` condition on that request still rejects the check.[^pkg-controller-admissionchecks-provisioning-controller.go-8b79-sync] See [The check and admitted Workloads](#the-check-and-admitted-workloads-issue-20802).
 
 ## ProvisioningRequestConfig
 
@@ -266,16 +270,22 @@ The CapacityBuffer admission check makes its PodTemplate with the same fixes as 
 
 `CapacityBufferName` cuts a long `<workload>-<check>-<podset>` name to 247 bytes and adds `-<hash>`. The CapacityBuffer and its PodTemplate use this name. If the cut ended on a `.`, the name contained `.-`, which is not a valid DNS subdomain. The API server rejected both objects with HTTP 422, and the check stayed `Pending` until the config timeout[^issue-21053]. Now the function uses `utilstrings.TruncateNamePrefix`, which removes trailing `.` characters, as the ProvisioningRequest names do since PR #18803. It keeps a trailing `-`, because the name is valid and a trim would rename existing objects[^pr-21054][^pkg-controller-admissionchecks-capacitybuffer-controller.go-name-a3b8]. Backport: PR #21133 (release-0.21)[^pr-21133].
 
-## Known limitation: the check acts on admitted Workloads (issue-20802)
+## The check and admitted Workloads (issue-20802)
 
-When a ProvisioningRequest AdmissionCheck is added to a ClusterQueue, `reconcileSyncAdmissionChecks` adds the check as `Pending` to each Workload of the ClusterQueue, also to admitted Workloads[^pkg-controller-core-workload_controller.go-synccheck-a3b8]. The provisioning controller then creates a ProvisioningRequest for each admitted Workload. Also, when the ProvisioningRequestConfig of a `Ready` check is missing (deleted, or renamed and not created yet), `syncCheckState` sets the check back to `Pending` with "the check is not active", and the controller can delete the ProvisioningRequests of admitted Workloads. The docs say that an added check does not evict an admitted Workload, and that ProvisioningRequest conditions are ignored after admission. The CapacityBuffer check already skips admitted Workloads[^issue-20802]. [PR #20803](https://github.com/kubernetes-sigs/kueue/pull/20803) proposes the same behavior for this check.
+When a ProvisioningRequest AdmissionCheck is added to a ClusterQueue, `reconcileSyncAdmissionChecks` adds the check as `Pending` to each Workload of the ClusterQueue, also to admitted Workloads[^pkg-controller-core-workload_controller.go-synccheck-a3b8]. The provisioning controller handles admitted Workloads in a different way:[^pkg-controller-admissionchecks-provisioning-controller.go-8b79-sync]
+
+- A `Pending` check of an admitted Workload without a ProvisioningRequest becomes `Ready` with the message "the workload was admitted before the check was added". Kueue does not create a request. If the Workload uses no managed resource, the check becomes `Ready` with "the provisioning request is not needed".
+- A `Ready` or `Rejected` check of an admitted Workload keeps its latest ProvisioningRequest when the ProvisioningRequestConfig is missing or changed (`isSettledCheckOfAdmittedWorkload`, `activeOrLastPRForChecks`). A `Ready` check stays `Ready`.
+- The check still follows the kept request. `CapacityRevoked=True` on that request sets the check to `Rejected`, and the Workload controller deactivates the Workload.
+
+The CapacityBuffer check handles admitted Workloads in the same way. History: before [PR #20803](https://github.com/kubernetes-sigs/kueue/pull/20803), the controller created a ProvisioningRequest for each admitted Workload when the check was added. A failed request then evicted or deactivated the running Workload. Also, a missing config set the `Ready` check back to `Pending` with "the check is not active", and the controller deleted the request.[^issue-20802][^pr-20803]
 
 ## Parameter sync with what a new request would get (pr-14416; picks pr-20743 / release-0.21, pr-20742 / release-0.20)
 
 Kueue compares the `spec.parameters` of an existing ProvisioningRequest with the parameters that a new request would get. If they are different, Kueue replaces the request. The fix corrects two bugs[^pr-20742][^pr-20743]:
 
 - **Annotation overrides caused a delete and recreate loop.** A Job annotation with the `provreq.kueue.x-k8s.io/` prefix overrides a parameter of the `ProvisioningRequestConfig` of the [AdmissionCheck](admission-check.md). The comparison ignored the override. Thus, it found a difference on each reconcile, and it deleted and created the request again and again. The check stayed `Pending`. Now the comparison uses the same merged parameters (config plus annotation overrides) that Kueue uses to make a new request.
-- **Kueue finds parameters removed from the config.** The existing request can still have a parameter that was removed from `ProvisioningRequestConfig`. If the check is **Pending**, Kueue replaces the request. If the check is already **Ready**, Kueue **deletes the request and does not replace it**. Thus, an admitted Workload keeps its admission, and Kueue does not ask for new capacity.
+- **Kueue finds parameters removed from the config.** The existing request can still have a parameter that was removed from `ProvisioningRequestConfig`. If the check is **Pending**, Kueue replaces the request. If the check is already **Ready** and the Workload is not admitted yet, Kueue **deletes the request and does not replace it**. Kueue does not ask for new capacity. If the check is **Ready** and the Workload is admitted, Kueue keeps the request (since PR #20803; see [The check and admitted Workloads](#the-check-and-admitted-workloads-issue-20802)).[^pkg-controller-admissionchecks-provisioning-controller.go-8b79-sync]
 
 ## Code map
 
@@ -373,3 +383,5 @@ The merge policy also keeps PodSets that need different capacity apart (limits-o
 [^issue-20802]: [Issue #20802](https://github.com/kubernetes-sigs/kueue/issues/20802)
 [^pr-20980]: [PR #20980](https://github.com/kubernetes-sigs/kueue/pull/20980)
 [^pr-21133]: [PR #21133](https://github.com/kubernetes-sigs/kueue/pull/21133)
+[^pr-20803]: [PR #20803](https://github.com/kubernetes-sigs/kueue/pull/20803)
+[^pkg-controller-admissionchecks-provisioning-controller.go-8b79-sync]: [`pkg/controller/admissionchecks/provisioning/controller.go` L218-L266](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/controller/admissionchecks/provisioning/controller.go#L218-L266) and [L866-L915](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/controller/admissionchecks/provisioning/controller.go#L866-L915)

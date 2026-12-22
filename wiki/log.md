@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-22
 
+### Audit of provisioning-request.md against kueue@8b7997538: 58 claims checked, 3 fixed.
+
+- [provisioning-request](provisioning-request.md): The section about issue #20802 was a known limitation. PR #20803 merged, so the section now describes main. A `Pending` check of an admitted Workload becomes `Ready` without a request. A `Ready` or `Rejected` check of an admitted Workload keeps its request when the config is missing or changed. `CapacityRevoked` still rejects it. The old behaviour is now history.
+- [provisioning-request](provisioning-request.md): Controller and API object: the statement that a missing config sets the check to `Pending` now gives the exception for admitted Workloads.
+- [provisioning-request](provisioning-request.md): Parameter sync: a `Ready` check deletes a request whose parameters do not match only when the Workload is not admitted. An admitted Workload keeps the request.
+- [provisioning-request](provisioning-request.md): PR #20829 (DRA logical resources in `managedResources`) merged. The text already gives it as history, and `PodUsesResources` on main matches `ResourceUsage`. No change.
+
 ### Audit of admission.md against kueue@8b7997538: 31 claims checked, 2 fixed.
 
 - [admission](admission.md): State machine, `Evicted`: Kueue releases the quota when `IsActive()` of the job is false, not when the job has no active Pods. For a `batch/v1` Job, `IsActive()` reads only `status.active` (errata report).
