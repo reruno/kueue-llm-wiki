@@ -17,7 +17,7 @@ mentioned: ["hdp617", "mbobrovskyi", "mimowo", "yashnib"]
 issue_type: null
 parent: null
 sub_issues: []
-closed_by: []
+closed_by: [21508]
 reactions: 1
 comments: 8
 ---
@@ -110,3 +110,4 @@ Since there's been no reply from @yashnib, I'll pick this up if no one objects. 
 
 - 2026-12-17T16:02:25Z · @kubernetes-prow assigned @payjain
 - 2026-12-18T02:51:54Z · @payjain referenced in issue [#21398](https://github.com/kubernetes-sigs/kueue/issues/21398)
+- 2026-12-21T13:00:15Z · @zhengchenyu referenced in PR [#21508](https://github.com/kubernetes-sigs/kueue/pull/21508)

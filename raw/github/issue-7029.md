@@ -7,9 +7,9 @@ state: open
 author: "kannon92"
 author_association: MEMBER
 created: 2025-09-28T17:28:10Z
-updated: 2026-11-22T01:04:00Z
+updated: 2026-12-22T01:54:33Z
 closed: null
-labels: ["kind/feature", "lifecycle/stale", "stage/alpha"]
+labels: ["kind/feature", "lifecycle/rotten", "stage/alpha"]
 milestone: null
 assignees: []
 participants: ["kannon92", "mimowo"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: [10596]
 reactions: 3
-comments: 23
+comments: 24
 ---
 
 # Issue #7029: [Feature]: Provide a default timeout on a job
@@ -165,3 +165,5 @@ Opened up https://github.com/kubernetes-sigs/kueue/pull/10479
 - 2026-08-24T00:39:11Z · @kubernetes-prow labels: added `stage/alpha`
 - 2026-11-22T01:03:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7029#issuecomment-7071959054)
 - 2026-11-22T01:04:00Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-12-22T01:54:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7029#issuecomment-7933640447)
+- 2026-12-22T01:54:32Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

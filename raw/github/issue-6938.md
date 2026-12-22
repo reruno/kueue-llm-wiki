@@ -3,12 +3,13 @@ kind: issue
 number: 6938
 title: "[Fair Sharing] Surface more precise WeightedShare"
 url: "https://github.com/kubernetes-sigs/kueue/issues/6938"
-state: open
+state: closed
+state_reason: not_planned
 author: gabesaba
 author_association: MEMBER
 created: 2025-09-22T09:53:06Z
-updated: 2026-11-22T05:03:04Z
-closed: null
+updated: 2026-12-22T05:53:38Z
+closed: 2026-12-22T05:53:37Z
 labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: []
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 37
+comments: 39
 ---
 
 # Issue #6938: [Fair Sharing] Surface more precise WeightedShare
@@ -315,3 +316,6 @@ When posting the comment I didn't check we already have the metric with the prop
 - 2026-10-23T04:21:32Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-22T05:03:01Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/6938#issuecomment-7074525156)
 - 2026-11-22T05:03:03Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-22T05:53:31Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/6938#issuecomment-7938948409)
+- 2026-12-22T05:53:37Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-22T05:53:38Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/6938#issuecomment-7938950968)

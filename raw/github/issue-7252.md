@@ -3,12 +3,13 @@ kind: issue
 number: 7252
 title: "Introduce a scheduling category for workloads with more permanent failures"
 url: "https://github.com/kubernetes-sigs/kueue/issues/7252"
-state: open
+state: closed
+state_reason: not_planned
 author: amy
 author_association: MEMBER
 created: 2025-10-13T22:42:55Z
-updated: 2026-11-22T04:03:00Z
-closed: null
+updated: 2026-12-22T04:53:36Z
+closed: 2026-12-22T04:53:35Z
 labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: ["amy"]
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 11
+comments: 13
 ---
 
 # Issue #7252: Introduce a scheduling category for workloads with more permanent failures
@@ -100,3 +101,6 @@ cc/ @gabesaba @hiboyang
 - 2026-11-22T04:02:57Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/7252#issuecomment-7073946168)
 - 2026-11-22T04:02:59Z · @kubernetes-prow labels: removed `lifecycle/stale`
 - 2026-11-22T04:03:00Z · @kubernetes-prow labels: added `lifecycle/rotten`
+- 2026-12-22T04:53:29Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/7252#issuecomment-7937604523)
+- 2026-12-22T04:53:35Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-22T04:53:36Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/7252#issuecomment-7937606927)

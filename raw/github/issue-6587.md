@@ -7,19 +7,19 @@ state: open
 author: "kannon92"
 author_association: MEMBER
 created: 2025-08-15T03:35:38Z
-updated: 2026-12-10T18:40:06Z
+updated: 2026-12-21T14:16:22Z
 closed: null
 labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: []
-participants: ["amy", "ashokrd-aws", "dubmarm", "ichekrygin", "itsomri", "kannon92", "tenzen-y"]
+participants: ["amy", "ashokrd-aws", "dubmarm", "ichekrygin", "itsomri", "kannon92", "rochaporto", "tenzen-y"]
 mentioned: ["arangogutierrez", "catblade", "kannon92"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 1
-comments: 28
+comments: 31
 ---
 
 # Issue #6587: Wall time limits for ClusterQueues
@@ -426,3 +426,25 @@ If its the latter I would suggest looking at other issues as this one is relativ
 
 Thanks for the candid heads-up—I don't have an immediate production requirement backing this right now; I'm primarily looking to contribute and learn the Kueue codebase.
 I'll hold off on this one and look at less contentious issues instead. If there are any help-wanted issues or smaller tasks around the scheduler, queue management, or tests that need a contributor right now, I'd be glad to pick one up.
+
+### 2026-12-21T10:27:55Z · @rochaporto commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7909090674)
+
+@kannon92 i'm iterating over this and might have a KEP soon - will iterate a bit before i'm somewhat comfortable with it.
+
+One quick question following the comments in this issue... is it preferable to:
+1. Keep WalltimePolicy as a separate CRD with multiple possible targetRefs, which could be Cohort, ClusterQueue, LocalQueue, WorkloadPriorityClass. This matches more closely the design in SLURM, and makes the implementation less intrusive for kueue core and easier to iterate
+2. Keep the policies part of the existing CRDs as a subset of existing resources
+
+What's your feeling about this? I'm iterating over a PoC. Building on some feedback from HPC usage, leveraging maximumExecutionTimeSeconds to enforce duration policies, AFS to enforce ordering during contention, and adding time based cap enforcement in addition to spatial quotas.
+
+### 2026-12-21T14:14:46Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7914945495)
+
+1. sounds interesting. 
+
+I do think I would like to consider walltime as a quota for ClusterQueue essentially.  Would 1 be possible to replace spatial quotas?
+
+### 2026-12-21T14:16:22Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/6587#issuecomment-7915010480)
+
+Do you think with your POC we should still pursue https://github.com/kubernetes-sigs/kueue/pull/10596?
+
+I'm having a hard time getting reviews on the above but it still seems useful to have this at CQ level imo.

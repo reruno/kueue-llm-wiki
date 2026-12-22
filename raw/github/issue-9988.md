@@ -3,12 +3,13 @@ kind: issue
 number: 9988
 title: "Support quota automation in MultiKueue manager cluster"
 url: "https://github.com/kubernetes-sigs/kueue/issues/9988"
-state: open
+state: closed
+state_reason: not_planned
 author: olekzabl
 author_association: MEMBER
 created: 2026-03-18T18:41:54Z
-updated: 2026-11-22T05:03:03Z
-closed: null
+updated: 2026-12-22T05:53:38Z
+closed: 2026-12-22T05:53:37Z
 labels: ["kind/feature", "lifecycle/rotten", "area/multikueue"]
 milestone: null
 assignees: ["olekzabl", "Singularity23x0"]
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: [11141]
 reactions: 3
-comments: 8
+comments: 10
 ---
 
 # Issue #9988: Support quota automation in MultiKueue manager cluster
@@ -104,3 +105,6 @@ This touches the more generic problem of an API which will work across multiple 
 - 2026-10-23T04:21:31Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-22T05:03:00Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-7074525066)
 - 2026-11-22T05:03:02Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-22T05:53:30Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-7938948211)
+- 2026-12-22T05:53:37Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-22T05:53:38Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9988#issuecomment-7938950856)
