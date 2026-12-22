@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-22
 
+### Audit of scheduler-internals.md against kueue@8b7997538: 46 claims checked, 4 fixed.
+
+- [scheduler-internals](scheduler-internals.md): PR #11502 fixed only scenario 1 of issue #11480 (the stuck preemption, seen in production). Scenario 2 (the oversubscription) was only reproduced, and main does not fix it (errata report).
+- [scheduler-internals](scheduler-internals.md): The scheduler clears the preemption expectation when the admission patch returns no error, not when the Workload becomes `Admitted`. The section now lists the other places that clear it (errata report).
+- [scheduler-internals](scheduler-internals.md): The doc comment of `UntilWithBackoff` no longer says "1ms to 100ms". It names `initialBackoff` and `maxBackoff` (two places).
+- [scheduler-internals](scheduler-internals.md): The cherry-picks of PR #11502 (PR #11648, PR #11647) are automated, not manual.
+
 ### Audit of preemption.md against kueue@8b7997538: 52 claims checked, 4 fixed.
 
 - [preemption](preemption.md): The `preemptionExpectations` section now says that PR #11502 fixed only scenario 1 of issue #11480 (the stuck preemption, seen in production). It does not fix scenario 2 (the oversubscription), which was only reproduced (errata report).

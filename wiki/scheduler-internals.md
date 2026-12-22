@@ -192,8 +192,6 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19167
   - id: apis-kueue-v1beta2-constants.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/constants.go
-  - id: pkg-util-wait-backoff.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/wait/backoff.go
   - id: pkg-scheduler-flavorassigner-assignment.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/assignment.go
   - id: apis-kueue-v1beta2-clusterqueue_types.go
@@ -238,8 +236,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21405
   - id: pkg-scheduler-scheduler.go-requeueevents-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1578-L1613
-  - id: pkg-util-wait-backoff.go-354e
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/wait/backoff.go#L60-L127
+  - id: pkg-util-wait-backoff.go-8b79
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/util/wait/backoff.go#L60-L115
   - id: pr-9697
     resource: https://github.com/kubernetes-sigs/kueue/pull/9697
   - id: pkg-scheduler-scheduler.go-eventf-354e
@@ -248,8 +246,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/evict.go#L375
   - id: pr-21481
     resource: https://github.com/kubernetes-sigs/kueue/pull/21481
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
+  - id: issue-11480
+    resource: https://github.com/kubernetes-sigs/kueue/issues/11480
+  - id: pkg-scheduler-scheduler.go-patchadmission-8b79
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/scheduler.go#L1372-L1404
+  - id: pkg-scheduler-scheduler.go-satisfy-8b79
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/scheduler.go#L1317-L1339
+  - id: pkg-scheduler-preemption-preemption.go-issue-8b79
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/preemption/preemption.go#L563-L608
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:36:57Z" }
+x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
 ---
 
 # Scheduler Internals
@@ -258,7 +264,7 @@ x-code-commit: "354e0027ed279b81d332a8688f1045f579cae25e"
 
 The Kueue scheduler is one goroutine. `Scheduler.Start` starts it with `wait.UntilWithBackoff`, and each call of `Scheduler.schedule` is one cycle. The `schedulingCycle` counter numbers the cycles for the logs.[^pkg-scheduler-scheduler.go]
 
-`schedule` returns a `SpeedSignal`. `KeepGoing` starts the next cycle at once and resets the backoff. `SlowDown` starts an exponential backoff (factor 2) from `initialBackoff` (1 ms) up to `maxBackoff` (10 ms). The doc comment of `UntilWithBackoff` still says "1ms to 100ms", but the code uses 10 ms.[^pkg-util-wait-backoff.go-354e] History: PR #9697 (fixes issue #9716) lowered the cap from 100 ms to 10 ms. On a busy cluster, finished Workloads can cause requeue events each second. With a 100 ms cap, the scheduler could sleep for up to 10% of the time between these events. The PR measured 8% to 13% larger integration-test logs with the new cap.[^pr-9697]
+`schedule` returns a `SpeedSignal`. `KeepGoing` starts the next cycle at once and resets the backoff. `SlowDown` starts an exponential backoff (factor 2) from `initialBackoff` (1 ms) up to `maxBackoff` (10 ms). The doc comment of `UntilWithBackoff` names `initialBackoff` and `maxBackoff`, not fixed values.[^pkg-util-wait-backoff.go-8b79] History: PR #9697 (fixes issue #9716) lowered the cap from 100 ms to 10 ms. On a busy cluster, finished Workloads can cause requeue events each second. With a 100 ms cap, the scheduler could sleep for up to 10% of the time between these events. The PR measured 8% to 13% larger integration-test logs with the new cap.[^pr-9697]
 
 This section follows one cycle through the code at commit `a3b839e5`. The phases 1 to 5 below match the numbered comments in `schedule`. Phase 6 is the `admit` part of comment 5, and phase 7 is comment 6.
 
@@ -421,7 +427,7 @@ A preemption-gated entry writes `QuotaReserved=False` with reason `PreemptionGat
 
 ### Speed signal
 
-`schedule` returns `KeepGoing` if at least one entry ended `assumed` or `evicted`, and `SlowDown` otherwise. It also returns `SlowDown` after a snapshot error. `UntilWithBackoff` ([`pkg/util/wait/backoff.go:63`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/wait/backoff.go#L63)) runs the next cycle at once after `KeepGoing`. After `SlowDown` it waits with an exponential backoff from 1 ms to 10 ms (`maxBackoff`; the function comment says 100 ms, but the constant is 10 ms)[^pkg-util-wait-backoff.go].
+`schedule` returns `KeepGoing` if at least one entry ended `assumed` or `evicted`, and `SlowDown` otherwise. It also returns `SlowDown` after a snapshot error. `UntilWithBackoff` ([`pkg/util/wait/backoff.go:63`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/wait/backoff.go#L63)) runs the next cycle at once after `KeepGoing`. After `SlowDown` it waits with an exponential backoff from 1 ms (`initialBackoff`) to 10 ms (`maxBackoff`)[^pkg-util-wait-backoff.go-8b79].
 
 The loop does not wait for events. `Manager.Heads` blocks only when no active ClusterQueue has a Workload in its heap. These events move inadmissible Workloads back to the heaps, so that they get a head slot again: a Workload finishes, becomes inactive, is deleted, or goes back to pending (for example, after its eviction completes and the job reconciler clears its quota reservation), the priority or the reclaimable Pods of an admitted Workload change, an elastic Workload scales down, ClusterQueue or Cohort quota changes, a ResourceFlavor or Topology changes, a LimitRange or PreemptionConfig changes, the backoff of a Workload expires, or a timed retry (`retryAt`) fires.
 
@@ -435,12 +441,12 @@ The same issue motivated the [failure-recovery](failure-recovery.md)-related FG 
 
 ### Admitted workloads must leave `preemptionExpectations`
 
-When the scheduler issues preemptions for a workload, it records the targets in an in-memory `preemptionExpectations` map and refuses to re-issue the same preemption until it has *observed* the eviction (this is what produces the "Preemption already issued, waiting for observation" head-of-line behaviour). Because admission is asynchronous (Phase 6), a subtle race existed ([issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480), fixed by [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502) on main; manual cherry-picks [PR #11648](https://github.com/kubernetes-sigs/kueue/pull/11648)/0.17, [PR #11647](https://github.com/kubernetes-sigs/kueue/pull/11647)/0.16): the admission patch for a lower-priority workload `wl1` is written with Server-Side Apply and **omits** the `Evicted` condition, so a lagging admission goroutine from an earlier cycle could overwrite a concurrent eviction of `wl1` triggered by a higher-priority `wl2`. The consequences were severe and observed in production:
+When the scheduler issues preemptions for a workload, it records the targets in an in-memory `preemptionExpectations` map and refuses to re-issue the same preemption until it has *observed* the eviction (this is what produces the "Preemption already issued, waiting for observation" head-of-line behaviour). Because admission is asynchronous (Phase 6), a subtle race exists ([issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480)): the admission patch for a lower-priority workload `wl1` is written with Server-Side Apply and **omits** the `Evicted` condition, so a lagging admission goroutine from an earlier cycle could overwrite a concurrent eviction of `wl1` triggered by a higher-priority `wl2`. A first-pass admission write uses a loose apply with retry on conflict[^pkg-scheduler-scheduler.go-patchadmission-8b79]. The issue describes two scenarios[^issue-11480]:
 
-- **Stuck preemption / head-of-line blocking** — `wl1` keeps its quota reservation, `wl2`'s eviction is never observed in `preemptionExpectations`, so `wl2` waits indefinitely and the ClusterQueue stops admitting entirely.
-- **Quota oversubscription** — alternatively, the goroutine admits an already-evicted workload with no quota check.
+- **Stuck preemption / head-of-line blocking** (scenario 1) — `wl1` keeps its quota reservation, `wl2`'s eviction is never observed in `preemptionExpectations`, so `wl2` waits indefinitely and the ClusterQueue stops admitting entirely. The issue author observed this scenario in production. [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502) fixed it on main (cherry-picks [PR #11648](https://github.com/kubernetes-sigs/kueue/pull/11648)/0.17, [PR #11647](https://github.com/kubernetes-sigs/kueue/pull/11647)/0.16).
+- **Quota oversubscription** (scenario 2) — the late admission write lands after the eviction and admits an already-evicted workload with no quota check. The issue author reproduced this scenario, but did not observe it in production. PR #11502 does not fix it. The fix only clears the preemption expectation. Nothing on main stops a late first-pass admission write after an eviction[^pkg-scheduler-scheduler.go-patchadmission-8b79]. [PR #19291](https://github.com/kubernetes-sigs/kueue/pull/19291) proposes strict first-pass admission writes. It is not confirmed that this closes scenario 2.
 
-The fix guarantees that once a workload is Admitted it is removed from `preemptionExpectations` (a new `scheduler.WithPreemptionExpectations(...)` option wires this and is now required by the inadmissible integration suite). See [preemption](preemption.md).
+The fix clears the preemption expectation of a Workload when its admission patch (the quota reservation) succeeds. It does not wait for `Admitted`: with AdmissionChecks, the clear happens before the Workload is `Admitted`. If the patch returns an error, the expectation stays, also when the API server committed the patch (for example, a timeout)[^pkg-scheduler-scheduler.go-satisfy-8b79]. Other places also clear the expectation: `Preemptor.IssuePreemptions` (the target is already evicted, the eviction write fails, or the target has no quota reservation)[^pkg-scheduler-preemption-preemption.go-issue-8b79], `Manager` when it pushes the Workload to a queue, and `WorkloadReconciler.handleDelete`. A `scheduler.WithPreemptionExpectations(...)` option passes the store to the scheduler. See [preemption](preemption.md).
 
 ## FlavorAssigner
 
@@ -772,7 +778,11 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^pr-17962]: [PR #17962](https://github.com/kubernetes-sigs/kueue/pull/17962)
 [^pr-18750]: [PR #18750](https://github.com/kubernetes-sigs/kueue/pull/18750)
 [^pr-21405]: [PR #21405](https://github.com/kubernetes-sigs/kueue/pull/21405)
-[^pkg-util-wait-backoff.go-354e]: [`pkg/util/wait/backoff.go#L60-L127`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/wait/backoff.go#L60-L127)
+[^pkg-util-wait-backoff.go-8b79]: [`pkg/util/wait/backoff.go#L60-L115`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/util/wait/backoff.go#L60-L115)
+[^issue-11480]: [Issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480)
+[^pkg-scheduler-scheduler.go-patchadmission-8b79]: [`pkg/scheduler/scheduler.go` (`patchWorkloadAdmission`)](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/scheduler.go#L1372-L1404)
+[^pkg-scheduler-scheduler.go-satisfy-8b79]: [`pkg/scheduler/scheduler.go` (`admit`)](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/scheduler.go#L1317-L1339)
+[^pkg-scheduler-preemption-preemption.go-issue-8b79]: [`pkg/scheduler/preemption/preemption.go` (`IssuePreemptions`)](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/preemption/preemption.go#L563-L608)
 [^pr-9697]: [PR #9697](https://github.com/kubernetes-sigs/kueue/pull/9697)
 [^pkg-scheduler-scheduler.go-eventf-354e]: [`pkg/scheduler/scheduler.go#L1337-L1714`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L1337-L1714)
 [^pkg-workload-evict.go-eventf-354e]: [`pkg/workload/evict.go#L375`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/evict.go#L375)
@@ -782,7 +792,6 @@ During nomination `FlavorAssigner` can probe a flavor whose preemption candidate
 [^pr-19167]: [PR #19167](https://github.com/kubernetes-sigs/kueue/pull/19167)
 [^pr-18180]: [PR #18180](https://github.com/kubernetes-sigs/kueue/pull/18180)
 [^apis-kueue-v1beta2-constants.go]: [`apis/kueue/v1beta2/constants.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/constants.go)
-[^pkg-util-wait-backoff.go]: [`pkg/util/wait/backoff.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/util/wait/backoff.go)
 [^pkg-scheduler-flavorassigner-assignment.go]: [`pkg/scheduler/flavorassigner/assignment.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/pkg/scheduler/flavorassigner/assignment.go)
 [^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/clusterqueue_types.go)
 [^pr-19154]: [PR #19154](https://github.com/kubernetes-sigs/kueue/pull/19154)
