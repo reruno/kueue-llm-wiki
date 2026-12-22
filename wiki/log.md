@@ -2,6 +2,15 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-22
+
+### Audit of preemption.md against kueue@8b7997538: 52 claims checked, 4 fixed.
+
+- [preemption](preemption.md): The `preemptionExpectations` section now says that PR #11502 fixed only scenario 1 of issue #11480 (the stuck preemption, seen in production). It does not fix scenario 2 (the oversubscription), which was only reproduced (errata report).
+- [preemption](preemption.md): The scheduler clears the preemption expectation when the admission patch returns no error, not when the Workload becomes `Admitted` (errata report).
+- [preemption](preemption.md): The call of `IssuePreemptions` moved from `scheduler.go:863` to `scheduler.go:871`.
+- [preemption](preemption.md): The borrowing-attempt order now cites `classical_strategy.go` at kueue@8b7997538 and PR #20498, which merged and closed issue #19971.
+
 ## 2026-12-21
 
 ### Ingest of data-collection c27c70c278e3..45822ae421a8 (part 9/9)

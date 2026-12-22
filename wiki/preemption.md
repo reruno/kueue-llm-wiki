@@ -171,10 +171,20 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/21421
   - id: issue-19971
     resource: https://github.com/kubernetes-sigs/kueue/issues/19971
-  - id: pkg-scheduler-preemption-classical_strategy.go-354e
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/classical_strategy.go#L60-L107
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+  - id: pkg-scheduler-preemption-classical_strategy.go-8b79
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/preemption/classical_strategy.go#L60-L86
+  - id: pr-20498
+    resource: https://github.com/kubernetes-sigs/kueue/pull/20498
+  - id: issue-11480
+    resource: https://github.com/kubernetes-sigs/kueue/issues/11480
+  - id: pr-11502
+    resource: https://github.com/kubernetes-sigs/kueue/pull/11502
+  - id: pkg-scheduler-scheduler.go-admit-8b79
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/scheduler.go#L1316-L1394
+  - id: pkg-scheduler-preemption-preemption.go-expectations-8b79
+    resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/preemption/preemption.go#L527-L607
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:34:14Z" }
+x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
 ---
 
 # Preemption
@@ -303,13 +313,13 @@ A `ReclaimWithoutBorrowing` candidate is valid only in an attempt that does not 
 
 **Validity check during the walk.** [`candidateIsValid`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/classical/candidate_generator.go#L170) runs for each candidate after the earlier removals. It drops a candidate of another ClusterQueue if that ClusterQueue, or a Cohort between it and the lowest common ancestor, is now within nominal quota. Same-queue candidates are always valid.
 
-**Borrowing attempts.** The strategy yields one or two `PreemptionStrategy` values, one for each `allowBorrowing` value. The order is at [`classical_strategy.go:77`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/classical_strategy.go#L77-L86):[^pkg-scheduler-preemption-classical_strategy.go-354e]
+**Borrowing attempts.** The strategy yields one or two `PreemptionStrategy` values, one for each `allowBorrowing` value. The order is at [`classical_strategy.go:77`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/preemption/classical_strategy.go#L77-L86):[^pkg-scheduler-preemption-classical_strategy.go-8b79]
 
 1. Only `true`: if no candidate comes from other ClusterQueues.
 2. `false`, then `true`: if `borrowWithinCohort` is `Never`, there is no hierarchy candidate, and the preemptor ClusterQueue is below nominal quota in a resource of `frsNeedPreemption`.
 3. `true`, then `false`: in all other cases. This includes a preemptor ClusterQueue that is at or above its nominal quota.
 
-The third case is a fix of [PR #20498](https://github.com/kubernetes-sigs/kueue/pull/20498). Before it, a `borrowWithinCohort: Never` ClusterQueue at or above nominal quota got only the `true` attempt. The `true` attempt skips `ReclaimWithoutBorrowing` candidates of other ClusterQueues. Thus, the search missed a plan that needs a same-queue preemption plus a reclaim from a borrowing peer. Example from the issue: ClusterQueue A (4 CPU nominal, 4 used by priority 0) and B (nominal lowered from 8 to 4, 8 used). A new 4-CPU Workload of priority 10 in A got no targets, but the eviction of A's Workload and one of B's Workloads makes it fit without borrowing.[^issue-19971] The final quota check (`workloadQuotaFits` with the attempt's `allowBorrowing`) still rejects a plan that needs borrowing in the `false` attempt.
+The third case is a fix of [PR #20498](https://github.com/kubernetes-sigs/kueue/pull/20498), which closed issue #19971.[^pr-20498] Before it, a `borrowWithinCohort: Never` ClusterQueue at or above nominal quota got only the `true` attempt. The `true` attempt skips `ReclaimWithoutBorrowing` candidates of other ClusterQueues. Thus, the search missed a plan that needs a same-queue preemption plus a reclaim from a borrowing peer. Example from the issue: ClusterQueue A (4 CPU nominal, 4 used by priority 0) and B (nominal lowered from 8 to 4, 8 used). A new 4-CPU Workload of priority 10 in A got no targets, but the eviction of A's Workload and one of B's Workloads makes it fit without borrowing.[^issue-19971] The final quota check (`workloadQuotaFits` with the attempt's `allowBorrowing`) still rejects a plan that needs borrowing in the `false` attempt.
 
 With `ConfigurablePreemptions`, each attempt appends the candidates of the `PreemptionConfig` after the classical candidates.
 
@@ -335,7 +345,7 @@ The default strategies are `[LessThanOrEqualToFinalShare, LessThanInitialShare]`
 
 ### Issuing the preemptions
 
-The scheduler calls [`IssuePreemptions`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L513) at `pkg/scheduler/scheduler.go:863`. It evicts up to 8 targets in parallel (`parallelPreemptions`). It skips a target that Kueue already evicts, and a target with an unobserved earlier preemption in `preemptionExpectations`. For each other target, it calls `workload.Evict` with reason `Preempted` and sets the `Preempted` condition with the target reason. It records a `Preempted` event on the target and a `PreemptedWorkload` event on the preemptor, with the base priority, the boost and the effective priority of both. It reports the preemption metric with the target reason[^pkg-scheduler-preemption-preemption.go].
+The scheduler calls [`IssuePreemptions`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/preemption/preemption.go#L513) at [`pkg/scheduler/scheduler.go:871`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/scheduler.go#L871). It evicts up to 8 targets in parallel (`parallelPreemptions`). It skips a target that Kueue already evicts, and a target with an unobserved earlier preemption in `preemptionExpectations`. For each other target, it calls `workload.Evict` with reason `Preempted` and sets the `Preempted` condition with the target reason. It records a `Preempted` event on the target and a `PreemptedWorkload` event on the preemptor, with the base priority, the boost and the effective priority of both. It reports the preemption metric with the target reason[^pkg-scheduler-preemption-preemption.go].
 
 For TAS, preemption must free a topology domain, not only quota. This is more constrained ([issue #10497](https://github.com/kubernetes-sigs/kueue/issues/10497): TAS preemption can select too few candidates to free a domain). See [topology-aware-scheduling](topology-aware-scheduling.md).
 
@@ -361,7 +371,11 @@ Preemption accounting must stay consistent with quota: if a CQ's quota is reduce
 
 ## The `preemptionExpectations` store
 
-After the scheduler issues preemptions for a workload it records the targets in an in-memory `preemptionExpectations` map and will not re-issue the same preemption until it observes the eviction (this is the "Preemption already issued, waiting for observation" behaviour). Because admission is *asynchronous*, an admitted workload that was never removed from `preemptionExpectations` could wedge a whole ClusterQueue: the eviction of a lower-priority victim gets overwritten by a lagging Server-Side-Apply admission patch (which omits the `Evicted` condition), so the preemptor waits forever (head-of-line blocking) or, alternatively, the goroutine admits an already-evicted workload with no quota check (oversubscription). This was a confirmed production outage ([issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480), fixed in [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502); manual cherry-picks [PR #11648](https://github.com/kubernetes-sigs/kueue/pull/11648)/0.17, [PR #11647](https://github.com/kubernetes-sigs/kueue/pull/11647)/0.16, shipped in v0.17.4 / v0.16.9). The fix guarantees a workload is dropped from `preemptionExpectations` once it becomes Admitted. Full mechanics on [scheduler-internals: Admitted workloads must leave `preemptionExpectations`](scheduler-internals.md#admitted-workloads-must-leave-preemptionexpectations).
+After the scheduler issues preemptions for a workload it records the targets in an in-memory `preemptionExpectations` map and will not re-issue the same preemption until it observes the eviction (this is the "Preemption already issued, waiting for observation" behaviour). Because admission is *asynchronous*, an admitted workload that was never removed from `preemptionExpectations` could wedge a whole ClusterQueue: the eviction of a lower-priority victim gets overwritten by a lagging Server-Side-Apply admission patch (which omits the `Evicted` condition), so the preemptor waits forever (head-of-line blocking) or, alternatively, the goroutine admits an already-evicted workload with no quota check (oversubscription). [Issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480) reports both scenarios. Only scenario 1 (the stuck preemption) was observed in production. The author reproduced scenario 2 (the oversubscription), but did not trace it closely.[^issue-11480]
+
+[PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502) fixed scenario 1. Manual cherry-picks: [PR #11648](https://github.com/kubernetes-sigs/kueue/pull/11648)/0.17 and [PR #11647](https://github.com/kubernetes-sigs/kueue/pull/11647)/0.16, shipped in v0.17.4 / v0.16.9.[^pr-11502] PR #11502 does not fix scenario 2. On main, the first-pass admission write still uses a loose apply with a retry on conflict. Thus, the API server does not reject an admission write that lands after an eviction. The wiki maintainer reproduced scenario 2 in a local envtest at an older commit. No test at the current commit confirms it.[^pkg-scheduler-scheduler.go-admit-8b79]
+
+The fix clears the preemption expectation of a Workload when its admission patch (the quota reservation) returns no error. It does not wait for the `Admitted` condition. With AdmissionChecks, the clear thus comes before `Admitted`. If the patch returns an error, the expectation stays, also when the API server committed the patch (for example, a timeout).[^pkg-scheduler-scheduler.go-admit-8b79] `IssuePreemptions` also clears the expectation when the target is already evicted, when the eviction write fails, and when the target has no quota reservation.[^pkg-scheduler-preemption-preemption.go-expectations-8b79] Full mechanics on [scheduler-internals: Admitted workloads must leave `preemptionExpectations`](scheduler-internals.md#admitted-workloads-must-leave-preemptionexpectations).
 
 ## Preemptor tracking on the ClusterQueue
 
@@ -493,7 +507,12 @@ The `stopPolicy` doc text "Admitted workloads will run to completion" means that
 [^pkg-workload-partial_preemption.go-mk-354e]: [`pkg/workload/partial_preemption.go#L44-L80`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/partial_preemption.go#L44-L80)
 [^issue-21414]: [Issue #21414](https://github.com/kubernetes-sigs/kueue/issues/21414)
 [^issue-19971]: [Issue #19971](https://github.com/kubernetes-sigs/kueue/issues/19971)
-[^pkg-scheduler-preemption-classical_strategy.go-354e]: [`pkg/scheduler/preemption/classical_strategy.go` L60-L107](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/preemption/classical_strategy.go#L60-L107)
+[^pkg-scheduler-preemption-classical_strategy.go-8b79]: [`pkg/scheduler/preemption/classical_strategy.go` L60-L86](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/preemption/classical_strategy.go#L60-L86)
+[^pr-20498]: [PR #20498](https://github.com/kubernetes-sigs/kueue/pull/20498)
+[^issue-11480]: [Issue #11480](https://github.com/kubernetes-sigs/kueue/issues/11480)
+[^pr-11502]: [PR #11502](https://github.com/kubernetes-sigs/kueue/pull/11502)
+[^pkg-scheduler-scheduler.go-admit-8b79]: [`pkg/scheduler/scheduler.go` L1316-L1394](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/scheduler.go#L1316-L1394)
+[^pkg-scheduler-preemption-preemption.go-expectations-8b79]: [`pkg/scheduler/preemption/preemption.go` L527-L607](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/pkg/scheduler/preemption/preemption.go#L527-L607)
 [^pr-21421]: [PR #21421](https://github.com/kubernetes-sigs/kueue/pull/21421)
 [^pr-19802]: [PR #19802](https://github.com/kubernetes-sigs/kueue/pull/19802)
 [^pr-20793]: [PR #20793](https://github.com/kubernetes-sigs/kueue/pull/20793)
