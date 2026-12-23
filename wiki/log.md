@@ -2,6 +2,20 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-23
+
+### Audit of elastic-jobs.md against kueue@2e8a48c0e: 72 claims checked, 9 fixed.
+
+- [elastic-jobs](elastic-jobs.md): "Why this is hard": the scheduler finishes the old slice after the quota reservation of the replacement, not after its admission (errata 2026-12-22).
+- [elastic-jobs](elastic-jobs.md): Scale-up flow: `normalizeActiveSlices` keeps the slice with a quota reservation and at most one pending replacement, not only one slice.
+- [elastic-jobs](elastic-jobs.md): Slice names: `GenerateWorkloadNamePrefix` does not exist at HEAD. The truncated prefix depends on the hash length.
+- [elastic-jobs](elastic-jobs.md): Sequence diagram: the scheduler reserves quota for the new slice. AdmissionChecks can still be pending.
+- [elastic-jobs](elastic-jobs.md): Scheduler paragraph: the old slice is finished after the quota reservation patch, not after admission.
+- [elastic-jobs](elastic-jobs.md): Replacement correctness: the residual window keeps two quota reservations, not two admitted slices.
+- [elastic-jobs](elastic-jobs.md): `normalizeActiveSlices` invariant: it keeps at most one slice with a quota reservation, checks `HasQuotaReservation` and not `Admitted` (errata 2026-12-22).
+- [elastic-jobs](elastic-jobs.md): `podAdmissionCompatible` also compares the node-selector entries.
+- [elastic-jobs](elastic-jobs.md): MultiKueue workers: the scheduler reserves quota for the replacement, then finishes the old slice.
+
 ## 2026-12-22
 
 ### Audit of feature-gates.md against kueue@8b7997538: 211 claims checked, 5 fixed.
