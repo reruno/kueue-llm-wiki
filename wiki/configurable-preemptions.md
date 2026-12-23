@@ -142,8 +142,10 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1alpha1/preemptionconfig_types.go
   - id: apis-kueue-v1alpha1-preemptionlimit_types.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/apis/kueue/v1alpha1/preemptionlimit_types.go#L90-L110
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
+  - id: CHANGELOG-CHANGELOG-0.21.md
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/CHANGELOG/CHANGELOG-0.21.md#L268
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-23T09:43:53Z" }
+x-code-commit: "2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d"
 ---
 
 # Configurable preemptions (PreemptionConfig)
@@ -186,7 +188,7 @@ Before [PR #19951](https://github.com/kubernetes-sigs/kueue/pull/19951), the sch
 | Field | Meaning |
 |---|---|
 | `preemptorSelector` | Label selector on the *preemptor Workload*. Nil = every Workload (unlike `LabelSelectorAsSelector(nil)`, which matches nothing). The CRD default is `{}` (since PR #21144), which also matches every Workload[^pr-21144][^apis-kueue-v1alpha1-preemptionconfig_types.go-354e]. |
-| `preemptorPriorityClassSelector` | (main, v0.21 dev, pr-16684) Priority-class selector on the preemptor, see below. AND-ed with `preemptorSelector`; nil or empty = any priority class. |
+| `preemptorPriorityClassSelector` | (since v0.21.0, pr-16684) Priority-class selector on the preemptor, see below. AND-ed with `preemptorSelector`; nil or empty = any priority class. |
 | `activationPolicy.trigger` | Required. `Always`, `InsufficientQuota`, or `QuotaFeasibleAndInsufficientTopology`. |
 | `candidateSelectors[]` | Max 32. Candidates from all selectors are unioned. **No selectors = empty candidate set** (rule disallows preemption). |
 
@@ -198,7 +200,7 @@ Each candidate selector (`PreemptionConfigPreemptionCandidateSelector`):
 - The same `{}` default applies to `preemptorClusterQueueSelector` and `preempteeClusterQueueSelector` of `PreemptionLimit`. `configSelector` stays required. The behavior does not change: an unset or empty selector matches all objects[^pr-21144][^apis-kueue-v1alpha1-preemptionconfig_types.go-354e][^apis-kueue-v1alpha1-preemptionlimit_types.go-354e]. A review question on PR #21144 asked if a stored `nil` and the new `{}` are different for the recorded preemption events of a limit. The PR does not answer it (not confirmed in the code)[^pr-21144].
 - `numericLabels[]` (max 32, AND-ed): `key`, optional `fallbackValue` (int32), optional `comparison`, `minValue`, `maxValue`.
 - `priority`: `mode` (`Base` = `spec.priority`; `Boosted` = effective priority including [preemption-cost](preemption-cost.md) boost) and `comparison` against the preemptor.
-- `priorityClassSelector` (main, v0.21 dev, pr-16684): priority-class selector on candidates, see below.
+- `priorityClassSelector` (since v0.21.0, pr-16684): priority-class selector on candidates, see below[^CHANGELOG-CHANGELOG-0.21.md].
 
 `comparison` values are `LessThan`, `GreaterThan`, `LessThanOrEqual`, `GreaterThanOrEqual`, always "candidate value compared with preemptor value".
 
@@ -213,7 +215,7 @@ Numeric-label semantics worth remembering[^pkg-scheduler-preemption-config-filte
 
 ## Priority-class selectors (`PreemptionConfigPriorityClassSelector`, pr-16684)
 
-Merged on main 2026-10-27 (release note: "ConfigurablePreemptions: Added `preemptorPriorityClassSelector` and `priorityClassSelector` (`sourceRef` and `nameExpressions`) to `PreemptionConfig`..."), still behind `ConfigurablePreemptions` (Alpha, off). It has no backport, so it is not in v0.20.x. The KEP text was moved from `FUTURE_WORK.md` into the KEP README by pr-17019 (docs only, release note NONE). That PR describes both selectors as top-level on the rule, but in the API `priorityClassSelector` is on each candidate selector[^pr-16684][^pr-17019][^apis-kueue-v1alpha1-preemptionconfig_types.go].
+Merged on main 2026-10-27 (release note: "ConfigurablePreemptions: Added `preemptorPriorityClassSelector` and `priorityClassSelector` (`sourceRef` and `nameExpressions`) to `PreemptionConfig`..."), still behind `ConfigurablePreemptions` (Alpha, off). Release v0.21.0 includes it[^CHANGELOG-CHANGELOG-0.21.md]. It has no backport, so it is not in v0.20.x. The KEP text was moved from `FUTURE_WORK.md` into the KEP README by pr-17019 (docs only, release note NONE). That PR describes both selectors as top-level on the rule, but in the API `priorityClassSelector` is on each candidate selector[^pr-16684][^pr-17019][^apis-kueue-v1alpha1-preemptionconfig_types.go].
 
 Both selectors match `Workload.spec.priorityClassRef`, which Kueue fills for WorkloadPriorityClass and Pod PriorityClass alike, so no `labelKeysToCopy` entry is needed:
 
@@ -307,7 +309,7 @@ A Workload that cannot be admitted under a ClusterQueue's `PreemptionConfig` mov
 
 A change on the ClusterQueue side also retries the inadmissible Workloads. The ClusterQueue `Update` handler calls `preemptionConfigChangedEffectively`. This function returns true when `ConfigurablePreemptions` is enabled and the `kueue.x-k8s.io/preemption-config-name` annotation changed (added, removed or set to a different name). The handler then calls `qManager.UpdateClusterQueue` with `requeueInadmissibleWorkloads=true`, as for a spec or quota change[^pkg-controller-core-clusterqueue_controller.go-354e]. Before [PR #20737](https://github.com/kubernetes-sigs/kueue/pull/20737), an annotation change did not cause a retry. A Workload that the new config can admit stayed pending until an unrelated event[^issue-20730][^pr-20737].
 
-## Time constraints (`timeConstraints`, Alpha, v0.21 development; pr-17600, pr-19673, docs pr-19686)
+## Time constraints (`timeConstraints`, Alpha, milestone v0.21; pr-17600, pr-19673, docs pr-19686)
 
 A candidate selector can carry `timeConstraints` with `execution` and/or `sinceCreation` (at least one is required; when both are set a candidate must satisfy both, logical AND). Each constraint takes `minSeconds`, `maxSeconds` and `comparison`. Fields inside one constraint are ANDed, and `minSeconds` must be `<= maxSeconds` when both are set. Both filters feed the `WLTimeFilters` / retry-time plumbing above (*Timed requeue*).
 
@@ -375,6 +377,7 @@ With `PartialPreemption`, `ConfigurablePreemptions` and `ConfigurablePreemptionL
 [^pkg-scheduler-preemption-config-filters-numeric_label_filters.go]: [`pkg/scheduler/preemption/config/filters/numeric_label_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/numeric_label_filters.go)
 [^pr-16124]: [PR #16124](https://github.com/kubernetes-sigs/kueue/pull/16124)
 [^pr-16684]: [PR #16684](https://github.com/kubernetes-sigs/kueue/pull/16684)
+[^CHANGELOG-CHANGELOG-0.21.md]: [`CHANGELOG/CHANGELOG-0.21.md` (v0.21.0, #16684)](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/CHANGELOG/CHANGELOG-0.21.md#L268)
 [^pr-17019]: [PR #17019](https://github.com/kubernetes-sigs/kueue/pull/17019)
 [^apis-kueue-v1alpha1-preemptionconfig_types.go]: [`apis/kueue/v1alpha1/preemptionconfig_types.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/apis/kueue/v1alpha1/preemptionconfig_types.go)
 [^pkg-scheduler-preemption-config-filters-priority_filters.go]: [`pkg/scheduler/preemption/config/filters/priority_filters.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/scheduler/preemption/config/filters/priority_filters.go)

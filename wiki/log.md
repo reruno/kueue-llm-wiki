@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-23
 
+### Audit of configurable-preemptions.md against kueue@2e8a48c0e: 68 claims checked, 3 fixed.
+
+- [configurable-preemptions](configurable-preemptions.md): API table and candidate-selector list: changed "main, v0.21 dev" to "since v0.21.0" for `preemptorPriorityClassSelector` and `priorityClassSelector`. The v0.21.0 release notes list PR #16684.
+- [configurable-preemptions](configurable-preemptions.md): Priority-class selector section: added that release v0.21.0 includes the selectors, with the CHANGELOG as source.
+- [configurable-preemptions](configurable-preemptions.md): Time constraints heading: changed "v0.21 development" to "milestone v0.21". v0.21 is released.
+- [configurable-preemptions](configurable-preemptions.md): No change for the lint findings on PR #19951 and PR #20069: the page already gives the merged behaviour of main (PreemptionConfig in the scheduler cache, `candidateSearchFailed` and `appendCandidateSearchMessage`).
+
 ### Audit of topology-aware-scheduling.md against kueue@2e8a48c0e: 62 claims checked, 1 fixed.
 
 - [topology-aware-scheduling](topology-aware-scheduling.md): `TopologyPlacementFailed` section: removed the claim that `blockPreempt` sets `WaitingForQuota` when only the `KueueDRADeviceFeasibility` device check fails. `blockPreempt` at kueue@2e8a48c0e has no such branch. The old behaviour stays as history, with a new code link.
