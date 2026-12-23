@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-23
 
+### Audit of topology-aware-scheduling.md against kueue@2e8a48c0e: 62 claims checked, 1 fixed.
+
+- [topology-aware-scheduling](topology-aware-scheduling.md): `TopologyPlacementFailed` section: removed the claim that `blockPreempt` sets `WaitingForQuota` when only the `KueueDRADeviceFeasibility` device check fails. `blockPreempt` at kueue@2e8a48c0e has no such branch. The old behaviour stays as history, with a new code link.
+- [topology-aware-scheduling](topology-aware-scheduling.md): The note on `HasTopologyPlacementFailure()` now names kueue@2e8a48c0e. The function is still not in the code.
+- [topology-aware-scheduling](topology-aware-scheduling.md): No change for the lint findings: the section already says that PR #20416 fixed issue #20415 and gives the behaviour of main.
+
 ### Audit of queueing-strategy.md against kueue@2e8a48c0e: 34 claims checked, 2 fixed.
 
 - [queueing-strategy](queueing-strategy.md): Requeue table: `BestEffortFIFO` also requeues `DeferredMidCycle` at once. This requeue keeps the preemptor record.

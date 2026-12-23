@@ -569,6 +569,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/assignment/was/was_planner.go#L121-L148
   - id: pkg-scheduler-scheduler.go-blockpreempt-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L668-L693
+  - id: pkg-scheduler-scheduler.go-blockpreempt-2e8a
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/scheduler/scheduler.go#L668-L683
   - id: pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463
   - id: pr-15219
@@ -609,8 +611,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L1988-L1995
   - id: issue-20396
     resource: https://github.com/kubernetes-sigs/kueue/issues/20396
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "4deb3fef7556dfb456cbc998e941903886c64cdc"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-23T09:41:34Z" }
+x-code-commit: "2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d"
 ---
 
 # Topology-Aware Scheduling (TAS)
@@ -1274,13 +1276,14 @@ A Workload can have enough unused quota and still have no TAS placement on the c
 The code on main works like this:
 
 1. The planner records a cause on the `Assignment` with `RecordPreemptionReason`. It keeps the most severe cause. The native flavor assigner (`AssignTopology`) records `TopologyPlacementFailed` when the assignment mode is `Fit` and the TAS placement fails. Then it moves the failed PodSet to `Preempt`. The WAS planner does the same in `simulateWorkloadPlacement`, but not for a Workload with unhealthy nodes[^pkg-scheduler-flavorassigner-flavorassigner.go-assigntopology-354e][^pkg-scheduler-assignment-was-was_planner.go-354e].
-2. In `blockPreempt`, if the entry has no preemption targets, the requeue reason is `PreemptionNoCandidates`. The quota-reserved reason comes from `Assignment.BlockedPreemptionReason`[^pkg-scheduler-scheduler.go-blockpreempt-354e].
+2. In `blockPreempt`, if the entry has no preemption targets, the requeue reason is `PreemptionNoCandidates`. The quota-reserved reason comes from `Assignment.BlockedPreemptionReason`[^pkg-scheduler-scheduler.go-blockpreempt-2e8a].
 3. `BlockedPreemptionReason` returns `WaitingForQuota` if no cause was recorded. It also returns `WaitingForQuota` if the Workload has no quota reservation and `cq.Fits` on the quota usage only gives `FitsCheckNoQuota`. This covers quota that earlier entries of the same cycle took, and quota that victims still hold. In the other cases, it returns the recorded cause, for example `TopologyPlacementFailed`[^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e].
-4. With `KueueDRADeviceFeasibility` on and a Workload that uses devices, the reason goes back to `WaitingForQuota` when the quota fits but only the device check fails[^pkg-scheduler-scheduler.go-blockpreempt-354e].
+
+History: at kueue@354e0027e, `blockPreempt` also set `WaitingForQuota` with `KueueDRADeviceFeasibility` on, when the quota fit and only the device check failed[^pkg-scheduler-scheduler.go-blockpreempt-354e]. At kueue@2e8a48c0e, `blockPreempt` has no such branch. It always uses `BlockedPreemptionReason`[^pkg-scheduler-scheduler.go-blockpreempt-2e8a].
 
 A Workload that waits for eligible victims still reports `WaitingForPreemptedWorkloads`. With `UnadmittedWorkloadsObservability` off, the reason stays the generic `Pending`, with the topology message[^pr-20416]. Backports: [PR #21412](https://github.com/kubernetes-sigs/kueue/pull/21412) (release-0.21) and [PR #21413](https://github.com/kubernetes-sigs/kueue/pull/21413) (release-0.20)[^pr-21412][^pr-21413].
 
-Note: the PR text names a helper `Assignment.HasTopologyPlacementFailure()`. The code at kueue@354e0027e has no such function. It uses `RecordPreemptionReason` and `BlockedPreemptionReason`[^pr-20416][^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e].
+Note: the PR text names a helper `Assignment.HasTopologyPlacementFailure()`. The code at kueue@2e8a48c0e has no such function. It uses `RecordPreemptionReason` and `BlockedPreemptionReason`[^pr-20416][^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e].
 
 ## A fully reclaimable PodSet releases its topology domains (pr-15219)
 
@@ -1533,6 +1536,7 @@ The TAS accounting follows the assignment while the Pods run elsewhere. Another 
 [^pkg-scheduler-flavorassigner-flavorassigner.go-assigntopology-354e]: [`pkg/scheduler/flavorassigner/flavorassigner.go` (`AssignTopology`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/flavorassigner.go#L606-L663)
 [^pkg-scheduler-assignment-was-was_planner.go-354e]: [`pkg/scheduler/assignment/was/was_planner.go` (`simulateWorkloadPlacement`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/assignment/was/was_planner.go#L121-L148)
 [^pkg-scheduler-scheduler.go-blockpreempt-354e]: [`pkg/scheduler/scheduler.go` (`blockPreempt`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/scheduler.go#L668-L693)
+[^pkg-scheduler-scheduler.go-blockpreempt-2e8a]: [`pkg/scheduler/scheduler.go` (`blockPreempt`)](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/scheduler/scheduler.go#L668-L683)
 [^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e]: [`pkg/scheduler/flavorassigner/assignment.go` (`RecordPreemptionReason`, `BlockedPreemptionReason`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463)
 [^pr-15219]: [PR #15219](https://github.com/kubernetes-sigs/kueue/pull/15219)
 [^pkg-workload-workload.go-tasusage-354e]: [`pkg/workload/workload.go` (`TASUsage`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/workload/workload.go#L649-L670)
