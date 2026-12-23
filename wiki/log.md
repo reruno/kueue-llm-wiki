@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-23
 
+### Audit of queueing-strategy.md against kueue@2e8a48c0e: 34 claims checked, 2 fixed.
+
+- [queueing-strategy](queueing-strategy.md): Requeue table: `BestEffortFIFO` also requeues `DeferredMidCycle` at once. This requeue keeps the preemptor record.
+- [queueing-strategy](queueing-strategy.md): Code links moved to kueue@2e8a48c0e with the new line numbers (`baseCompareFunc`, `queueOrderingFunc`, `RequeueIfNotPresent`, `requeueIfNotPresent`, `GetQueueOrderTimestamp`, scheduler, feature gates).
+- [queueing-strategy](queueing-strategy.md): No change for the lint findings: the text already says that PR #21068 added the shared Namespace lookup and that PR #21179 fixed issue #21082.
+
 ### Audit of elastic-jobs.md against kueue@2e8a48c0e: 72 claims checked, 9 fixed.
 
 - [elastic-jobs](elastic-jobs.md): "Why this is hard": the scheduler finishes the old slice after the quota reservation of the replacement, not after its admission (errata 2026-12-22).

@@ -14,15 +14,15 @@ sources:
   - id: pr-19011
     resource: https://github.com/kubernetes-sigs/kueue/pull/19011
   - id: apis-kueue-v1beta2-clusterqueue_types.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/apis/kueue/v1beta2/clusterqueue_types.go
   - id: pkg-cache-queue-cluster_queue.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/cluster_queue.go
   - id: pkg-cache-queue-inadmissible_workloads.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/inadmissible_workloads.go
   - id: pkg-scheduler-scheduler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/scheduler/scheduler.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/features/kube_features.go
   - id: pr-21179
     resource: https://github.com/kubernetes-sigs/kueue/pull/21179
   - id: pr-21068
@@ -37,8 +37,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/cluster_queue.go#L403-L441
   - id: pkg-cache-queue-inadmissible_workloads.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/queue/inadmissible_workloads.go#L176-L244
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-23T09:39:51Z" }
+x-code-commit: "2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d"
 ---
 
 # Queueing strategy
@@ -49,30 +49,32 @@ x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 
 Each ClusterQueue in the queue manager has a heap of pending Workloads and a set of inadmissible Workloads. In each cycle the scheduler pops one head from the heap of each active ClusterQueue ([scheduler-internals: Phase 1](scheduler-internals.md#phase-1-get-the-heads-from-the-queue-manager)).
 
-`baseCompareFunc` ([`pkg/cache/queue/cluster_queue.go:870`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L870)) orders the heap. A Workload comes first when it wins the first rule that differs:
+`baseCompareFunc` ([`pkg/cache/queue/cluster_queue.go:901`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/cluster_queue.go#L901)) orders the heap. A Workload comes first when it wins the first rule that differs:
 
 1. It is the sticky preemptor of the ClusterQueue (`BestEffortFIFO` only, see below).
 2. It has the higher effective priority: `spec.priority` plus `spec.priorityBoost` when the Alpha `PriorityBoost` gate is on (`priority.EffectivePriority`). See [workload-priority](workload-priority.md).
-3. It has the older queue-order timestamp. `workload.Ordering.GetQueueOrderTimestamp` ([`pkg/workload/workload.go:1312`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/workload/workload.go#L1312)) is the creation time, with these exceptions:
+3. It has the older queue-order timestamp. `workload.Ordering.GetQueueOrderTimestamp` ([`pkg/workload/workload.go:1317`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/workload/workload.go#L1317)) is the creation time, with these exceptions:
    - After an eviction by `PodsReadyTimeout`, it is the eviction time, if `waitForPodsReady.requeuingStrategy.timestamp` is `Eviction` (the default).
    - After an eviction by an AdmissionCheck, it is the eviction time.
    - With `PrioritySortingWithinCohort` off, a Workload preempted by reclaim while it borrowed uses the preemption time plus 1 ms.
 4. It has the lower UID (a stable tie-break).
 
-With [admission-fair-sharing](admission-fair-sharing.md) on, `queueOrderingFunc` ([line 906](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L906)) first compares the usage of the LocalQueues, divided by their weights. The Workload of the LocalQueue with the lower usage comes first. Then the rules above apply[^pkg-cache-queue-cluster_queue.go].
+With [admission-fair-sharing](admission-fair-sharing.md) on, `queueOrderingFunc` ([line 937](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/cluster_queue.go#L937)) first compares the usage of the LocalQueues, divided by their weights. The Workload of the LocalQueue with the lower usage comes first. Then the rules above apply[^pkg-cache-queue-cluster_queue.go].
 
 **Sticky preemptor.** In a `BestEffortFIFO` ClusterQueue, a head that issued preemptions (requeue reason `PendingPreemption` or `PendingMigration`) becomes sticky. It stays at the front of the heap until it is admitted, becomes unschedulable, or is deleted. Without this, the Workloads that the scheduler skipped could take the head slot back while the preemptions complete (Kueue#6929, Kueue#7101). In a `StrictFIFO` ClusterQueue the preemptor is recorded, but it is not sticky[^pkg-cache-queue-cluster_queue.go].
 
 ## What happens to a head that is not admitted
 
-The scheduler requeues each head that it did not admit with a requeue reason ([scheduler-internals: Phase 7](scheduler-internals.md#phase-7-requeue-what-was-not-admitted)). `ClusterQueue.RequeueIfNotPresent` ([`pkg/cache/queue/cluster_queue.go:851`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L851)) decides if the requeue is "immediate":
+The scheduler requeues each head that it did not admit with a requeue reason ([scheduler-internals: Phase 7](scheduler-internals.md#phase-7-requeue-what-was-not-admitted)). `ClusterQueue.RequeueIfNotPresent` ([`pkg/cache/queue/cluster_queue.go:881`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/cluster_queue.go#L881)) decides if the requeue is "immediate":
 
 | Strategy | Immediate requeue reasons | Other reasons |
 | :--- | :--- | :--- |
 | `StrictFIFO` | All reasons except `NamespaceMismatch` | `NamespaceMismatch` |
-| `BestEffortFIFO` | `FailedAfterNomination`, `SnapshotFailed`, `PendingPreemption`, `PendingMigration`, `PreemptionFailed` | `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `NamespaceMismatch`, and the generic reason |
+| `BestEffortFIFO` | `FailedAfterNomination`, `DeferredMidCycle`, `SnapshotFailed`, `PendingPreemption`, `PendingMigration`, `PreemptionFailed` | `NoFit`, `PreemptionNoCandidates`, `PreemptionGated`, `NamespaceMismatch`, and the generic reason |
 
-Then `requeueIfNotPresent` ([line 552](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go#L552)) does this:
+`DeferredMidCycle` marks a Workload that the scheduler popped in the middle of a cycle (currently for the fair sharing refill) and deferred to the next cycle. This requeue does not clear the preemptor record of the Workload[^pkg-cache-queue-cluster_queue.go].
+
+Then `requeueIfNotPresent` ([line 576](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/cluster_queue.go#L576)) does this:
 
 1. If the backoff of the Workload (`status.requeueState.requeueAt`) expired, and one of these is true, it puts the Workload back in the heap: the requeue is immediate, a "move inadmissible Workloads" event came after the pop (`queueInadmissibleCycle >= popCycle`), or the flavor scan still has flavors to try (`FlavorScanState.PendingFlavors()`).
 2. Else it puts the Workload in `inadmissibleWorkloads`. There it does not compete for the head slot. An event that can free capacity moves it back (`NotifyRetryInadmissible`, which runs `queueInadmissibleWorkloads`)[^pkg-cache-queue-inadmissible_workloads.go], for example a finished or evicted Workload, a change of quota, ResourceFlavor, Topology, LimitRange or PreemptionConfig, or a timed retry.
@@ -119,11 +121,11 @@ StrictFIFO tests are often timing-sensitive — "should schedule workloads by th
 [^pr-18592]: [PR #18592](https://github.com/kubernetes-sigs/kueue/pull/18592)
 [^pr-19011]: [PR #19011](https://github.com/kubernetes-sigs/kueue/pull/19011)
 [^pr-18271]: [PR #18271](https://github.com/kubernetes-sigs/kueue/pull/18271)
-[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/clusterqueue_types.go#L130)
-[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/cluster_queue.go)
-[^pkg-cache-queue-inadmissible_workloads.go]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/cache/queue/inadmissible_workloads.go#L177-L229)
-[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/scheduler/scheduler.go#L1565-L1566)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1611-L1613)
+[^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/apis/kueue/v1beta2/clusterqueue_types.go#L130)
+[^pkg-cache-queue-cluster_queue.go]: [`pkg/cache/queue/cluster_queue.go`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/cluster_queue.go)
+[^pkg-cache-queue-inadmissible_workloads.go]: [`pkg/cache/queue/inadmissible_workloads.go`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/cache/queue/inadmissible_workloads.go#L196-L262)
+[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/scheduler/scheduler.go#L1575-L1576)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/features/kube_features.go#L1614-L1616)
 [^pr-21179]: [PR #21179](https://github.com/kubernetes-sigs/kueue/pull/21179)
 [^pr-21068]: [PR #21068](https://github.com/kubernetes-sigs/kueue/pull/21068)
 [^pr-21325]: [PR #21325](https://github.com/kubernetes-sigs/kueue/pull/21325)
