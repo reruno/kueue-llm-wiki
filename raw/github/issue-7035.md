@@ -177,3 +177,4 @@ let's keep the idea open for a while longer. I haven't thought about this recent
 
 - 2026-09-29T12:35:54Z · @kubernetes-prow unassigned @mszadkow
 - 2026-11-05T08:14:49Z · @thc1006 referenced in PR [#18338](https://github.com/kubernetes-sigs/kueue/pull/18338)
+- 2026-12-23T13:16:25Z · @pajakd referenced in PR [#21408](https://github.com/kubernetes-sigs/kueue/pull/21408)
