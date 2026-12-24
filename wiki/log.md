@@ -4,6 +4,10 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-24
 
+### Audit of job-framework-interface.md against kueue@e79c27d20: 72 claims checked, 0 fixed.
+
+- [job-framework-interface](job-framework-interface.md): No text changes. PR #21089 (`UnretryableError(format, args...)`, `errors.As`) and PR #21186 (`Pod.Run` wraps an `Invalid` patch error in `podset.PermanentStartError`) are merged. The page already gives their behaviour on main, without a PR state. Set `x-code-commit`.
+
 ### Audit of kueuectl.md against kueue@e79c27d20: 48 claims checked, 1 fixed.
 
 - [kueuectl](kueuectl.md): "Queue position": the code confirms the Forbidden handling. PR #20065 is merged and closed issue #19972. Added PR #20065 as a source, and moved the code citation from old commits to `list_workload.go` L496-L536 at kueue@e79c27d20.

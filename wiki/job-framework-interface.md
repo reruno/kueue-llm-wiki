@@ -191,7 +191,7 @@ sources:
   - id: pkg-controller-jobs-rayjob-rayjob_controller.go-skip-2d1f
     resource: https://github.com/kubernetes-sigs/kueue/blob/2d1f9f681f8c8a7885b485c7655e7d7224f7beca/pkg/controller/jobs/rayjob/rayjob_controller.go#L97
 generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
+x-code-commit: "e79c27d20973ccf21853e6f220e5789a8e42dab4"
 ---
 
 # Job Framework Interface
