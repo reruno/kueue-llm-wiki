@@ -4,6 +4,10 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-24
 
+### Audit of kueuectl.md against kueue@e79c27d20: 48 claims checked, 1 fixed.
+
+- [kueuectl](kueuectl.md): "Queue position": the code confirms the Forbidden handling. PR #20065 is merged and closed issue #19972. Added PR #20065 as a source, and moved the code citation from old commits to `list_workload.go` L496-L536 at kueue@e79c27d20.
+
 ### Audit of elastic-jobs.md against kueue@e79c27d20: 54 claims checked, 1 fixed.
 
 - [elastic-jobs](elastic-jobs.md): Annotations table, row `WorkloadSliceReplaced`: the scheduler sets the reason after the quota reservation patch of the replacement, not after its admission. The job reconciler also sets it (`normalizeActiveSlices`, `FinishReplacedWorkloadSlices`). Fixes errata `2026-12-24-elastic-jobs-replaced-reason-after-reservation`.
