@@ -157,15 +157,27 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/site/content/en/community/contribution_guidelines/coding_guidelines.md#L326-L342
   - id: .golangci.yaml-L113
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/.golangci.yaml#L113-L124
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "a3b839e52762f045b814769e0ea8cf9434a12a34"
+  - id: Makefile-L148
+    resource: https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/Makefile#L148-L156
+  - id: pr-21370
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21370
+  - id: pr-21402
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21402
+  - id: hack-tools-ruleguard-rules.go-head
+    resource: https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/hack/tools/ruleguard/rules.go#L31-L130
+  - id: coding_guidelines.md-L350
+    resource: https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/site/content/en/community/contribution_guidelines/coding_guidelines.md#L350-L353
+  - id: writing_tests.md-L61
+    resource: https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/site/content/en/community/contribution_guidelines/writing_tests.md#L61-L67
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-24T09:38:52Z" }
+x-code-commit: "e79c27d20973ccf21853e6f220e5789a8e42dab4"
 ---
 
 # Testing
 
 ## The test pyramid
 
-Kueue has three tiers. The make targets of each tier are in `hack/make/test.mk`. The top-level `Makefile` includes it together with `hack/make/deps.mk`, `hack/make/verify.mk` and two fragments for experimental components. The old `Makefile-test.mk` and `Makefile-deps.mk` files no longer exist (#14127). [build-system](build-system.md) describes all make targets and the tool pins.
+Kueue has three tiers. The make targets of each tier are in `hack/make/test.mk`. The top-level `Makefile` includes it together with `hack/make/deps.mk`, `hack/make/verify.mk` and one fragment for an experimental component, `hack/make/kueue-priority-booster.mk`[^Makefile-L148]. PR #21370 removed the `hack/make/kueue-populator.mk` fragment, because the kueue-populator moved to kueue-addons[^pr-21370]. The old `Makefile-test.mk` and `Makefile-deps.mk` files no longer exist (#14127). [build-system](build-system.md) describes all make targets and the tool pins.
 
 | Tier | What it exercises | Runtime | Where |
 |---|---|---|---|
@@ -392,9 +404,14 @@ Normal `go test`. Table tests in the codebase-standard form use `utiltestingapi.
 Ginkgo suites under `test/integration/`. Shared fixtures live under `test/util/behavioral/` ([PR #2415](https://github.com/kubernetes-sigs/kueue/pull/2415) started the shared-helper pattern; see the layout note below). Common patterns:
 
 - Most single-cluster integration specs do not use `ginkgo.Ordered`: each spec starts its manager with `fwk.StartManagerForSpec` (stop registered via `DeferCleanup`) and uses generated namespaces; see [testing-integration](testing-integration.md) (pr-18311, pr-18660, pr-18545, pr-18707). `ginkgo.Ordered, ginkgo.ContinueOnFailure` remains acceptable for kueuectl and MultiKueue suites that depend on earlier setup. Two single-cluster job suites on main still use it: Job partial preemption and SparkApplication partial scale-up[^test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go][^test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go].
-- One `ginkgo.It` per independent scenario. `ginkgo.DescribeTable` still appears in older suites, but the writing-tests guide keeps table-driven style for unit tests only, and CodeRabbit no longer suggests converting `It` blocks to `DescribeTable`[^pr-16481].
+- One `ginkgo.It` per independent scenario. `ginkgo.DescribeTable` still appears in older suites, but the writing-tests guide keeps table-driven style for unit tests. The one exception is webhook and CRD validation tests: they can use `ginkgo.DescribeTable`[^writing_tests.md-L61]. CodeRabbit no longer suggests converting `It` blocks to `DescribeTable`[^pr-16481].
 - `ginkgo.DeferCleanup(...)` over manual teardown.
-- `gomega.Eventually(func(g gomega.Gomega) { ... }, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())` rather than `time.Sleep`. A lint rule enforces this form: the `ruleguard` rule `asyncAssertionFunc` (run by `gocritic` in `make ci-lint`) rejects an `Eventually` or `Consistently` callback without a `g gomega.Gomega` parameter[^pr-20500][^hack-tools-ruleguard-rules.go]. The same rule file also rejects slice-based table tests that name subtests with a field (`mapTableTests`) and `Quantity.Cmp(...) == 0` (`quantityEqual`).
+- `gomega.Eventually(func(g gomega.Gomega) { ... }, behavioral.Timeout, behavioral.Interval).Should(gomega.Succeed())` rather than `time.Sleep`. A lint rule enforces this form: the `ruleguard` rule `asyncAssertionFunc` (run by `gocritic` in `make ci-lint`) rejects an `Eventually` or `Consistently` callback without a `g gomega.Gomega` parameter[^pr-20500][^hack-tools-ruleguard-rules.go]. The same rule file has these other rules[^hack-tools-ruleguard-rules.go-head]:
+  - `mapTableTests` rejects slice-based table tests that name subtests with a field.
+  - `quantityEqual` rejects `Quantity.Cmp(...) == 0` and `!= 0`.
+  - `discardedContext` rejects a `context.Context` that the code discards with `_ =`.
+  - `errorMatcherWithMessage` rejects `BeForbiddenError` or `BeInvalidError` together with a separate message check. Use `BeForbiddenErrorWithMessage` or `BeInvalidErrorWithMessage`.
+  - `flatTableCases` rejects grouping structs in test cases (see "Unit" below).
 - Builders from `pkg/util/testing` and the versioned `pkg/util/testing/v1beta2` (imported as `utiltestingapi`, e.g. `utiltestingapi.MakeClusterQueue("cq").Obj()`), plus `pkg/util/testingjobs`; assertion helpers from `test/util/behavioral` (e.g. `behavioral.ExpectAdmittedWorkloadsTotalMetric`, `behavioral.ExpectWorkloadsToBePending`, `behavioral.ExpectObjectToBeDeleted`).
 
 **Correction (2026-10-21)**: earlier text named `test/util/util.go`, `test/util/constants.go` and the `util.` prefix. Helpers were reorganized in October 2026[^pr-16626][^pr-16781][^pr-16791][^pr-16823] (fixes [#15172](https://github.com/kubernetes-sigs/kueue/issues/15172)):
@@ -438,14 +455,14 @@ Same Ginkgo + Gomega patterns, but every assertion crosses a real apiserver over
 
 - Choose the **lowest test level that can prove the behaviour**. Cover relevant branches, edge cases and errors. Test **both feature-gate states** when the gate changes the result. A bug fix needs a case that **fails without the fix**.
 - Build fixtures with the wrappers in `pkg/util/testing` and `pkg/util/testingjobs`, not ad-hoc helper functions or closures. Declare objects per test case, or clone a shared base per case. Extend the wrappers when needed, but keep them to constructing objects and setting fields, without complex fallback logic.
-- Integration and e2e tests use Ginkgo/Gomega with the shared suite setup. Keep independent scenarios in **separate `ginkgo.It` blocks**. Table-driven style is for unit tests only.
+- Integration and e2e tests use Ginkgo/Gomega with the shared suite setup. Keep independent scenarios in **separate `ginkgo.It` blocks**. Table-driven style is for unit tests. Exception: webhook and CRD validation tests can use `ginkgo.DescribeTable`, because each case only checks if the API server accepts one create or update[^writing_tests.md-L61].
 
 **Unit**
 
 - Prefer testing complete operations (`Reconcile`, a scheduling cycle) or established logic layers. Test all exported functions; avoid testing unexported helpers directly.
 - Use Go's `testing` package with plain checks and `cmp`, not assertion libraries.
 - Extend an existing **map-based** table and reuse its runner. Add a runner setting rather than a separate setup, and start a new table only when setup really differs.
-- Keep the case struct **flat**. Put the inputs and the expected values directly in the struct, not in nested `args`, `fields`, `want`, `req` or `resp` structs. A struct type is correct when it is one compared value or a list of steps, for example `wantEvents []Event` or `steps []switchStep`. Name the expected error `wantErr error` and compare it with `cmpopts.EquateErrors()`. An existing `wantError` field does not need a rename only for the name. PR #21401 wrote this rule in the coding guidelines (issue #20776)[^coding_guidelines.md-L326][^pr-21401].
+- Keep the case struct **flat**. Put the inputs and the expected values directly in the struct, not in nested `args`, `fields`, `want`, `req` or `resp` structs. A struct type is correct when it is one compared value or a list of steps, for example `wantEvents []Event` or `steps []switchStep`. Name the expected error `wantErr error` and compare it with `cmpopts.EquateErrors()`. An existing `wantError` field does not need a rename only for the name. PR #21401 wrote this rule in the coding guidelines (issue #20776)[^coding_guidelines.md-L326][^pr-21401]. Since PR #21402, `make ci-lint` reports a nested `args`, `fields`, `want`, `req` or `resp` struct field, or a struct type with one of these names, in a `_test.go` file. The `ruleguard` rule `flatTableCases` does this check[^pr-21402][^hack-tools-ruleguard-rules.go-head][^coding_guidelines.md-L350].
 - Assert on the error details that matter (type or structure), not just a boolean "error/no error".
 - Use the existing fake clocks for deadlines, and hooks or channels to coordinate concurrency. No fixed sleeps and no repeated attempts to win a race.
 
@@ -571,3 +588,9 @@ Other verify-workflow changes in this window:
 [^hack-tools-go.mod]: [`hack/tools/go.mod`](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/hack/tools/go.mod#L26)
 [^test-integration-singlecluster-controller-jobs-job-job_controller_partial_preemption_test.go]: [`job_controller_partial_preemption_test.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/job/job_controller_partial_preemption_test.go#L90)
 [^test-integration-singlecluster-controller-jobs-sparkapplication-sparkapplication_controller_partial_scaleup_test.go]: [`sparkapplication_controller_partial_scaleup_test.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/test/integration/singlecluster/controller/jobs/sparkapplication/sparkapplication_controller_partial_scaleup_test.go#L42)
+[^Makefile-L148]: [`Makefile` L148-L156](https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/Makefile#L148-L156)
+[^pr-21370]: [PR #21370](https://github.com/kubernetes-sigs/kueue/pull/21370)
+[^pr-21402]: [PR #21402](https://github.com/kubernetes-sigs/kueue/pull/21402)
+[^hack-tools-ruleguard-rules.go-head]: [`hack/tools/ruleguard/rules.go` L31-L130](https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/hack/tools/ruleguard/rules.go#L31-L130)
+[^coding_guidelines.md-L350]: [`site/content/en/community/contribution_guidelines/coding_guidelines.md` L350-L353](https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/site/content/en/community/contribution_guidelines/coding_guidelines.md#L350-L353)
+[^writing_tests.md-L61]: [`site/content/en/community/contribution_guidelines/writing_tests.md` L61-L67](https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/site/content/en/community/contribution_guidelines/writing_tests.md#L61-L67)

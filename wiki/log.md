@@ -4,6 +4,14 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-24
 
+### Audit of testing.md against kueue@e79c27d20: 85 claims checked, 5 fixed.
+
+- [testing](testing.md): The top-level `Makefile` includes one experimental fragment (`kueue-priority-booster.mk`), not two. PR #21370 removed `kueue-populator.mk`.
+- [testing](testing.md): The writing-tests guide now allows `ginkgo.DescribeTable` for webhook and CRD validation tests. Fixed two sentences that said "unit tests only".
+- [testing](testing.md): The `ruleguard` rule file has five rules besides `asyncAssertionFunc`, not two. Listed `discardedContext`, `errorMatcherWithMessage` and `flatTableCases` too.
+- [testing](testing.md): Flat case structs: issue #20776 is closed. Since PR #21402, `make ci-lint` (`flatTableCases`) reports nested `args`, `fields`, `want`, `req` and `resp` structs.
+- [testing](testing.md): Set `x-code-commit`.
+
 ### Audit of job-framework-interface.md against kueue@e79c27d20: 72 claims checked, 0 fixed.
 
 - [job-framework-interface](job-framework-interface.md): No text changes. PR #21089 (`UnretryableError(format, args...)`, `errors.As`) and PR #21186 (`Pod.Run` wraps an `Invalid` patch error in `podset.PermanentStartError`) are merged. The page already gives their behaviour on main, without a PR state. Set `x-code-commit`.
