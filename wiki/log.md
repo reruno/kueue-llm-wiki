@@ -2,6 +2,12 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-24
+
+### Audit of elastic-jobs.md against kueue@e79c27d20: 54 claims checked, 1 fixed.
+
+- [elastic-jobs](elastic-jobs.md): Annotations table, row `WorkloadSliceReplaced`: the scheduler sets the reason after the quota reservation patch of the replacement, not after its admission. The job reconciler also sets it (`normalizeActiveSlices`, `FinishReplacedWorkloadSlices`). Fixes errata `2026-12-24-elastic-jobs-replaced-reason-after-reservation`.
+
 ## 2026-12-23
 
 ### Audit of configurable-preemptions.md against kueue@2e8a48c0e: 68 claims checked, 3 fixed.

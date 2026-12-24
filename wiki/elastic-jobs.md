@@ -283,8 +283,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/controller/jobframework/workload_names.go#L57-L123
   - id: pkg-controller-elasticjobs-elastic_job_ungater.go-compat-2e8a
     resource: https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/controller/elasticjobs/elastic_job_ungater.go#L253-L265
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-23T09:37:00Z" }
-x-code-commit: "2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d"
+  - id: pkg-scheduler-scheduler.go-admit-e79c
+    resource: https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/pkg/scheduler/scheduler.go#L1317-L1337
+  - id: pkg-workloadslicing-workloadslicing.go-replaced-e79c
+    resource: https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/pkg/workloadslicing/workloadslicing.go#L314-L452
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-24T09:33:29Z" }
+x-code-commit: "e79c27d20973ccf21853e6f220e5789a8e42dab4"
 ---
 
 # Elastic jobs
@@ -327,7 +331,7 @@ The table shows the gates at the fixed commit.[^pkg-features-kube_features.go] `
 | `kueue.x-k8s.io/workload-slice-name` | Workload and Pod annotation | The name of the origin slice of the chain. Pods and ungate expectations use it, so it does not change when a slice is replaced. |
 | `kueue.x-k8s.io/workload-slice-replacement-for` | Workload annotation | On a scale-up slice: the `namespace/name` key of the slice that it replaces. |
 | `kueue.x-k8s.io/elastic-job` | Pod scheduling gate | Holds the Pods until the active slice is admitted. |
-| `WorkloadSliceReplaced` | `Finished` condition reason on the old slice | The scheduler finished the slice after it admitted the replacement. |
+| `WorkloadSliceReplaced` | `Finished` condition reason on the old slice | Kueue finished the slice because a replacement holds a quota reservation. The scheduler sets it after the quota reservation patch of the replacement.[^pkg-scheduler-scheduler.go-admit-e79c] The job reconciler sets it in `normalizeActiveSlices` and `FinishReplacedWorkloadSlices`.[^pkg-workloadslicing-workloadslicing.go-replaced-e79c] With AdmissionChecks, the replacement can still wait for its checks. |
 | `OutOfSync` | `Finished` condition reason | `normalizeActiveSlices` finished an extra slice that no other slice replaces. If a slice of the list replaces it, the reason is `WorkloadSliceReplaced` (see below). |
 
 The constants are in `pkg/constants`, `apis/kueue/v1beta2` and `pkg/workloadslicing`.[^pkg-workloadslicing-workloadslicing.go][^pkg-controller-jobframework-reconciler.go]
@@ -772,3 +776,5 @@ With `ElasticJobsViaWorkloadSlices`, the RayCluster webhook adds `kueue.ElasticJ
 [^pkg-workloadslicing-workloadslicing.go-normalize-2e8a]: [`pkg/workloadslicing/workloadslicing.go#L353-L460`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/workloadslicing/workloadslicing.go#L353-L460)
 [^pkg-controller-jobframework-workload_names.go-2e8a]: [`pkg/controller/jobframework/workload_names.go#L57-L123`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/controller/jobframework/workload_names.go#L57-L123)
 [^pkg-controller-elasticjobs-elastic_job_ungater.go-compat-2e8a]: [`pkg/controller/elasticjobs/elastic_job_ungater.go#L253-L265`](https://github.com/kubernetes-sigs/kueue/blob/2e8a48c0eb2bbb1314efdc27edd6b4a30336e85d/pkg/controller/elasticjobs/elastic_job_ungater.go#L253-L265)
+[^pkg-scheduler-scheduler.go-admit-e79c]: [`pkg/scheduler/scheduler.go#L1317-L1337`](https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/pkg/scheduler/scheduler.go#L1317-L1337)
+[^pkg-workloadslicing-workloadslicing.go-replaced-e79c]: [`pkg/workloadslicing/workloadslicing.go#L314-L452`](https://github.com/kubernetes-sigs/kueue/blob/e79c27d20973ccf21853e6f220e5789a8e42dab4/pkg/workloadslicing/workloadslicing.go#L314-L452)
