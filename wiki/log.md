@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-25
 
+### Audit of concurrent-admission.md against kueue@48134195f: 62 claims checked, 2 fixed.
+
+- [concurrent-admission](concurrent-admission.md): "Only one Variant per Parent may be admitted" is now the KEP intent. The code keeps it only without AdmissionChecks. The scheduler examines only `Admitted` siblings (`findAdmittedSiblingMatching`), and `syncAdmittedCondition` does not examine siblings. Thus two Variants with checks can be `Admitted`. This fixes the errata report `2026-12-24-concurrent-admission-one-admitted-variant`.
+- [concurrent-admission](concurrent-admission.md): Story 2: with `TryPreferredFlavors`, the controller deactivates only less preferred Variants. A more preferred Variant keeps its checks and can also be admitted.
+- [concurrent-admission](concurrent-admission.md): Set `x-code-commit`.
+
 ### Audit of admission-check.md against kueue@48134195f: 64 claims checked, 1 fixed.
 
 - [admission-check](admission-check.md): `Retry`: the eviction write sets all checks to `Pending` (`ResetChecksOnEviction`). The quota release comes after it, not before it. `reconcileBackoff` resets a `Retry` again if a check sets it after the eviction. This fixes the errata report `2026-12-25-admission-check-retry-reset-order`.

@@ -70,8 +70,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19787
   - id: pr-19860
     resource: https://github.com/kubernetes-sigs/kueue/pull/19860
-  - id: pkg-scheduler-scheduler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go
+  - id: pkg-scheduler-scheduler.go-findadmittedsibling-4813
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/scheduler/scheduler.go#L1816-L1833
+  - id: pkg-controller-core-workload_controller.go-syncadmitted-4813
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/core/workload_controller.go#L837-L873
+  - id: pkg-controller-concurrentadmission-controller.go-deactivate-4813
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/concurrentadmission/controller.go#L572-L640
   - id: pkg-controller-constants-constants.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/constants/constants.go
   - id: pkg-cache-queue-cluster_queue.go
@@ -110,8 +114,8 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L290-L323
   - id: issue-21433
     resource: https://github.com/kubernetes-sigs/kueue/issues/21433
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "2d1f9f681f8c8a7885b485c7655e7d7224f7beca"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-25T09:35:40Z" }
+x-code-commit: "48134195f871750f3274c47794605e682c3b5000"
 ---
 
 # Concurrent Admission
@@ -157,13 +161,13 @@ The [cluster-queue](cluster-queue.md) spec gains `concurrentAdmissionPolicy` (`m
 
 Each Variant carries the annotation `kueue.x-k8s.io/workload-allowed-resource-flavors` naming its flavor[^pkg-controller-concurrentadmission-controller.go]. A `spec.admissionConstraints` field exists only as a KEP alternative for Beta[^keps-8691-concurrent-admission-README.md].
 
-Only one Variant per Parent may be admitted at a time. The scheduler (`skipForAdmittedVariant`, `issueMigration`) and the Variant controller (deactivation) enforce this[^keps-8691-concurrent-admission-README.md][^pkg-scheduler-scheduler.go].
+KEP-8691 says that only one Variant per Parent may be admitted at a time.[^keps-8691-concurrent-admission-README.md] The code keeps this rule only without AdmissionChecks. The scheduler examines only the siblings that are `Admitted` (`findAdmittedSiblingMatching`).[^pkg-scheduler-scheduler.go-findadmittedsibling-4813] Without AdmissionChecks, the scheduler does not admit a Variant while a more favorable sibling is `Admitted` (`skipForAdmittedVariant`), and it migrates from a less favorable sibling with `issueMigration`. With AdmissionChecks, a sibling with a quota reservation and pending checks is not `Admitted`. Thus two Variants can have a quota reservation at the same time. The Workload controller sets `Admitted` on a Variant when its checks are `Ready`, and it does not examine the siblings.[^pkg-controller-core-workload_controller.go-syncadmitted-4813] Thus two Variants can be `Admitted`. The Variant controller then copies the first `Admitted` Variant in flavor order to the Parent (`getAdmittedVariant`), and deactivates the other Variants by the migration mode.[^pkg-controller-concurrentadmission-controller.go-deactivate-4813]
 
 ## Key use cases
 
 **Story 1 — Flavor upgrade**: A workload starts on `spot`. When `reservation` quota becomes available, the `reservation` Variant can be admitted, the `spot` Variant is evicted, and the job migrates.
 
-**Story 2 — Racing admission checks**: Two Variants target different GPU types. Each runs its [provisioning-request](provisioning-request.md) or custom [admission-check](admission-check.md) independently. The Variant whose check passes first wins; the other is deactivated.
+**Story 2 — Racing admission checks**: Two Variants target different GPU types. Each runs its [provisioning-request](provisioning-request.md) or custom [admission-check](admission-check.md) independently. The Variant whose checks pass first is admitted. With `RetainFirstAdmission`, the controller deactivates the other Variants. With `TryPreferredFlavors`, it deactivates only the less preferred Variants. A more preferred Variant keeps its checks, and it can also become `Admitted` (see [Workload API extension](#workload-api-extension)).[^pkg-controller-concurrentadmission-controller.go-deactivate-4813]
 
 **Story 3 — Delay fallback** (KEP story): give the preferred flavor time to free up before a less preferred flavor is used. The code has no field for this timeout. The only delay is the fixed 5-minute `preemptionTimeout` between the preemption gates of two Variants (see [How it works in the code](#how-it-works-in-the-code)).
 
@@ -403,7 +407,9 @@ An admitted Parent whose Variants wait for a migration to a better flavor counts
 [^pr-19075]: [PR #19075](https://github.com/kubernetes-sigs/kueue/pull/19075)
 [^pr-19787]: [PR #19787](https://github.com/kubernetes-sigs/kueue/pull/19787)
 [^pr-19860]: [PR #19860](https://github.com/kubernetes-sigs/kueue/pull/19860)
-[^pkg-scheduler-scheduler.go]: [`pkg/scheduler/scheduler.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/scheduler/scheduler.go)
+[^pkg-scheduler-scheduler.go-findadmittedsibling-4813]: [`findAdmittedSiblingMatching` in `pkg/scheduler/scheduler.go#L1816-L1833`](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/scheduler/scheduler.go#L1816-L1833)
+[^pkg-controller-core-workload_controller.go-syncadmitted-4813]: [`syncAdmittedCondition` in `pkg/controller/core/workload_controller.go#L837-L873`](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/core/workload_controller.go#L837-L873)
+[^pkg-controller-concurrentadmission-controller.go-deactivate-4813]: [`deactivateVariants` in `pkg/controller/concurrentadmission/controller.go#L572-L640`](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/concurrentadmission/controller.go#L572-L640)
 [^pr-11872]: [PR #11872](https://github.com/kubernetes-sigs/kueue/pull/11872)
 [^pkg-controller-concurrentadmission-controller.go-cleanup-354e]: [`cleanupParentAndVariants` in `pkg/controller/concurrentadmission/controller.go#L290-L323`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/concurrentadmission/controller.go#L290-L323)
 [^issue-21433]: [issue #21433](https://github.com/kubernetes-sigs/kueue/issues/21433)
