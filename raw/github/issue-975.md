@@ -7,19 +7,19 @@ state: open
 author: "ahg-g"
 author_association: MEMBER
 created: 2023-07-11T17:25:03Z
-updated: 2026-12-16T18:54:48Z
+updated: 2026-12-24T10:41:39Z
 closed: null
 labels: ["kind/feature"]
 milestone: null
 assignees: ["zhengchenyu"]
-participants: ["ahg-g", "gu-san", "kerthcet", "mimowo", "mukund-wayve", "reruno", "sohankunkerkar", "tenzen-y", "yaroslava-serdiuk", "zhengchenyu"]
-mentioned: ["ahg-g", "amy", "dkaluza", "mimowo", "nilsachy", "pradeep39", "reruno", "sohankunkerkar", "sweinberg-netflix", "tenzen-y", "zhengchenyu"]
+participants: ["ahg-g", "gu-san", "kerthcet", "marina-gonzalez-alvarez", "mimowo", "mukund-wayve", "reruno", "sohankunkerkar", "tenzen-y", "yaroslava-serdiuk", "zhengchenyu"]
+mentioned: ["ahg-g", "amy", "dkaluza", "mimowo", "mukund-wayve", "nilsachy", "pradeep39", "reruno", "sohankunkerkar", "sweinberg-netflix", "tenzen-y", "zhengchenyu"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: [14589, 14590, 18851, 19426, 19519]
 reactions: 14
-comments: 42
+comments: 43
 ---
 
 # Issue #975: ☂️ Partial preemption of workloads
@@ -461,3 +461,11 @@ We could already start working in parallel, but for now the foundations are my f
 cc @sohankunkerkar
 
 - 2026-12-16T18:57:13Z · @mimowo referenced in PR [#20701](https://github.com/kubernetes-sigs/kueue/pull/20701)
+
+### 2026-12-24T10:41:12Z · @marina-gonzalez-alvarez commented · edited · [link](https://github.com/kubernetes-sigs/kueue/issues/975#issuecomment-8030090934)
+
+Following up on @mukund-wayve's comment above, and on the request to flag use cases: we run elastic RayJobs (Spark later) through a MultiKueue manager that dispatches to several worker clusters. Workloads dispatched through MultiKueue are always evicted whole, so partial preemption doesn't help any of our jobs yet, whatever passes are configured.
+
+Where does MultiKueue support (a Beta criterion in the KEP) fit relative to the 0.22/0.23 plan? Is anyone looking at it? We'd be happy to help / test it on our multi-cluster setup. cc: @mimowo , @sohankunkerkar
+
+- 2026-12-24T11:25:40Z · @zhengchenyu referenced in issue [#21494](https://github.com/kubernetes-sigs/kueue/issues/21494)

@@ -7,7 +7,7 @@ state: open
 author: mimowo
 author_association: MEMBER
 created: 2026-01-29T13:42:58Z
-updated: 2026-11-24T14:25:07Z
+updated: 2026-12-24T15:27:16Z
 closed: null
 labels: ["kind/feature", "lifecycle/rotten", "wg/workload-aware-scheduling", "area/was"]
 milestone: null
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 4
-comments: 24
+comments: 28
 ---
 
 # Issue #8871: ☂️ Integration with WAS in kube-scheduler
@@ -199,3 +199,13 @@ Agreed.
 - 2026-10-25T13:44:47Z · @kubernetes-prow labels: added `lifecycle/stale`
 - 2026-11-24T14:25:02Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/8871#issuecomment-7134338937)
 - 2026-11-24T14:25:06Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-24T15:16:49Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/8871#issuecomment-8037564621)
+- 2026-12-24T15:16:55Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-24T15:16:56Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/8871#issuecomment-8037567688)
+
+### 2026-12-24T15:27:10Z · @kannon92 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/8871#issuecomment-8037844162)
+
+/reopen
+
+- 2026-12-24T15:27:15Z · @kubernetes-prow reopened this
+- 2026-12-24T15:27:16Z · @kubernetes-prow (bot): @kannon92: Reopened this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8871#issuecomment-8037846966)
