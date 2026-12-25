@@ -215,8 +215,24 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/13514
   - id: pr-13497
     resource: https://github.com/kubernetes-sigs/kueue/pull/13497
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:45:19Z" }
-x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
+  - id: pkg-controller-jobs-raycluster-common.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobs/raycluster/common.go#L86-L164
+  - id: pkg-controller-jobs-job-job_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobs/job/job_controller.go#L507-L511
+  - id: pkg-controller-jobframework-reconciler.go-4813
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobframework/reconciler.go#L2387-L2419
+  - id: pkg-controller-jobs-sparkapplication-sparkapplication_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L255-L268
+  - id: pr-16209
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16209
+  - id: pr-16884
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16884
+  - id: pr-16921
+    resource: https://github.com/kubernetes-sigs/kueue/pull/16921
+  - id: pr-19250
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19250
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-25T09:38:37Z" }
+x-code-commit: "48134195f871750f3274c47794605e682c3b5000"
 ---
 
 # Feature gates
@@ -339,7 +355,7 @@ All entries below are **merged and shipped**. Where a gate has a different stage
 
 - **`ValidateRayAndSparkJobUpdates`** — **GA/locked on in v0.21 (pr-18038); earlier Beta, on by default** ([PR #13293](https://github.com/kubernetes-sigs/kueue/pull/13293); cherry-picks [PR #14666](https://github.com/kubernetes-sigs/kueue/pull/14666), [PR #14676](https://github.com/kubernetes-sigs/kueue/pull/14676)). Rejects removal of the `kueue.x-k8s.io/queue-name` label from RayJob / RayCluster / RayService / SparkApplication. See [integration-rayjob](integration-rayjob.md).
 - **`MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster`** — **Alpha, off by default (registered at 0.20)**. **Correction (2026-10-21)**: this bullet said Beta/on on main; it was introduced that way by [PR #14734](https://github.com/kubernetes-sigs/kueue/pull/14734) (branch variants [PR #14827](https://github.com/kubernetes-sigs/kueue/pull/14827), [PR #14828](https://github.com/kubernetes-sigs/kueue/pull/14828) off) but #15126 changed it to Alpha/off before v0.20.0 ("Enable it explicitly to omit `ttlSecondsAfterFinished` from worker Jobs"), which is what `kube_features.go` at the snapshot and the table below show[^CHANGELOG-CHANGELOG-0.20.md]. Omits `spec.ttlSecondsAfterFinished` when MultiKueue creates the remote worker Job. See [multikueue: Worker Job TTL](multikueue.md#worker-job-ttl). GA graduation is tracked in [issue #14826](https://github.com/kubernetes-sigs/kueue/issues/14826).
-- **`ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`** — **Alpha, off by default** ([PR #14909](https://github.com/kubernetes-sigs/kueue/pull/14909), part of #12100). Opt-in per job via the `kueue.x-k8s.io/elastic-job-scale-up-strategy` annotation (`atomic` — the default — or `partial`). When enabled *and* the annotation is `partial` *and* `minReplicas` is set, the RayCluster worker PodSet gets `MinCount` = effective minimum worker count instead of a fixed count. No behaviour change with the gate off. See [elastic-jobs](elastic-jobs.md).
+- **`ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`** — **Alpha, off by default** ([PR #14909](https://github.com/kubernetes-sigs/kueue/pull/14909), part of #12100). Opt-in per job via the `kueue.x-k8s.io/elastic-job-scale-up-strategy` annotation (`atomic` — the default — or `partial`). When the gate is on and the job has the annotation `partial`, the job integration sets the PodSet `minCount`. The RayCluster worker PodSet gets its effective worker count: `replicas`, clamped to `[minReplicas, maxReplicas]`.[^pkg-controller-jobs-raycluster-common.go] A `batch/v1` Job gets its Pod count (pr-16921).[^pkg-controller-jobs-job-job_controller.go][^pr-16921] A new slice copies the `minCount` of the latest active slice, capped at its new count. Thus the first admission is all or nothing, and Kueue can admit a scale-up with fewer Pods.[^pkg-controller-jobframework-reconciler.go-4813] **Correction (2026-12-25):** this bullet said earlier that the RayCluster `minCount` needs `minReplicas`. The code does not read `minReplicas` for this condition (pr-16209, pr-16884).[^pr-16209][^pr-16884] No behaviour change with the gate off. See [elastic-jobs](elastic-jobs.md).
 
 ### Configuration validation
 
@@ -504,7 +520,7 @@ Not graduated: `PrioritySortingWithinCohort` is Beta/on since 0.6 at the fixed c
 | `MultiKueueJobSuspendedWorkaroundDisabled` | **Alpha/off** | pr-18615 (2026-11-12). Kubernetes 1.36.0/1.36.1 reject spec updates to a suspended Job without a `JobSuspended=True` condition (kubernetes/kubernetes#139281, fixed in 1.36.2), so the MultiKueue batch/Job adapter patches `JobSuspended=True` on the local Job while the remote Job runs (#11649). Enabling the gate skips that patch; use only on managers running Kubernetes 1.36.2+. The workaround stays default while Kueue supports 1.36. |
 | `KueueDRAExcludeDeviceClasses` | **Alpha/off** | pr-18632 (2026-11-16). `resources.excludeDeviceClassNames` in the Configuration: no quota charge for DRA requests on listed DeviceClasses (including extended resources they back) and no rejection for `allocationMode: All` or a missing mapping. See [dra](dra.md). |
 | `PartialPreemption` | **Alpha/off** | pr-18851 (2026-11-19). Partial preemption under Fair Sharing: shrink eligible workloads to their configured minimum count before whole-evicting them (KEP-975). |
-| `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` | Alpha/off (existing gate) | pr-18064 (2026-11-18) extends partial scale-up to elastic SparkApplication with dynamic allocation (needs annotation `kueue.x-k8s.io/elastic-job-scale-up-strategy: "partial"`; admits at least `minExecutors`, also on first admission). |
+| `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp` | Alpha/off (existing gate) | pr-18064 (2026-11-18) extends partial scale-up to elastic SparkApplication with dynamic allocation (needs annotation `kueue.x-k8s.io/elastic-job-scale-up-strategy: "partial"`). History: pr-18064 admitted at least `minExecutors`, also on the first admission. On main, pr-19250 sets the executor `minCount` to the executor count, so the first slice is all or nothing.[^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go][^pr-19250] |
 
 **Release-branch-only gates (shipped in patch releases):**
 
@@ -844,3 +860,11 @@ The gate (0.17 Beta on, 0.19 Deprecated off) no longer exists on main. Setting i
 [^apis-config-v1beta2-configuration_types.go]: [`apis/config/v1beta2/configuration_types.go` L95-L96](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/config/v1beta2/configuration_types.go#L95-L96)
 [^apis-kueue-v1beta2-clusterqueue_types.go]: [`apis/kueue/v1beta2/clusterqueue_types.go` L636-L665](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/clusterqueue_types.go#L636-L665)
 [^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go` L918-L933](https://github.com/kubernetes-sigs/kueue/blob/a3b839e52762f045b814769e0ea8cf9434a12a34/apis/kueue/v1beta2/workload_types.go#L918-L933)
+[^pkg-controller-jobs-raycluster-common.go]: [`pkg/controller/jobs/raycluster/common.go` L86-L164](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobs/raycluster/common.go#L86-L164) (`effectiveWorkerCount`, `BuildPodSets`)
+[^pkg-controller-jobs-job-job_controller.go]: [`pkg/controller/jobs/job/job_controller.go` L507-L511](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobs/job/job_controller.go#L507-L511)
+[^pkg-controller-jobframework-reconciler.go-4813]: [`pkg/controller/jobframework/reconciler.go` L2387-L2419](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobframework/reconciler.go#L2387-L2419) (`prepareWorkloadSliceForScaleUp`)
+[^pkg-controller-jobs-sparkapplication-sparkapplication_controller.go]: [`pkg/controller/jobs/sparkapplication/sparkapplication_controller.go` L255-L268](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/jobs/sparkapplication/sparkapplication_controller.go#L255-L268)
+[^pr-16209]: [PR #16209](https://github.com/kubernetes-sigs/kueue/pull/16209)
+[^pr-16884]: [PR #16884](https://github.com/kubernetes-sigs/kueue/pull/16884)
+[^pr-16921]: [PR #16921](https://github.com/kubernetes-sigs/kueue/pull/16921)
+[^pr-19250]: [PR #19250](https://github.com/kubernetes-sigs/kueue/pull/19250)

@@ -4,6 +4,12 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-25
 
+### Audit of feature-gates.md against kueue@48134195f: 40 claims checked, 2 fixed.
+
+- [feature-gates](feature-gates.md): `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`: the RayCluster worker `minCount` does not need `minReplicas`. It is the effective worker count. A `batch/v1` Job gets its Pod count, and a new slice copies the `minCount` of the latest active slice. This fixes the errata report `2026-12-24-feature-gates-partial-scale-up-mincount`.
+- [feature-gates](feature-gates.md): SparkApplication partial scale-up: the first slice is all or nothing on main (PR #19250). "At least `minExecutors` on the first admission" is now history of PR #18064.
+- [feature-gates](feature-gates.md): The stage table (146 gates) and the dependency table (39 gates) match `kube_features.go`. `kube_features.go` did not change after kueue@8b7997538. Set `x-code-commit`.
+
 ### Audit of concurrent-admission.md against kueue@48134195f: 62 claims checked, 2 fixed.
 
 - [concurrent-admission](concurrent-admission.md): "Only one Variant per Parent may be admitted" is now the KEP intent. The code keeps it only without AdmissionChecks. The scheduler examines only `Admitted` siblings (`findAdmittedSiblingMatching`), and `syncAdmittedCondition` does not examine siblings. Thus two Variants with checks can be `Admitted`. This fixes the errata report `2026-12-24-concurrent-admission-one-admitted-variant`.
