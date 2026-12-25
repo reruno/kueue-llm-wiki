@@ -89,12 +89,16 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/19909
   - id: pr-20829
     resource: https://github.com/kubernetes-sigs/kueue/pull/20829
-  - id: pkg-util-admissioncheck-admissioncheck.go-354e
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/admissioncheck/admissioncheck.go#L242-L270
+  - id: pkg-util-admissioncheck-admissioncheck.go-4813
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/util/admissioncheck/admissioncheck.go#L242-L270
+  - id: pkg-workload-evict.go-4813
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/workload/evict.go#L252-L288
+  - id: pkg-controller-core-workload_controller.go-backoff-4813
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/core/workload_controller.go#L1041-L1049
   - id: pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/capacitybuffer/controller.go#L133-L315
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-25T09:33:22Z" }
+x-code-commit: "48134195f871750f3274c47794605e682c3b5000"
 ---
 
 # AdmissionCheck
@@ -146,7 +150,7 @@ The states have these effects:
 
 - `Pending`: the check did not decide yet.
 - `Ready`: the check passed. If all checks are `Ready`, the Workload becomes `Admitted`.
-- `Retry`: the check cannot pass now. The Workload controller evicts the Workload with `Evicted` reason `AdmissionCheck`. Kueue releases the quota, resets the checks to `Pending`, and requeues the Workload after the backoff. An eviction by an AdmissionCheck also sets the queue-order timestamp to the eviction time ([queueing-strategy](queueing-strategy.md)). This state came from "ProvisioningRequest can fail; try again in a different flavor" ([issue #10660](https://github.com/kubernetes-sigs/kueue/issues/10660); the interaction of Retry with `PodsReadyTimeout` is hard). [Issue #10618](https://github.com/kubernetes-sigs/kueue/issues/10618) tracked a better reason for Retry.
+- `Retry`: the check cannot pass now. The Workload controller evicts the Workload with `Evicted` reason `AdmissionCheck`. The eviction write also sets all checks to `Pending` (`ResetChecksOnEviction`)[^pkg-workload-evict.go-4813]. Then Kueue stops the Job, releases the quota, and requeues the Workload after the backoff. If a check controller sets `Retry` again after the eviction, `reconcileBackoff` resets it to `Pending` before the requeue[^pkg-controller-core-workload_controller.go-backoff-4813]. An eviction by an AdmissionCheck also sets the queue-order timestamp to the eviction time ([queueing-strategy](queueing-strategy.md)). This state came from "ProvisioningRequest can fail; try again in a different flavor" ([issue #10660](https://github.com/kubernetes-sigs/kueue/issues/10660); the interaction of Retry with `PodsReadyTimeout` is hard). [Issue #10618](https://github.com/kubernetes-sigs/kueue/issues/10618) tracked a better reason for Retry.
 - `Rejected`: terminal. The Workload controller sets the `DeactivationTarget` condition with reason `AdmissionCheck` and records an `AdmissionCheckRejected` event. Then Kueue deactivates the Workload.
 
 The scheduler does not nominate a Workload that has a `Retry` or `Rejected` check. It requeues it with the `QuotaReserved` reason `PendingEvaluation` ([scheduler-internals: Phase 3](scheduler-internals.md#phase-3-nominate-flavor-assignment-and-preemption-targets)).
@@ -238,7 +242,7 @@ The `capacitybuffer_admissioncheck` reconciler sets the `Active` condition of ea
 `syncPendingCheck`[^pkg-controller-admissionchecks-capacitybuffer-controller.go-pending-a3b8]:
 
 1. If the Workload is already admitted, the check is `Ready` with "the workload was admitted before the check was added" (`AdmittedBeforeCheckMessage`). Kueue makes no buffer and applies no timeout. Kueue adds a new check to admitted Workloads too, and a timeout would evict them. PR #19557 added this step. Before it, a timed check added to the ClusterQueue of a Workload that was admitted long ago went to `Retry` at once, and Kueue evicted the running Workload[^pr-19557]. The PR #19557 text also says that a ProvisioningRequest check added to an admitted Workload creates a request for the running Workload, and that a `Failed` request deactivates it. This is not confirmed in the code.
-2. Select the PodSets with an assigned count above zero that request a managed resource. The matcher is `admissioncheck.PodUsesResources`, the same as for ProvisioningRequest. It reads the Pod-level `resources` (since PR #19909), the non-zero `ResourceUsage` of the `PodSetAssignment` (DRA logical resources, since PR #20829), and the container and init-container requests and limits. If no PodSet matches, the check is `Ready` with "the workload has no podsets requesting managed resources"[^pr-19909][^pr-20829][^pkg-util-admissioncheck-admissioncheck.go-354e].
+2. Select the PodSets with an assigned count above zero that request a managed resource. The matcher is `admissioncheck.PodUsesResources`, the same as for ProvisioningRequest. It reads the Pod-level `resources` (since PR #19909), the non-zero `ResourceUsage` of the `PodSetAssignment` (DRA logical resources, since PR #20829), and the container and init-container requests and limits. If no PodSet matches, the check is `Ready` with "the workload has no podsets requesting managed resources"[^pr-19909][^pr-20829][^pkg-util-admissioncheck-admissioncheck.go-4813].
 3. `timeoutRemaining` measures `timeoutSeconds` from the quota reservation (`workload.QuotaReservedWaitTime`). If the timeout passed and some selected PodSet has no buffer that fits (`buffersReadyForPodSets`), set the check to `Retry`. This step runs before the buffers are created. Thus a Workload whose buffer cannot be created also releases its quota, for example when a foreign CapacityBuffer has the same name. The foreign buffer stays. Before PR #19419, the timeout started at the creation of the buffers and was checked only after creation. A buffer that could not be created kept the quota with no limit[^pr-19419][^pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-354e]. The check covers each selected PodSet by name, not only the count of buffers. Thus a ready buffer of a PodSet that is no longer selected does not hide the timeout.
 4. Create the missing buffers: one PodTemplate and one CapacityBuffer for each PodSet. The name is `CapacityBufferName(<workload>, <check>, <podset>)`. The buffer has `provisioningStrategy: buffer.x-k8s.io/active-capacity`, `replicas` equal to the assigned count, a controller owner reference to the Workload, and the labels `kueue.x-k8s.io/capacity-buffer-admission-check` and `kueue.x-k8s.io/capacity-buffer-podset`. An existing object with the same name that the Workload does not own is a `foreignObjectError`: the check stays `Pending` and Kueue records a `FailedCreate` event.
 5. When each buffer has condition `Provisioning=True` with reason `FitsExistingCapacity`, set the check to `Ready`. The check also gets `podSetUpdates` that add the annotation `kueue.x-k8s.io/capacity-buffer-gated: "true"` to each selected PodSet.
@@ -308,6 +312,8 @@ The PodTemplate comparison, the shared PodTemplate fixes and the buffer names ar
 [^pr-19557]: [PR #19557](https://github.com/kubernetes-sigs/kueue/pull/19557)
 [^pr-19909]: [PR #19909](https://github.com/kubernetes-sigs/kueue/pull/19909)
 [^pr-20829]: [PR #20829](https://github.com/kubernetes-sigs/kueue/pull/20829)
-[^pkg-util-admissioncheck-admissioncheck.go-354e]: [`pkg/util/admissioncheck/admissioncheck.go` (`PodUsesResources`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/util/admissioncheck/admissioncheck.go#L242-L270)
+[^pkg-util-admissioncheck-admissioncheck.go-4813]: [`pkg/util/admissioncheck/admissioncheck.go` (`PodUsesResources`)](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/util/admissioncheck/admissioncheck.go#L242-L270)
+[^pkg-workload-evict.go-4813]: [`pkg/workload/evict.go` (`prepareForEviction`, `ResetChecksOnEviction`)](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/workload/evict.go#L252-L288)
+[^pkg-controller-core-workload_controller.go-backoff-4813]: [`pkg/controller/core/workload_controller.go` (`reconcileBackoff`)](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/controller/core/workload_controller.go#L1041-L1049)
 [^pkg-controller-admissionchecks-capacitybuffer-controller.go-reconcile-354e]: [`pkg/controller/admissionchecks/capacitybuffer/controller.go` (`Reconcile`, `syncPendingCheck`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/admissionchecks/capacitybuffer/controller.go#L133-L315)
 [^pkg-cache-scheduler-clusterqueue.go-delayflavors-354e]: [`pkg/cache/scheduler/clusterqueue.go` (`capacityBufferAdmissionChecks`, `flavorsWithProvReqAdmissionCheck`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/cache/scheduler/clusterqueue.go)

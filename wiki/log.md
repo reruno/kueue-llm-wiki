@@ -2,6 +2,14 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2026-12-25
+
+### Audit of admission-check.md against kueue@48134195f: 64 claims checked, 1 fixed.
+
+- [admission-check](admission-check.md): `Retry`: the eviction write sets all checks to `Pending` (`ResetChecksOnEviction`). The quota release comes after it, not before it. `reconcileBackoff` resets a `Retry` again if a check sets it after the eviction. This fixes the errata report `2026-12-25-admission-check-retry-reset-order`.
+- [admission-check](admission-check.md): PR #20829 is merged. The page already gave its behaviour (`PodUsesResources` matches non-zero `ResourceUsage`). The citation now points to the code at kueue@48134195f.
+- [admission-check](admission-check.md): Set `x-code-commit`.
+
 ## 2026-12-24
 
 ### Audit of testing.md against kueue@e79c27d20: 85 claims checked, 5 fixed.
