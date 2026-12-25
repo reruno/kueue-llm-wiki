@@ -4,6 +4,10 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-25
 
+### Audit of deployment.md against kueue@48134195f: 62 claims checked, 1 fixed.
+
+- [deployment](deployment.md): PR #19898 is merged. The `integrationWebhooks.objectSelector` row now cites PR #19898 for main and the chart template at kueue@48134195f. PR #21301 is the release-0.21 backport. The intro no longer says that all links are at `0d9e89905`. Set `x-code-commit`.
+
 ### Audit of unadmitted-workloads-observability.md against kueue@48134195f: 34 claims checked, 1 fixed.
 
 - [unadmitted-workloads-observability](unadmitted-workloads-observability.md): "The hybrid `NoReservationUnsatisfiedChecks` is not used" is true only when the gate is on. When the gate is off, `SyncAdmittedCondition` still sets `NoReservationUnsatisfiedChecks` and `UnsatisfiedChecks`.

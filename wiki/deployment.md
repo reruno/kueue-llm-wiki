@@ -40,17 +40,21 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/templates/prometheus/monitor.yaml#L31-L40
   - id: charts-kueue-README.md-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/README.md#L328
+  - id: pr-19898
+    resource: https://github.com/kubernetes-sigs/kueue/pull/19898
+  - id: charts-kueue-templates-webhook-manifests.yaml
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/charts/kueue/templates/webhook/manifests.yaml#L53-L56
   - id: pr-21301
     resource: https://github.com/kubernetes-sigs/kueue/pull/21301
   - id: pr-21488
     resource: https://github.com/kubernetes-sigs/kueue/pull/21488
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-25T09:45:02Z" }
+x-code-commit: "48134195f871750f3274c47794605e682c3b5000"
 ---
 
 # Deployment
 
-Kueue has two install paths: kustomize manifests under `config/` and the Helm chart under `charts/kueue`. Both come from the same generated files, so they install the same objects. This page describes the layout and the options of each path. All references are at commit `0d9e89905`.
+Kueue has two install paths: kustomize manifests under `config/` and the Helm chart under `charts/kueue`. Both come from the same generated files, so they install the same objects. This page describes the layout and the options of each path. Most code links are at commit `0d9e89905`. An audit checked them against commit `48134195f`.
 
 ## Where the manifests come from
 
@@ -123,7 +127,7 @@ The chart is `charts/kueue`. `Chart.yaml` has the chart version (`APP_VERSION`) 
 | `networkPolicy.enabled`, `networkPolicy.extraIngress` | `false`, `[]` | Install the ingress NetworkPolicies. They are skipped for the manager when `hostNetwork` is on. |
 | `webhookService.ipDualStack.enabled` | `false` | Dual-stack webhook Service. |
 | `mutatingWebhook.reinvocationPolicy` | `Never` | The reinvocation policy of the mutating webhooks. |
-| `integrationWebhooks.objectSelector` | `{}` | An `objectSelector` for the mutating and validating webhooks of the job integrations. It does not apply to the webhooks of the Kueue API group or to the Pod webhooks. Empty means no selector. Use it so that objects that Kueue does not manage do not depend on the Kueue webhook server.[^charts-kueue-README.md-354e] Added by [PR #19898](https://github.com/kubernetes-sigs/kueue/pull/19898).[^pr-21301] |
+| `integrationWebhooks.objectSelector` | `{}` | An `objectSelector` for the mutating and validating webhooks of the job integrations. It does not apply to the webhooks of the Kueue API group or to the Pod webhooks. Empty means no selector. Use it so that objects that Kueue does not manage do not depend on the Kueue webhook server.[^charts-kueue-README.md-354e] The chart templates add the selector to each integration webhook.[^charts-kueue-templates-webhook-manifests.yaml] Added on main by PR #19898.[^pr-19898] PR #21301 backported it to the release-0.21 chart.[^pr-21301] |
 
 Sources: `charts/kueue/values.yaml`[^charts-kueue-values.yaml]. `charts/kueue/README.md` lists every value; `make generate-helm-docs` generates it.
 
@@ -175,6 +179,8 @@ The visibility API is an aggregated API server inside the manager. It starts whe
 [^issue-21339]: [issue #21339](https://github.com/kubernetes-sigs/kueue/issues/21339)
 [^charts-kueue-templates-prometheus-monitor.yaml-354e]: [`charts/kueue/templates/prometheus/monitor.yaml` L31-L40](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/templates/prometheus/monitor.yaml#L31-L40)
 [^charts-kueue-README.md-354e]: [`charts/kueue/README.md` L328](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/charts/kueue/README.md#L328)
+[^charts-kueue-templates-webhook-manifests.yaml]: [`charts/kueue/templates/webhook/manifests.yaml` L53-L56](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/charts/kueue/templates/webhook/manifests.yaml#L53-L56)
+[^pr-19898]: [PR #19898](https://github.com/kubernetes-sigs/kueue/pull/19898)
 [^pr-21301]: [PR #21301](https://github.com/kubernetes-sigs/kueue/pull/21301) (release-0.21 cherry-pick of PR #19898, with the release note)
 [^config-alpha-enabled-manager_config_patch.yaml]: [`config/alpha-enabled/manager_config_patch.yaml`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/config/alpha-enabled/manager_config_patch.yaml)
 [^Makefile-artifacts]: [`Makefile` L416-L430](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/Makefile#L416-L430)
