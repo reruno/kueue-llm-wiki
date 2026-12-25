@@ -4,6 +4,13 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-25
 
+### Audit of integration-leaderworkerset.md against kueue@48134195f: 58 claims checked, 4 fixed.
+
+- [integration-leaderworkerset](integration-leaderworkerset.md): Issue #10178 is closed as "not planned" (2026-12-16). On main, the webhook still rejects a `nodeSelector` change on a managed LWS, because `nodeSelector` is part of `SpecShape`.
+- [integration-leaderworkerset](integration-leaderworkerset.md): The queue-name quota-reservation fix (#17307, #17310) shipped in v0.20.3 and v0.19.10. The text said that no release had it.
+- [integration-leaderworkerset](integration-leaderworkerset.md): The shared remote LWS fix (#17644, #17647) shipped in v0.20.4 and v0.19.11. The text said that v0.20.3 and v0.19.10 did not have it, with no later release.
+- [integration-leaderworkerset](integration-leaderworkerset.md): Code links moved to kueue@48134195f. The `setDefault` (L642), `syncTolerations` (L539) and `go.mod` (L50) anchors changed. Set `x-code-commit`.
+
 ### Audit of feature-gates.md against kueue@48134195f: 40 claims checked, 2 fixed.
 
 - [feature-gates](feature-gates.md): `ElasticJobsViaWorkloadSlicesWithPartialReplicaScaleUp`: the RayCluster worker `minCount` does not need `minReplicas`. It is the effective worker count. A `batch/v1` Job gets its Pod count, and a new slice copies the `minCount` of the latest active slice. This fixes the errata report `2026-12-24-feature-gates-partial-scale-up-mincount`.
