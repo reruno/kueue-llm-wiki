@@ -62,12 +62,14 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1205
   - id: pr-20416
     resource: https://github.com/kubernetes-sigs/kueue/pull/20416
-  - id: pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463
+  - id: pkg-scheduler-flavorassigner-assignment.go-L452
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/scheduler/flavorassigner/assignment.go#L452-L463
   - id: pr-12510
     resource: https://github.com/kubernetes-sigs/kueue/pull/12510
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pkg-workload-admissionchecks.go-L67
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/workload/admissionchecks.go#L67-L84
+generated: { by: kueue-llm-wiki/claude, at: "2026-12-25T09:43:25Z" }
+x-code-commit: "48134195f871750f3274c47794605e682c3b5000"
 ---
 
 # Unadmitted workloads observability (tiered QuotaReserved reasons)
@@ -89,13 +91,13 @@ Precedence, strongest first (KEP README, `workload_types.go`):
 2. **Nominated flavor**: `ExceedsMaxQuota`, `WaitingForQuota`, `TopologyPlacementFailed` (TAS only), `WaitingForPreemptedWorkloads`, and since v0.21.0 `UnrecordableResourceUsage` (pr-17195: a PodSet total that fits quota but cannot be stored in `resourceUsage`, see [scheduler-internals: Quota arithmetic and integer-overflow safety](scheduler-internals.md#quota-arithmetic-and-integer-overflow-safety)). With several PodSet groups the most severe reason among the evaluated groups wins. The flavor assigner's severity order, least to most severe: `SchedulingSimulationFailed` < `TopologyPlacementFailed` < `WaitingForQuota` < `ExceedsMaxQuota` < `UnrecordableResourceUsage` < `NoMatchingFlavor`[^pkg-scheduler-flavorassigner-flavorassigner.go].
 3. **`PendingEvaluation`**: active in the queue, not yet evaluated by the scheduler.
 
-`TopologyPlacementFailed` versus `WaitingForQuota` when there is no preemption target: since PR #20416, a TAS Workload whose quota fits, but whose topology placement fails, reports `TopologyPlacementFailed`. Before, it reported `WaitingForQuota`. `Assignment.BlockedPreemptionReason` still returns `WaitingForQuota` when the quota does not fit, also when earlier entries of the cycle or preemption victims hold that quota[^pr-20416][^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e]. See [topology-aware-scheduling](topology-aware-scheduling.md).
+`TopologyPlacementFailed` versus `WaitingForQuota` when there is no preemption target: since PR #20416, a TAS Workload whose quota fits, but whose topology placement fails, reports `TopologyPlacementFailed`. Before, it reported `WaitingForQuota`. `Assignment.BlockedPreemptionReason` still returns `WaitingForQuota` when the quota does not fit, also when earlier entries of the cycle or preemption victims hold that quota[^pr-20416][^pkg-scheduler-flavorassigner-assignment.go-L452]. See [topology-aware-scheduling](topology-aware-scheduling.md).
 
 The tier list above comes from the KEP. The workload controller code uses a different order: `Deactivated`, `OnHold`, the queue blockers (`Misconfigured` or `Suspended` for a missing or inactive LocalQueue or ClusterQueue), the namespace selector and admissibility checks (`Misconfigured`), `AdmissionGated`, the equivalence-hash bypass, and then the kept scheduler reasons. The controller does not set `NoMatchingFlavor`. The scheduler sets it[^pkg-controller-core-workload_controller.go-L2864].
 
 History: PR #12510 (v0.19, part of #10852) added this reason resolution to the workload controller. Its release note names `Misconfigured`, `Suspended` and `AdmissionGated` as examples. The PR also changed the controller so that it keeps a more specific quota reason from the scheduler and does not replace it with a generic `Pending` reason. It covers missing, inactive and on-hold queues, and gated admission[^pr-12510].
 
-`Admitted=False` uses `NoReservation`, `UnsatisfiedAdmissionChecks`, `PendingDelayedTopologyRequests`; the hybrid `NoReservationUnsatisfiedChecks` is deliberately not used. The API marks the legacy reasons `Pending` and `Waiting` as deprecated. It does not mark `Inadmissible` as deprecated, and the code still uses `Inadmissible` when the gate is off[^apis-kueue-v1beta2-workload_types.go-L1205]. With the gate off, `requeueAndUpdate` collapses every scheduler verdict to `Pending`.
+`Admitted=False` uses `NoReservation`, `UnsatisfiedAdmissionChecks`, `PendingDelayedTopologyRequests`; the hybrid `NoReservationUnsatisfiedChecks` is deliberately not used. This is true only when the gate is on. When the gate is off, the code still sets `NoReservationUnsatisfiedChecks` for a Workload without a reservation and with checks that are not ready. It also sets `UnsatisfiedChecks` instead of `UnsatisfiedAdmissionChecks`[^pkg-workload-admissionchecks.go-L67]. The API marks the legacy reasons `Pending` and `Waiting` as deprecated. It does not mark `Inadmissible` as deprecated, and the code still uses `Inadmissible` when the gate is off[^apis-kueue-v1beta2-workload_types.go-L1205]. With the gate off, `requeueAndUpdate` collapses every scheduler verdict to `Pending`.
 
 Controller behaviour (`resolveGranularUnadmittedQuotaReservedCondition`, `schedulerSetReasons`): the workload controller keeps scheduler-set reasons (`WaitingForQuota`, `NoMatchingFlavor`, `ExceedsMaxQuota`, `UnrecordableResourceUsage` (v0.21.0, pr-17195), `TopologyPlacementFailed`, `WaitingForPreemptedWorkloads`, `WaitingForPodsReady`, `PendingEvaluation`, `SchedulingSimulationFailed`, `PreemptionGated`) until the next scheduler cycle, but deliberately re-evaluates `Suspended` and `Misconfigured` so they can return to `PendingEvaluation` once the blockage is fixed. A Workload whose scheduling hash is in the no-fit set is given the recorded no-fit reason with message "Bypassed scheduling evaluation because an equivalent workload recently failed"; this can leave a stale reason until a cluster event clears the hashes ([scheduler-internals: Scheduling-equivalence hash: what it does and does not include](scheduler-internals.md#scheduling-equivalence-hash-what-it-does-and-does-not-include)).
 
@@ -172,4 +174,5 @@ issue-11843 asked for one; it was closed in favour of this feature's `kueue_unad
 [^pkg-controller-core-workload_controller.go-L1770]: [`pkg/controller/core/workload_controller.go#L1770`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/core/workload_controller.go#L1770)
 [^apis-kueue-v1beta2-workload_types.go-L1205]: [`apis/kueue/v1beta2/workload_types.go#L1205`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/apis/kueue/v1beta2/workload_types.go#L1205)
 [^pr-20416]: [PR #20416](https://github.com/kubernetes-sigs/kueue/pull/20416)
-[^pkg-scheduler-flavorassigner-assignment.go-blockedreason-354e]: [`pkg/scheduler/flavorassigner/assignment.go` (`BlockedPreemptionReason`)](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/scheduler/flavorassigner/assignment.go#L446-L463)
+[^pkg-scheduler-flavorassigner-assignment.go-L452]: [`pkg/scheduler/flavorassigner/assignment.go#L452` (`BlockedPreemptionReason`)](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/scheduler/flavorassigner/assignment.go#L452-L463)
+[^pkg-workload-admissionchecks.go-L67]: [`pkg/workload/admissionchecks.go#L67`](https://github.com/kubernetes-sigs/kueue/blob/48134195f871750f3274c47794605e682c3b5000/pkg/workload/admissionchecks.go#L67-L84)

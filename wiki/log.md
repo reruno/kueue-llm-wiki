@@ -4,6 +4,11 @@ Entries are grouped by date, with the newest date first.
 
 ## 2026-12-25
 
+### Audit of unadmitted-workloads-observability.md against kueue@48134195f: 34 claims checked, 1 fixed.
+
+- [unadmitted-workloads-observability](unadmitted-workloads-observability.md): "The hybrid `NoReservationUnsatisfiedChecks` is not used" is true only when the gate is on. When the gate is off, `SyncAdmittedCondition` still sets `NoReservationUnsatisfiedChecks` and `UnsatisfiedChecks`.
+- [unadmitted-workloads-observability](unadmitted-workloads-observability.md): PR #20416 is merged. The text about `TopologyPlacementFailed` was already correct. The `BlockedPreemptionReason` link moved to kueue@48134195f (L452). Set `x-code-commit`.
+
 ### Audit of integration-leaderworkerset.md against kueue@48134195f: 58 claims checked, 4 fixed.
 
 - [integration-leaderworkerset](integration-leaderworkerset.md): Issue #10178 is closed as "not planned" (2026-12-16). On main, the webhook still rejects a `nodeSelector` change on a managed LWS, because `nodeSelector` is part of `SpecShape`.
