@@ -7,9 +7,9 @@ state: open
 author: mimowo
 author_association: MEMBER
 created: 2024-09-18T14:05:22Z
-updated: 2026-09-29T07:34:24Z
+updated: 2026-12-28T07:51:38Z
 closed: null
-labels: ["kind/documentation"]
+labels: ["lifecycle/stale", "kind/documentation"]
 milestone: null
 assignees: ["MichalZylinski"]
 participants: ["dgrove-oss", "MichalZylinski", "mimowo", "tenzen-y"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 1
-comments: 21
+comments: 22
 ---
 
 # Issue #3087: 📖 Document productionization aspects of Kueue
@@ -146,3 +146,5 @@ cc @MichalZylinski
 /assign
 
 - 2026-09-29T07:34:24Z · @kubernetes-prow assigned @MichalZylinski
+- 2026-12-28T07:51:35Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/3087#issuecomment-8143401133)
+- 2026-12-28T07:51:38Z · @kubernetes-prow labels: added `lifecycle/stale`

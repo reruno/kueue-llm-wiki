@@ -17,7 +17,7 @@ mentioned: ["hdp617", "mbobrovskyi", "mimowo", "yashnib"]
 issue_type: null
 parent: null
 sub_issues: []
-closed_by: [21508]
+closed_by: []
 reactions: 1
 comments: 9
 ---

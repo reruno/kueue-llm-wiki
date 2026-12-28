@@ -7,19 +7,19 @@ state: open
 author: "SeungjinYang"
 author_association: NONE
 created: 2026-03-19T00:48:47Z
-updated: 2026-12-11T03:43:26Z
+updated: 2026-12-28T11:46:51Z
 closed: null
 labels: ["kind/feature"]
 milestone: null
-assignees: []
-participants: ["amy", "apullo777", "Huang-Wei", "islewis", "mimowo", "SeungjinYang"]
+assignees: ["TheWor1d877"]
+participants: ["amy", "apullo777", "Huang-Wei", "islewis", "mimowo", "SeungjinYang", "TheWor1d877"]
 mentioned: ["amy", "huang-wei", "islewis", "jzhaojieh", "mimowo", "seungjinyang", "tenzen-y"]
 issue_type: null
 parent: null
 sub_issues: []
 closed_by: []
 reactions: 3
-comments: 19
+comments: 21
 ---
 
 # Issue #9992: Allow TAS to ignore pods that have lower priority than workload trying to be scheduled
@@ -243,3 +243,34 @@ The priority-threshold approach discussed above would cover our low-priority ver
 /remove-lifecycle rotten
 
 - 2026-12-11T03:43:26Z · @kubernetes-prow labels: removed `lifecycle/rotten`
+
+### 2026-12-28T11:20:11Z · @TheWor1d877 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-8148536750)
+
+I'd like to pick this up. On main (b821d22a1), non-TAS Pod usage is aggregated per node without priority in `pkg/cache/scheduler/tas_non_tas_pod_cache.go` (`podUsageValue`, `nodeUsage`) and folded into the TAS snapshot at `pkg/cache/scheduler/tas_flavor.go:203` (`addNonTASUsage`). A snapshot is built per ResourceFlavor and shared across ClusterQueues and Workloads, so a comparison against the incoming Pod's priority needs the priority kept in that cache/snapshot, while a global cutoff can be applied at snapshot-build time.
+
+Before I write the patch, which configuration form do you prefer?
+
+1. A feature gate enabling priority comparison against the Pod being scheduled: ignore non-TAS Pods whose priority is lower than that Pod's priority (no threshold value; also covers non-negative priorities).
+2. A configurable global threshold in the Configuration API, filtering non-TAS Pods below the threshold at snapshot-build time. Simpler, but one value for the whole cluster.
+3. The narrower `TASIgnoreNonTASPodsWithNegativePriority`-style gate (only ignores negative-priority non-TAS Pods).
+
+Would you also want a short KEP first, or is an implementation PR behind a feature gate fine? Happy to go whichever direction the maintainers prefer.
+
+AI disclosure: drafted with an AI assistant, reviewed by me.
+
+/assign
+
+- 2026-12-28T11:20:13Z · @kubernetes-prow assigned @TheWor1d877
+
+### 2026-12-28T11:46:51Z · @TheWor1d877 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-8149188788)
+
+@mimowo @Huang-Wei could you take a look at my earlier comment and let me know which configuration form you prefer?
+
+Quick recap of the options:
+1. A feature gate that compares non-TAS Pod priority against the Pod being scheduled and ignores non-TAS Pods with lower priority (no threshold value).
+2. A global threshold in the Configuration API, applied when building the TAS snapshot. Simpler, but one value for the whole cluster.
+3. A narrow gate that only ignores negative-priority non-TAS Pods.
+
+Also, would you like a short KEP first, or is an implementation PR behind a feature gate fine?
+
+AI disclosure: drafted with an AI assistant, reviewed by me.
