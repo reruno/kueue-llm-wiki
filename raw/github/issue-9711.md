@@ -3,12 +3,13 @@ kind: issue
 number: 9711
 title: "Support TAS defragmentation triggered by JobSet restart"
 url: "https://github.com/kubernetes-sigs/kueue/issues/9711"
-state: open
+state: closed
+state_reason: not_planned
 author: mimowo
 author_association: MEMBER
 created: 2026-03-06T12:10:09Z
-updated: 2026-11-29T07:15:09Z
-closed: null
+updated: 2026-12-29T07:52:42Z
+closed: 2026-12-29T07:52:41Z
 labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: []
@@ -19,7 +20,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 1
-comments: 7
+comments: 9
 ---
 
 # Issue #9711: Support TAS defragmentation triggered by JobSet restart
@@ -84,3 +85,6 @@ So, eventually, I would expect this feature to evict->reschedule jobsets based o
 
 - 2026-11-29T07:15:06Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-7252356459)
 - 2026-11-29T07:15:08Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`
+- 2026-12-29T07:52:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues and PRs. This bot triages issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of… · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-8178623067)
+- 2026-12-29T07:52:41Z · @kubernetes-prow closed this (not_planned)
+- 2026-12-29T07:52:42Z · @kubernetes-prow (bot): @k8s-triage-robot: Closing this issue, marking it as "Not Planned". · [link](https://github.com/kubernetes-sigs/kueue/issues/9711#issuecomment-8178625511)

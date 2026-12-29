@@ -7,9 +7,9 @@ state: open
 author: mimowo
 author_association: MEMBER
 created: 2025-09-29T07:47:47Z
-updated: 2026-09-29T12:35:54Z
+updated: 2026-12-28T12:51:38Z
 closed: null
-labels: ["kind/feature"]
+labels: ["kind/feature", "lifecycle/stale"]
 milestone: null
 assignees: []
 participants: ["mbobrovskyi", "mimowo", "mszadkow", "mwysokin", "tenzen-y"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 15
+comments: 16
 ---
 
 # Issue #7035: Graduate WorkloadRequestUseMergePatch to Beta
@@ -178,3 +178,5 @@ let's keep the idea open for a while longer. I haven't thought about this recent
 - 2026-09-29T12:35:54Z · @kubernetes-prow unassigned @mszadkow
 - 2026-11-05T08:14:49Z · @thc1006 referenced in PR [#18338](https://github.com/kubernetes-sigs/kueue/pull/18338)
 - 2026-12-23T13:16:25Z · @pajakd referenced in PR [#21408](https://github.com/kubernetes-sigs/kueue/pull/21408)
+- 2026-12-28T12:51:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/7035#issuecomment-8150824644)
+- 2026-12-28T12:51:38Z · @kubernetes-prow labels: added `lifecycle/stale`
