@@ -448,3 +448,4 @@ Let me close to emphasize the implementaiton work is done. We can continue the d
 - 2026-01-23T07:16:23Z · @k8s-ci-robot (bot): @mimowo: Closing this issue. · [link](https://github.com/kubernetes-sigs/kueue/issues/8018#issuecomment-3788719683)
 - 2026-01-27T14:28:25Z · @tenzen-y referenced in PR [#8821](https://github.com/kubernetes-sigs/kueue/pull/8821)
 - 2026-08-07T11:32:30Z · @mimowo referenced in issue [#13957](https://github.com/kubernetes-sigs/kueue/issues/13957)
+- 2026-12-29T12:41:43Z · @hahahaheihei referenced in issue [#21723](https://github.com/kubernetes-sigs/kueue/issues/21723)
