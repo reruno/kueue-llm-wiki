@@ -7,9 +7,9 @@ state: open
 author: "kannon92"
 author_association: MEMBER
 created: 2025-05-15T14:46:08Z
-updated: 2026-11-30T14:26:10Z
+updated: 2026-12-30T15:02:39Z
 closed: null
-labels: ["kind/feature", "lifecycle/stale"]
+labels: ["kind/feature", "lifecycle/rotten"]
 milestone: null
 assignees: []
 participants: ["gshaibi", "iholder101", "kannon92", "mimowo", "mwysokin", "natasha41575", "tallclair", "tenzen-y"]
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 0
-comments: 31
+comments: 32
 ---
 
 # Issue #5257: [Discussion]: In Place Pod Resizing and Kueue
@@ -226,3 +226,5 @@ Would that fit your need for admit-if-fits on resizes? Would Kueue plan to lever
 
 - 2026-11-30T14:26:07Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d of ina… · [link](https://github.com/kubernetes-sigs/kueue/issues/5257#issuecomment-7281367793)
 - 2026-11-30T14:26:10Z · @kubernetes-prow labels: added `lifecycle/stale`
+- 2026-12-30T15:02:36Z · @k8s-triage-robot (bot): The Kubernetes project currently lacks enough active contributors to adequately respond to all issues. This bot triages un-triaged issues according to the following rules: - After 90d of inactivity, `lifecycle/stale` is applied - After 30d… · [link](https://github.com/kubernetes-sigs/kueue/issues/5257#issuecomment-8224994900)
+- 2026-12-30T15:02:38Z · @kubernetes-prow labels: added `lifecycle/rotten`; removed `lifecycle/stale`

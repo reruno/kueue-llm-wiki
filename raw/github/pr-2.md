@@ -155,3 +155,5 @@ See [bit.ly/kueue-controller-design](https://bit.ly/kueue-controller-design) for
 - 2026-07-24T16:57:00Z · @varunsyal referenced in issue [#13320](https://github.com/kubernetes-sigs/kueue/issues/13320)
 - 2026-08-07T12:34:48Z · @Nilsachy referenced in PR [#13797](https://github.com/kubernetes-sigs/kueue/pull/13797)
 - 2026-09-22T08:26:15Z · @hahahaheihei referenced in PR [#14610](https://github.com/kubernetes-sigs/kueue/pull/14610)
+- 2026-12-31T05:24:57Z · @mihirlele referenced in issue [#21746](https://github.com/kubernetes-sigs/kueue/issues/21746)
+- 2026-12-31T05:29:08Z · @mihirlele referenced in PR [#21747](https://github.com/kubernetes-sigs/kueue/pull/21747)
