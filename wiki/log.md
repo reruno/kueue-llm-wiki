@@ -2,6 +2,24 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2027-01-01
+
+### Audit of workload.md against kueue@7baadf04d: 140 claims checked, 13 fixed.
+
+- [workload](workload.md): The quota release does not clear `status.reclaimablePods`. A later reconcile writes the current counts. This fixes the errata report `2026-12-26-workload-reclaimable-pods-survive-release`.
+- [workload](workload.md): `SetQuotaReservation` now clears `status.resourceRequests` (PR #21458). The limitation of issue #21431 is now history.
+- [workload](workload.md): `status.admission` fields can change in two cases: the TAS fields, and the partial-preemption fields.
+- [workload](workload.md): `podSets` with a quota reservation: added the `minCount` exception. The webhook does not check that a Workload is elastic when `count` goes down.
+- [workload](workload.md): The scheduler checks `preemptionGates` only with `MultiKueueOrchestratedPreemption` or `ConcurrentAdmission`.
+- [workload](workload.md): `UnrecordableResourceUsage` also shipped in v0.20.4 and v0.19.11. With `UnadmittedWorkloadsObservability` off, the reason is `Pending`.
+- [workload](workload.md): The `PreemptionGated` reason on `QuotaReserved` also needs `UnadmittedWorkloadsObservability`.
+- [workload](workload.md): Priority is not derived only once. The job reconciler resolves the class again when the label changes.
+- [workload](workload.md): The `requeuingStrategy` backoff applies to `PodsReadyTimeout`, not to preemption.
+- [workload](workload.md): Kueue ignores an invalid `wait-for-pods-ready` annotation and records a Warning event (PR #19938).
+- [workload](workload.md): `FlavorScanState` stays across Workload updates only with `FlavorFungibilityPreserveScanProgress`.
+- [workload](workload.md): `GenerateWorkloadNamePrefix` was removed (PR #21587). Names with an extra part have a 10-character hash (PR #21176).
+- [workload](workload.md): The quota release of ownerless Workloads also shipped in v0.20.8 and v0.19.15. Set `x-code-commit`.
+
 ## 2026-12-25
 
 ### Audit of deployment.md against kueue@48134195f: 62 claims checked, 1 fixed.
