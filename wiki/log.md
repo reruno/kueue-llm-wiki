@@ -4,6 +4,20 @@ Entries are grouped by date, with the newest date first.
 
 ## 2027-01-01
 
+### Audit of pod-group.md against kueue@7baadf04d: about 120 claims checked, 11 fixed.
+
+- [pod-group](pod-group.md): PR #14728 was closed without a merge. PR #21594 replaces it. The known limitation of issue #14533 stays.
+- [pod-group](pod-group.md): With `FinalizeTerminatingPodGroups`, the representative Pod is the first Pod that is not terminating, not the first item of the list.
+- [pod-group](pod-group.md): `sortInactivePods` puts older Pods before newer Pods. The code comment says the opposite.
+- [pod-group](pod-group.md): Any Workload with the group name blocks the finalization of an all-terminating group. `PodIntegrationValidateGroupOwner` has no effect on this.
+- [pod-group](pod-group.md): The role-request check uses the `overhead` of the PodSet template before the RuntimeClass overhead (PR #17588).
+- [pod-group](pod-group.md): `DeleteRemoteObject` deletes the remote Pod of each local Pod of the group. It does not list the remote Pods.
+- [pod-group](pod-group.md): DisaggregatedSet also sets the group metadata and creates a prebuilt group Workload. A user can also set `role-hash`.
+- [pod-group](pod-group.md): `FinalizeTerminatingPodGroups` is Alpha and off on release-0.18 too (PR #15666).
+- [pod-group](pod-group.md): The mixed-group fix (#17501, #17505) shipped in v0.20.3 and v0.19.10.
+- [pod-group](pod-group.md): `DeclareWorkloadFailureOnUnretriablePodGroups` shipped in v0.20.5 and v0.19.12, off by default.
+- [pod-group](pod-group.md): Corrected the text of the link to the role-hash forgery section. Set `x-code-commit`.
+
 ### Audit of workload.md against kueue@7baadf04d: 140 claims checked, 13 fixed.
 
 - [workload](workload.md): The quota release does not clear `status.reclaimablePods`. A later reconcile writes the current counts. This fixes the errata report `2026-12-26-workload-reclaimable-pods-survive-release`.

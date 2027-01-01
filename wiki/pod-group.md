@@ -88,10 +88,32 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L337
   - id: issue-14533
     resource: https://github.com/kubernetes-sigs/kueue/issues/14533
-  - id: pkg-controller-jobs-pod-pod_controller.go-load-354e
-    resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L874-L877
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pkg-controller-jobs-pod-pod_controller.go-load-7baa
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_controller.go#L874-L905
+  - id: pkg-controller-jobs-pod-pod_controller.go-sort-7baa
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_controller.go#L1299
+  - id: pkg-controller-jobs-pod-pod_controller.go-verify-7baa
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_controller.go#L1051
+  - id: pkg-controller-jobs-pod-pod_multikueue_adapter.go-7baa
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L65
+  - id: pkg-controller-jobs-disaggregatedset-disaggregatedset_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go#L127
+  - id: CHANGELOG-CHANGELOG-0.19.md-7baa
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.19.md
+  - id: CHANGELOG-CHANGELOG-0.20.md-7baa
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.20.md
+  - id: pr-15666
+    resource: https://github.com/kubernetes-sigs/kueue/pull/15666
+  - id: pr-17588
+    resource: https://github.com/kubernetes-sigs/kueue/pull/17588
+  - id: pr-18281
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18281
+  - id: pr-18282
+    resource: https://github.com/kubernetes-sigs/kueue/pull/18282
+  - id: pr-21594
+    resource: https://github.com/kubernetes-sigs/kueue/pull/21594
+generated: { by: kueue-llm-wiki/claude, at: "2027-01-01T09:37:45Z" }
+x-code-commit: "7baadf04d934f0f6dc6862cbd63ba953c5fb85da"
 ---
 
 # Pod groups
@@ -133,15 +155,15 @@ The constants are in `pkg/controller/jobs/pod/constants`[^pkg-controller-jobs-po
 
 | Key | Kind | Set by | Meaning |
 | :--- | :--- | :--- | :--- |
-| `kueue.x-k8s.io/pod-group-name` | label, or annotation | user, StatefulSet, LWS | The group identity and the Workload name. With `WorkloadIdentifierAnnotations` (Beta, on), Kueue reads the annotation first and then the label ([`GetPodGroupName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/pod/pod.go#L219)). The value must be a valid object name. It is immutable after it is set. |
-| `kueue.x-k8s.io/pod-group-total-count` | annotation | user, StatefulSet, LWS | The number of Pods in the group. It is necessary when the group name is set. It must be 1 or more. With `PodGroupValidateTotalCountAnnotation` (Beta, on), it must be at most 2147483647. All Pods that are not `Failed` must have the same value. |
-| `kueue.x-k8s.io/role-hash` | annotation | webhook, StatefulSet, LWS | The name of the PodSet that the Pod belongs to. If the annotation is missing, the webhook writes a hash of the Pod scheduling shape. |
+| `kueue.x-k8s.io/pod-group-name` | label, or annotation | user, StatefulSet, LWS, DisaggregatedSet | The group identity and the Workload name. With `WorkloadIdentifierAnnotations` (Beta, on), Kueue reads the annotation first and then the label ([`GetPodGroupName`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/pod/pod.go#L219)). The value must be a valid object name. It is immutable after it is set. |
+| `kueue.x-k8s.io/pod-group-total-count` | annotation | user, StatefulSet, LWS, DisaggregatedSet | The number of Pods in the group. It is necessary when the group name is set. It must be 1 or more. With `PodGroupValidateTotalCountAnnotation` (Beta, on), it must be at most 2147483647. All Pods that are not `Failed` must have the same value. |
+| `kueue.x-k8s.io/role-hash` | annotation | user, webhook, StatefulSet, LWS, DisaggregatedSet | The name of the PodSet that the Pod belongs to. If the annotation is missing, the webhook writes a hash of the Pod scheduling shape. |
 | `kueue.x-k8s.io/pod-group-fast-admission: "true"` | annotation | user, StatefulSet | Kueue builds the Workload before all Pods exist. |
-| `kueue.x-k8s.io/pod-group-serving: "true"` | annotation | user, StatefulSet, LWS | A serving group. It never finishes and has no reclaimable Pods. Kueue does not move it to a new queue. Kueue removes the finalizers of terminated Pods on eviction. |
+| `kueue.x-k8s.io/pod-group-serving: "true"` | annotation | user, StatefulSet, LWS, DisaggregatedSet[^pkg-controller-jobs-disaggregatedset-disaggregatedset_webhook.go] | A serving group. It never finishes and has no reclaimable Pods. Kueue does not move it to a new queue. Kueue removes the finalizers of terminated Pods on eviction. |
 | `kueue.x-k8s.io/retriable-in-group: "false"` | annotation | user | The group finishes when no Pod is active. The webhook rejects a change from `"false"` back to retriable. |
 | `kueue.x-k8s.io/pod-group-max-not-ready-count` | annotation | user | With `WaitForPodsReadyMaxNotReady` (Alpha, off), the group is `PodsReady` with this number of not-ready Pods. The lowest value in the group wins. A missing or bad value counts as 0. |
 | `kueue.x-k8s.io/pod-group-pod-index-label` | annotation | user, StatefulSet | For TAS: the name of the label that holds the Pod index. The webhook copies the index to the `kueue.x-k8s.io/pod-group-pod-index` label. |
-| `kueue.x-k8s.io/prebuilt-workload-name` | label, or annotation | user, StatefulSet, LWS | If it is set, it must be equal to the group name. |
+| `kueue.x-k8s.io/prebuilt-workload-name` | label, or annotation | user, StatefulSet, LWS, DisaggregatedSet | If it is set, it must be equal to the group name. |
 | `kueue.x-k8s.io/pod-suspending-parent` | annotation | StatefulSet, LWS, Deployment, DisaggregatedSet webhooks | The parent manages the Pod. The Pod webhook gates the Pod but does not add the Kueue finalizer. |
 | `kueue.x-k8s.io/is-group-workload: "true"` | Workload annotation | `NewGroupWorkload` | Marks a Workload that the pod group framework made. |
 
@@ -191,7 +213,7 @@ flowchart TD
 
 **Fast admission.** `constructGroupPodSetsFast` takes the first runnable Pod and makes one PodSet with `count` equal to the total count. So a fast-admission group has one role[^pkg-controller-jobs-pod-pod_controller.go].
 
-**Prebuilt Workloads.** The StatefulSet and LWS reconcilers create the group Workload themselves, with an owner reference to the parent. They set the prebuilt Workload name on the Pods. The generic reconciler then calls `EnsureWorkloadOwnedByAllMembers`, which adds each Pod as an owner[^pkg-controller-jobs-statefulset-statefulset_reconciler.go][^pkg-controller-jobframework-reconciler.go].
+**Prebuilt Workloads.** The StatefulSet, LWS and DisaggregatedSet reconcilers create the group Workload themselves, with an owner reference to the parent. They set the prebuilt Workload name on the Pods. The generic reconciler then calls `EnsureWorkloadOwnedByAllMembers`, which adds each Pod as an owner[^pkg-controller-jobs-statefulset-statefulset_reconciler.go][^pkg-controller-jobframework-reconciler.go].
 
 ## Adoption of an existing Workload
 
@@ -207,7 +229,7 @@ flowchart TD
 
 ## Failed Pods and replacement Pods
 
-A `Failed` Pod is inactive. It keeps its finalizer until a replacement exists for its role. For each role, Kueue finalizes `min(inactive, inactive + active - count)` inactive Pods. `sortInactivePods` puts Pods with a finalizer first, then Pods that stopped later, then newer Pods. Kueue finalizes the Pods at the end of that order[^pkg-controller-jobs-pod-pod_controller.go].
+A `Failed` Pod is inactive. It keeps its finalizer until a replacement exists for its role. For each role, Kueue finalizes `min(inactive, inactive + active - count)` inactive Pods. `sortInactivePods` puts Pods with a finalizer first, then Pods that stopped later, then older Pods. Kueue finalizes the Pods at the end of that order. The code comment says that newer Pods are first, but the comparison puts older Pods first[^pkg-controller-jobs-pod-pod_controller.go-sort-7baa].
 
 `absentPods` is `count - active` for each role. With fast admission, it is 1 for a role that has no active Pod. While `absentPods > 0`, `waitingForReplacementPodsCondition` sets `WaitingForReplacementPods=True` on the Workload. The reason is `PodsFailed`, or the eviction reason if the Workload is evicted. When no Pod is absent, the condition is `False` with reason `PodsReady` ([pod_controller.go:1889](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L1889)).
 
@@ -265,7 +287,7 @@ These paths remove the `kueue.x-k8s.io/managed` finalizer from group Pods:
 ## Special cases
 
 - **TAS.** `constructPodSet` adds a topology request with the Pod index label `kueue.x-k8s.io/pod-group-pod-index` ([pod_controller.go:967](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/pod/pod_controller.go#L967)). With `TASRejectInvalidPodIndexLabel` (Beta, on) and `TopologyAwareScheduling` on, the webhook rejects, on create, a Pod whose index label does not hold a valid index below the total count[^pkg-controller-jobs-pod-pod_webhook.go-0d9e].
-- **MultiKueue.** `syncPodGroup` creates each remote Pod of the group. `DeleteRemoteObject` deletes all remote Pods of the group. Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), `ResetLocalStatus` lists all local Pods of the group (`listLocalPods`) and resets each one with `resetPodStatus`. It joins the errors of the Pods. The rules for one Pod are the same as for a single Pod (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Before the fix, the gated manager Pods kept the copied phase `Running` after an eviction on the worker. `PodActivity` counted them as active, so the evicted Workload kept its quota and was not requeued[^issue-17485]. Backports: PR #21038 (release-0.21) and PR #21039 (release-0.20)[^pr-21038][^pr-21039].
+- **MultiKueue.** `syncPodGroup` creates each remote Pod of the group. `DeleteRemoteObject` lists the local Pods of the group and deletes the remote Pod with the same name for each one[^pkg-controller-jobs-pod-pod_multikueue_adapter.go-7baa]. Since [PR #17743](https://github.com/kubernetes-sigs/kueue/pull/17743) (fixes [issue #17485](https://github.com/kubernetes-sigs/kueue/issues/17485)), `ResetLocalStatus` lists all local Pods of the group (`listLocalPods`) and resets each one with `resetPodStatus`. It joins the errors of the Pods. The rules for one Pod are the same as for a single Pod (see [integration-plain-pod: MultiKueue](integration-plain-pod.md#multikueue))[^pr-17743][^pkg-controller-jobs-pod-pod_multikueue_adapter.go-a3b8]. Before the fix, the gated manager Pods kept the copied phase `Running` after an eviction on the worker. `PodActivity` counted them as active, so the evicted Workload kept its quota and was not requeued[^issue-17485]. Backports: PR #21038 (release-0.21) and PR #21039 (release-0.20)[^pr-21038][^pr-21039].
 - **Elastic jobs.** The Pod integration does not use WorkloadSlices.
 - **Queue change.** A serving group keeps its queue (`CustomQueueNameChange` and `PrepareQueueNameChange` do nothing).
 
@@ -325,7 +347,7 @@ The fix landed twice on `main`. Knowing why the first attempt was reverted expla
 2. **[PR #13945](https://github.com/kubernetes-sigs/kueue/pull/13945)** reverted it two days later. The **finalization** path still resolved by name alone: `(*Pod).ListChildWorkloads` → `JobReconciler.getWorkloads` → `finalizeWorkloads` → `workload.FinalizeOrphanedWorkload`. That path could still strip the finalizer from a victim Workload and finish it. The release-0.18 cherry-pick (#13882) was closed. The gate had never been released, so removing it withdrew nothing[^pr-13945].
 3. **[PR #13960](https://github.com/kubernetes-sigs/kueue/pull/13960)** re-landed a fix that covers both paths (described above). At the snapshot, `PodIntegrationValidateGroupOwner` is **Beta and on by default**, with its versioned spec at 0.18[^pkg-features-kube_features.go]. It shipped in **v0.20.0, v0.19.2 and v0.18.6**[^CHANGELOG-CHANGELOG-0.20.md][^CHANGELOG-CHANGELOG-0.19.md][^CHANGELOG-CHANGELOG-0.18.md].
 
-A second attack, forging the role hash, was split out of #13014 into #13382. See [integration-plain-pod: Role-hash forgery: requests are verified before ungating](#role-hash-forgery-requests-are-verified-before-ungating).
+A second attack, forging the role hash, was split out of #13014 into #13382. See [Role-hash forgery: requests are verified before ungating](#role-hash-forgery-requests-are-verified-before-ungating).
 
 ## Finalizer removal on eviction (serving pod groups)
 
@@ -357,7 +379,7 @@ A second attack, forging the role hash, was split out of #13014 into #13382. See
 
 **Design: check once, where quota starts being used.** The annotation is treated as a PodSet *name*, not a credential. The webhook does not rewrite it, and the Workload is built exactly as before. The check runs only in `Pod.Run()`, the single place where the `kueue.x-k8s.io/admission` gate is removed (through `prepare()`). Replacement Pods that join an admitted group also pass through `startJob` → `Run`, so they are checked too.
 
-- `validatePodsBeforeUngating` takes each **still-gated** Pod and looks up the PodSet its role hash names. It compares the Pod's requests with that PodSet's **effective** spec, the same view quota is charged against. The effective spec comes from `workload.ResolveAdjustmentInputs` + `workload.EffectivePodSpecs`, which apply LimitRange defaults, default requests from limits, and add RuntimeClass overhead. The comparison covers **requests only** (`resources.NewRequestsFromPodSpec`). Full template equivalence was rejected because drift in image, env or tolerations would block ungating without affecting quota.
+- `validatePodsBeforeUngating` takes each **still-gated** Pod and looks up the PodSet its role hash names. It compares the Pod's requests with that PodSet's **effective** spec. The effective spec comes from `workload.ResolveAdjustmentInputs` + `workload.EffectivePodSpecs`, which apply LimitRange defaults, default requests from limits, and add RuntimeClass overhead. There is one difference from the quota view. If the PodSet template has an `overhead`, the check uses that value and not a larger RuntimeClass overhead. If the template has no `overhead`, a RuntimeClass update can keep a valid Pod gated[^pr-17588][^pkg-controller-jobs-pod-pod_controller.go-verify-7baa]. The comparison covers **requests only** (`resources.NewRequestsFromPodSpec`). Full template equivalence was rejected because drift in image, env or tolerations would block ungating without affecting quota.
 - A Pod that exceeds its PodSet stays **gated** and gets a Warning event `PodExceedsRoleRequests` ("Pod %q requests more %s than podset %q reserves"). The rest of the group is ungated as usual. This is not an error: the Workload stays admitted and running peers are left alone, so a Pod that anyone can create in the namespace cannot fail someone else's group. The cost: the group cannot become `PodsReady` until the oversized Pod is replaced by one that fits. With [wait-for-pods-ready](wait-for-pods-ready.md), the Workload is evicted and requeued, up to the requeue limit.
 - A role hash that names no PodSet returns the permanent `podset.ErrInvalidPodsetInfo`. This check moved into the pre-pass; its behaviour did not change.
 - Adjustment inputs are resolved only when the gate is on **and** the group has a gated Pod.
@@ -371,13 +393,13 @@ Validation of owner-reference UIDs in `FindAncestorJobManagedByKueue`, raised in
 
 Production incident: a pod stuck `Terminating` (kubelet-stuck teardown) whose Workload the platform had deleted regained a Workload on the next controller restart. The rebuild used the admission-mutated spec (TAS `kubernetes.io/hostname` pin), was permanently `NoFit`, and as an inadmissible head consumed ~78% of scheduling cycles of its ClusterQueue for ~16 h.
 
-`Pod.Load` now treats a group whose **every member is terminating**, once **no (child) Workload remains**, like a terminating job: it returns `ShouldFinalize`, so the framework removes the pods' remaining Kueue finalizers instead of creating a Workload. Design points[^pr-15154]:
+`Pod.Load` now treats a group whose **every member is terminating**, once **no Workload with the group name remains**, like a terminating job: it returns `ShouldFinalize`, so the framework removes the pods' remaining Kueue finalizers instead of creating a Workload. Design points[^pr-15154]:
 
 - The gate keys on "no Workload remains", not on pod finalizers: finalizer removal tied to Workload deletion (`Stop` with `StopReasonWorkloadDeleted`) only runs while the Workload is observable mid-deletion.
-- While a child Workload exists nothing changes, so eviction/quota-release bookkeeping is still observed. With `PodIntegrationValidateGroupOwner`, a same-named foreign-owned Workload is not mistaken for "no Workload".
+- While a Workload with the group name exists nothing changes, so eviction/quota-release bookkeeping is still observed. `Load` reads the Workload by name only. A foreign Workload with that name also blocks the finalization, and `PodIntegrationValidateGroupOwner` does not change this[^pkg-controller-jobs-pod-pod_controller.go-load-7baa].
 - It runs before pod-set composition, so it also covers fast-admission groups; the `ErrWorkloadCompose` warning event is no longer emitted for all-terminating groups.
 - The removal of the reconcile-request key rewrite (`key.Name = p.pod.Name`) is an independent, ungated fix.
-- The finalization is behind the gate **`FinalizeTerminatingPodGroups`**: **Beta, on by default since v0.20.0** on `main` and release-0.20; on release-0.19 it is Alpha and off. With the gate off, `Load` returns the legacy result and a Workload is re-created[^pr-15628][^pr-17505][^pkg-features-kube_features.go] (backports [PR #15554](https://github.com/kubernetes-sigs/kueue/pull/15554), [PR #15555](https://github.com/kubernetes-sigs/kueue/pull/15555), [PR #15665](https://github.com/kubernetes-sigs/kueue/pull/15665), [PR #15666](https://github.com/kubernetes-sigs/kueue/pull/15666)). **Correction (2026-10-21)**: this page called the gate Alpha and off by default. That is true only for release-0.19. Open question: whether finalization should also require the `pod-group-total-count` to be met.
+- The finalization is behind the gate **`FinalizeTerminatingPodGroups`**: **Beta, on by default since v0.20.0** on `main` and release-0.20; on release-0.19 and release-0.18 it is Alpha and off[^pr-15666]. With the gate off, `Load` returns the legacy result and a Workload is re-created[^pr-15628][^pr-17505][^pkg-features-kube_features.go] (backports [PR #15554](https://github.com/kubernetes-sigs/kueue/pull/15554), [PR #15555](https://github.com/kubernetes-sigs/kueue/pull/15555), [PR #15665](https://github.com/kubernetes-sigs/kueue/pull/15665), [PR #15666](https://github.com/kubernetes-sigs/kueue/pull/15666)). **Correction (2026-10-21)**: this page called the gate Alpha and off by default. That is true only for release-0.19 and release-0.18. Open question: whether finalization should also require the `pod-group-total-count` to be met.
 
 ### Mixed groups: terminating Pods do not shape a new Workload
 
@@ -391,7 +413,7 @@ Production incident: a pod stuck `Terminating` (kubelet-stuck teardown) whose Wo
 - An all-terminating group whose old Workload is still being deleted is now finalized, as #15154 intended, instead of getting a new Workload.
 - **Not gated:** Kueue used to wait for excess Pods without a Kueue finalizer to disappear before ungating admitted replacements. It no longer waits. That wait could happen with the gate off too.
 
-Releases: `main` and release-0.20 ([PR #17501](https://github.com/kubernetes-sigs/kueue/pull/17501)) have it on by default. On release-0.19 ([PR #17505](https://github.com/kubernetes-sigs/kueue/pull/17505)) the gated part works only if you enable the Alpha gate. All three merged 2026-10-20, after v0.20.2 / v0.19.9, so the next patch releases are the first to include it[^pr-17501][^pr-17505].
+Releases: `main` and release-0.20 ([PR #17501](https://github.com/kubernetes-sigs/kueue/pull/17501)) have it on by default. On release-0.19 ([PR #17505](https://github.com/kubernetes-sigs/kueue/pull/17505)) the gated part works only if you enable the Alpha gate. All three merged 2026-10-20. The fix shipped in **v0.20.3** and **v0.19.10**[^CHANGELOG-CHANGELOG-0.20.md-7baa][^CHANGELOG-CHANGELOG-0.19.md-7baa]. The v0.19.10 release note says that the gate is Beta and on, but the release-0.19 PR says that it is Alpha and off[^pr-17501][^pr-17505].
 
 ## Empty PodGroups of StatefulSet / LeaderWorkerSet
 
@@ -416,11 +438,11 @@ StatefulSet and LeaderWorkerSet Pods are created without `kueue.x-k8s.io/pod-gro
 
 ## `DeclareWorkloadFailureOnUnretriablePodGroups` (pr-16156, pr-18195)
 
-A Pod group that ends because a Pod has `kueue.x-k8s.io/retriable-in-group: "false"` and no Pods are running used to be reported by `Pod.Finished()` as `success=true` even if Pods failed, so the Workload finished with reason `Succeeded` and a message like `Pods succeeded: 0/2.`. #16156 reports the group as successful only if all Pods succeeded; otherwise the Workload finishes with reason `Failed`. #18195 put the behaviour behind the `DeclareWorkloadFailureOnUnretriablePodGroups` feature gate, enabled by default on main, so it can be cherry-picked to released branches with the gate downgraded to Alpha (default off); the maintainers decided not to backport the ungated change because users read the Workload status as the job result[^pr-16156][^pr-18195][^issue-18154]. The gate default on released branches is taken from PR text and is unverified.
+A Pod group that ends because a Pod has `kueue.x-k8s.io/retriable-in-group: "false"` and no Pods are running used to be reported by `Pod.Finished()` as `success=true` even if Pods failed, so the Workload finished with reason `Succeeded` and a message like `Pods succeeded: 0/2.`. #16156 reports the group as successful only if all Pods succeeded; otherwise the Workload finishes with reason `Failed`. #18195 put the behaviour behind the `DeclareWorkloadFailureOnUnretriablePodGroups` feature gate, enabled by default on main, so that released branches can have it with the gate off; the maintainers decided not to backport the ungated change[^pr-16156][^pr-18195][^issue-18154]. The backports shipped in **v0.20.5** (#18282) and **v0.19.12** (#18281), with the gate off by default[^pr-18282][^pr-18281][^CHANGELOG-CHANGELOG-0.20.md-7baa][^CHANGELOG-CHANGELOG-0.19.md-7baa].
 
 ## Known limitation: the job identity of a group is one member Pod (issue-14533)
 
-For a group reconcile request, `(*Pod).Load` lists the Pods of the group through the group-name index and uses the first item of the list as `p.pod`. The list is not sorted.[^pkg-controller-jobs-pod-pod_controller.go-load-354e] `(*Pod).Object()` returns that Pod, so `Object().GetUID()` is the UID of one member, not of the group. Two reads of the same group can thus give two different UIDs. `Stop` deletes Pods of the group, so a read after a stop can pick a different member than a read before it. Code that uses `Object().GetUID()` to tell "the same job" from "a job deleted and created again with the same name" can therefore treat a group that lost a member as a different job.[^issue-14533] PR #14728 proposes a stable representative Pod.
+For a group reconcile request, `(*Pod).Load` lists the Pods of the group through the group-name index and selects one Pod as `p.pod`. With `FinalizeTerminatingPodGroups` (Beta, on), it is the first Pod in the list that is not terminating. If all Pods are terminating, or if the gate is off, it is the first item of the list. The list is not sorted.[^pkg-controller-jobs-pod-pod_controller.go-load-7baa] `(*Pod).Object()` returns that Pod, so `Object().GetUID()` is the UID of one member, not of the group. Two reads of the same group can thus give two different UIDs. `Stop` deletes Pods of the group, so a read after a stop can pick a different member than a read before it. Code that uses `Object().GetUID()` to tell "the same job" from "a job deleted and created again with the same name" can therefore treat a group that lost a member as a different job.[^issue-14533] PR #21594 replaces PR #14728, which was closed without a merge. It proposes to select the oldest Pod, in any list order. It does not propose a group identity that survives member changes.[^pr-21594]
 
 ## Related pages
 
@@ -476,4 +498,15 @@ For a group reconcile request, `(*Pod).Load` lists the Pods of the group through
 [^pkg-features-kube_features.go-0d9e]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/features/kube_features.go#L1693)
 [^pkg-controller-jobs-pod-pod_webhook.go-0d9e]: [`pkg/controller/jobs/pod/pod_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/pod/pod_webhook.go#L337)
 [^issue-14533]: [Issue #14533](https://github.com/kubernetes-sigs/kueue/issues/14533)
-[^pkg-controller-jobs-pod-pod_controller.go-load-354e]: [`pkg/controller/jobs/pod/pod_controller.go#L874-L877`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobs/pod/pod_controller.go#L874-L877)
+[^pkg-controller-jobs-pod-pod_controller.go-load-7baa]: [`pkg/controller/jobs/pod/pod_controller.go#L874-L905`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_controller.go#L874-L905)
+[^pkg-controller-jobs-pod-pod_controller.go-sort-7baa]: [`sortInactivePods`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_controller.go#L1299)
+[^pkg-controller-jobs-pod-pod_controller.go-verify-7baa]: [`validatePodsBeforeUngating`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_controller.go#L1051)
+[^pkg-controller-jobs-pod-pod_multikueue_adapter.go-7baa]: [`DeleteRemoteObject`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/pod/pod_multikueue_adapter.go#L65)
+[^pkg-controller-jobs-disaggregatedset-disaggregatedset_webhook.go]: [`stampPodTemplate`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go#L127)
+[^CHANGELOG-CHANGELOG-0.19.md-7baa]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.19.md)
+[^CHANGELOG-CHANGELOG-0.20.md-7baa]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.20.md)
+[^pr-15666]: [PR #15666](https://github.com/kubernetes-sigs/kueue/pull/15666)
+[^pr-17588]: [PR #17588](https://github.com/kubernetes-sigs/kueue/pull/17588)
+[^pr-18281]: [PR #18281](https://github.com/kubernetes-sigs/kueue/pull/18281)
+[^pr-18282]: [PR #18282](https://github.com/kubernetes-sigs/kueue/pull/18282)
+[^pr-21594]: [PR #21594](https://github.com/kubernetes-sigs/kueue/pull/21594)
