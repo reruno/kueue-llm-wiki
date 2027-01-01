@@ -4,6 +4,21 @@ Entries are grouped by date, with the newest date first.
 
 ## 2027-01-01
 
+### Audit of dashboard.md against kueue@7baadf04d: about 130 claims checked, 12 fixed.
+
+- [dashboard](dashboard.md): Issue #10105 was closed as not planned. KueueViz has no MultiKueue code. The page said that the issue "opened the path".
+- [dashboard](dashboard.md): `/api/:resourceType/:name` returns only YAML, in a JSON response, and needs `output=yaml`. The page said "YAML or JSON".
+- [dashboard](dashboard.md): The frontend, not the backend, closed the WebSocket without a status (PR #14788).
+- [dashboard](dashboard.md): By default the browser connects to the host of the backend Ingress, not directly to the backend Service.
+- [dashboard](dashboard.md): Per-user authorization also exists on release-0.21.
+- [dashboard](dashboard.md): The secondary `watch` checks (PR #17207) shipped in v0.21.0 and v0.20.4.
+- [dashboard](dashboard.md): The owner-reference fix (PR #17536) shipped in v0.20.4 and v0.19.11.
+- [dashboard](dashboard.md): The dashboard row key fix (PR #17493) shipped in v0.21.0.
+- [dashboard](dashboard.md): The LocalQueue rows of the ClusterQueue detail page do not use `workloadKey`.
+- [dashboard](dashboard.md): The Helm schema checks `kueueViz.backend.auth.mode` only when `enableKueueViz` is `true`.
+- [dashboard](dashboard.md): The Pod index rule of PR #16696 is now history. Pods without `controller-uid` are indexed when they have a Workload name.
+- [dashboard](dashboard.md): Not every frontend source file has a test. Set `x-code-commit`.
+
 ### Audit of integration-statefulset.md against kueue@7baadf04d: about 70 claims checked, 2 fixed.
 
 - [integration-statefulset](integration-statefulset.md): A change of the `priority-class` label now updates the existing Workload (PR #13846, fixes issue #13827). The old behaviour is now history.

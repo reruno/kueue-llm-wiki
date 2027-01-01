@@ -231,8 +231,26 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/hack/make/verify.mk#L509-L523
   - id: pr-21446
     resource: https://github.com/kubernetes-sigs/kueue/pull/21446
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-22T09:42:54Z" }
-x-code-commit: "8b7997538b68123f0039f339fb33c8833a6cfacb"
+  - id: issue-10105
+    resource: https://github.com/kubernetes-sigs/kueue/issues/10105
+  - id: pr-14788
+    resource: https://github.com/kubernetes-sigs/kueue/pull/14788
+  - id: cmd-kueueviz-frontend-src-hooks-useWebSocket.ts
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/cmd/kueueviz/frontend/src/hooks/useWebSocket.ts#L100-L144
+  - id: cmd-kueueviz-backend-handlers-api_handlers.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/cmd/kueueviz/backend/handlers/api_handlers.go#L49-L95
+  - id: charts-kueue-values.schema.json
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/charts/kueue/values.schema.json#L26-L57
+  - id: cmd-kueueviz-frontend-src-pages-ClusterQueueDetail.jsx
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/cmd/kueueviz/frontend/src/pages/ClusterQueueDetail.jsx#L326-L330
+  - id: CHANGELOG-CHANGELOG-0.19.md-L284
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.19.md#L284
+  - id: CHANGELOG-CHANGELOG-0.20.md-L451
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.20.md#L451-L452
+  - id: CHANGELOG-CHANGELOG-0.21.md-L458
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.21.md#L457-L458
+generated: { by: kueue-llm-wiki/claude, at: "2027-01-01T09:43:38Z" }
+x-code-commit: "7baadf04d934f0f6dc6862cbd63ba953c5fb85da"
 ---
 
 # Dashboard (KueueViz)
@@ -262,7 +280,7 @@ PR #21284 grouped the files of `cmd/kueueviz/frontend/src` by role (backports PR
 | `types/` | `index.ts`, `kubernetes.ts`, `kueue.ts`: the types of the fields that the frontend reads. |
 | `testing/` | Test helpers. |
 
-`App.jsx`, `index.jsx` and `env.js` stay at the top of `src/`. Each source file has its test next to it (`*.test.jsx`, `*.test.ts` or `*.test.tsx`).
+`App.jsx`, `index.jsx` and `env.js` stay at the top of `src/`. The tests are next to the source files (`*.test.jsx`, `*.test.ts` or `*.test.tsx`). Some files, for example `index.jsx` and the files in `types/`, have no test.
 
 `types/kueue.ts` exports the enum `WorkloadConditionType` with `Admitted`, `QuotaReserved`, `Finished`, `Preempted` and `Evicted`. `utils/workloadStatus.ts`, `pages/Workloads.jsx` and `pages/Dashboard.jsx` use it instead of string literals[^cmd-kueueviz-frontend-src-types-kueue.ts]. History: PR #21208 added the constants as a frozen object in `constants/workloadConditions.js`. PR #21446 moved them to the TypeScript enum[^pr-21208][^pr-21446].
 
@@ -279,7 +297,7 @@ The frontend has ESLint (pr-20954, React rules added by pr-21242) and Prettier (
 | `/ws/cluster-queues`, `/ws/cluster-queue/:name` | protected | ClusterQueues |
 | `/ws/cohorts`, `/ws/cohort/:name` | protected | Cohorts |
 | `/ws/resource-flavors`, `/ws/resource-flavor/:name` | protected | ResourceFlavors |
-| `/api/:resourceType/:name` | protected | YAML or JSON of one object |
+| `/api/:resourceType/:name` | protected | YAML of one object, in the `content` field of a JSON response. The query must have `output=yaml`. Other values get HTTP 400[^cmd-kueueviz-backend-handlers-api_handlers.go] |
 | `/healthz`, `/auth/status` | public | Health probe and the auth mode |
 
 The routes are in `handlers/handlers.go` (L62 to L201)[^cmd-kueueviz-backend-handlers-handlers.go-L62].
@@ -342,11 +360,11 @@ The LocalQueue details page used to list **every** Workload in the namespace reg
 
 ## MultiKueue stats
 
-"Support worker resource stats visibility in MultiKueue manager cluster" ([issue #10105](https://github.com/kubernetes-sigs/kueue/issues/10105)) — KueueViz historically couldn't reach into worker clusters; this opened the path.
+KueueViz has no MultiKueue code on main. It shows only the objects of the cluster that its backend connects to[^cmd-kueueviz-backend-kubernetes_client.go]. Issue #10105 asked for the resource usage of the worker clusters in the API of the manager cluster. It was closed as not planned, and no PR closed it[^issue-10105].
 
 ## Namespace selector: WebSocket closed with a status
 
-Selecting a namespace on the dashboard produced a WebSocket `1005` error (no status code) because the backend closed the connection without one. [PR #14788](https://github.com/kubernetes-sigs/kueue/pull/14788) (cherry-picks [PR #14789](https://github.com/kubernetes-sigs/kueue/pull/14789), [PR #14790](https://github.com/kubernetes-sigs/kueue/pull/14790)) closes the socket with an explicit normal-closure status on error and on component cleanup.
+Selecting a namespace on the dashboard produced a WebSocket `1005` error (no status code) because the frontend closed the connection without one (`ws.close()`). PR #14788 (cherry-picks [PR #14789](https://github.com/kubernetes-sigs/kueue/pull/14789), [PR #14790](https://github.com/kubernetes-sigs/kueue/pull/14790)) changed the `useWebSocket` hook of the frontend. The hook now closes the socket with the normal-closure status `1000` on error and on component cleanup[^pr-14788][^cmd-kueueviz-frontend-src-hooks-useWebSocket.ts].
 
 ## KueueViz cluster RBAC no longer carries a namespace
 
@@ -358,13 +376,13 @@ The frontend reads the backend WebSocket URL from `REACT_APP_WEBSOCKET_URL` / `V
 
 ## Single-host, path-routed Ingress
 
-By default the browser opens the WebSocket straight at the backend Service, which needs two DNS names, an `env.js` ConfigMap carrying the backend's external address, and `KUEUEVIZ_ALLOWED_ORIGINS` matching the frontend origin. The opt-in Helm value `kueueViz.ingress` (disabled by default) renders one Ingress on one host: `/ws`, `/api` and `/auth` go to the `kueueviz-backend` Service, `/` to the frontend[^pr-15574] (backports [PR #15673](https://github.com/kubernetes-sigs/kueue/pull/15673), [PR #15676](https://github.com/kubernetes-sigs/kueue/pull/15676)). The Ingress is generated from the shared config directory, so non-Helm installs get an equivalent single-host manifest (docs cover host, TLS and migration)[^pr-15863][^issue-15669].
+By default the browser opens the WebSocket at the separate host of the backend Ingress (`kueueViz.backend.ingress.host`), which needs two DNS names, an `env.js` ConfigMap carrying the backend's external address, and `KUEUEVIZ_ALLOWED_ORIGINS` matching the frontend origin. The opt-in Helm value `kueueViz.ingress` (disabled by default) renders one Ingress on one host: `/ws`, `/api` and `/auth` go to the `kueueviz-backend` Service, `/` to the frontend[^pr-15574] (backports [PR #15673](https://github.com/kubernetes-sigs/kueue/pull/15673), [PR #15676](https://github.com/kubernetes-sigs/kueue/pull/15676)). The Ingress is generated from the shared config directory, so non-Helm installs get an equivalent single-host manifest (docs cover host, TLS and migration)[^pr-15863][^issue-15669].
 
 ## Per-user authorization (v0.20, action required)
 
 When authentication is enabled, the backend now checks Kubernetes RBAC for every API and WebSocket request with a **SubjectAccessReview** on the caller's identity (user, groups, UID, extra) instead of serving everything with its own ServiceAccount. `middleware.RequireAuthorization` wraps each route (`/ws/workloads`, `/ws/workloads/dashboard`, `/ws/workload/:ns/:name[/events]`, `/ws/local-queues`, `/ws/local-queue/...`, `/ws/cluster-queues`, `/ws/cohorts`, `/ws/resource-flavors`, their detail routes, and `/api/:resourceType/:name`). `sarAuthorizer` caches each decision in an LRU keyed by identity + resource attributes, with separate TTLs for allow (`CacheTTL`) and deny (`NegativeCacheTTL`). Users need `get`, `list` and `watch` for the views they open; the backend ServiceAccount needs `create` on `subjectaccessreviews.authorization.k8s.io` (included in the Helm chart; custom RBAC installs must add it)[^cmd-kueueviz-backend-middleware-auth.go][^cmd-kueueviz-backend-handlers-handlers.go] (CHANGELOG-0.20.md [#13810](https://github.com/kubernetes-sigs/kueue/issues/13810)). See [security-authn-authz](security-authn-authz.md).
 
-**Per-user authorization exists only on release-0.20 and main.** release-0.19 KueueViz authenticates the token but checks no per-user access, so the authorization fixes below were not backported there[^pr-17246][^pr-17088] ([PR #17249](https://github.com/kubernetes-sigs/kueue/pull/17249) review threads).
+**Per-user authorization exists from release-0.20 on (release-0.20, release-0.21 and main).** release-0.19 KueueViz authenticates the token but checks no per-user access, so the authorization fixes below were not backported there[^pr-17246][^pr-17088] ([PR #17249](https://github.com/kubernetes-sigs/kueue/pull/17249) review threads).
 
 ## Authorization and startup fixes (2026-10)
 
@@ -393,14 +411,14 @@ The `/ws/namespaces` fix generalised to every multi-resource WebSocket. Route mi
 - **No authorizer configured** (auth disabled): every secondary informer is kept, so behaviour is unchanged.
 - `/ws/namespaces` uses the same helper with a `nil` primary list, because all of its informers are optional.
 
-Release: release-0.20 backport pr-17755 merged 2026-10-26, **after v0.20.3**, so it is not in v0.20.3. Not on release-0.19, which has no per-user authorization.
+Release: v0.21.0[^CHANGELOG-CHANGELOG-0.21.md-L458], and **v0.20.4** through the backport pr-17755[^CHANGELOG-CHANGELOG-0.20.md-L451]. It is not in v0.20.3. Not on release-0.19, which has no per-user authorization.
 
 Review rule from this fix: authorizing a route is not enough. **Every informer that can trigger a push to the caller needs its own `watch` check**, scoped the same way as the data the push reveals.
 
 ## Authorization, Helm schema and UI fixes (2026-10-29 to 2026-11)
 
 - **ClusterQueue name disclosure in Workload details** (pr-17906, release-0.20 pr-18025, v0.20.5): the page used to read the ClusterQueue name through the Workload's LocalQueue without checking that the caller may read the LocalQueue. Now `fetchWorkloadDetails` uses `status.admission.clusterQueue` first. Only when that is empty, it checks `get localqueues` for the caller and reads the LocalQueue. If the check denies access, the check fails, or the LocalQueue does not exist, the page shows `Unknown`[^cmd-kueueviz-backend-handlers-workloads.go]. On release-0.19, which has no per-user authorization, the v0.19.12 fix instead shows the admitted ClusterQueue after a LocalQueue is deleted and recreated (#18049).
-- **Helm values schema validates the auth mode** (pr-17908, 2026-11-16): `kueueViz.backend.auth.mode` accepts only `Disabled` and `TokenReview`. A misspelling such as `tokenreview`, an empty string, `null` or a non-string now fails `helm template`/install, instead of silently serving requests without authentication. This complements the backend fix that fails startup on an unknown `KUEUEVIZ_AUTH_MODE`.
+- **Helm values schema validates the auth mode** (pr-17908, 2026-11-16): when `enableKueueViz` is `true`, `kueueViz.backend.auth.mode` accepts only `Disabled` and `TokenReview`[^charts-kueue-values.schema.json]. A misspelling such as `tokenreview`, an empty string, `null` or a non-string now fails `helm template`/install, instead of silently serving requests without authentication. This complements the backend fix that fails startup on an unknown `KUEUEVIZ_AUTH_MODE`.
 - **Taint/toleration labels** (pr-18014, shipped v0.20.5 / v0.19.12): `utils/taints.ts` (`.js` before PR #21446) `formatTaint` / `formatToleration` follow `kubectl describe` (`key=value:Effect`, `key:Effect`, `op=Exists`, `for 300s`) so omitted optional fields no longer print `undefined`. Used for flavor taints, flavor tolerations and node taints.
 - **YAML dialogs** no longer switch resources across namespaces (#18028 / #18030) and **"Pod Sets Count"** shows the number of pod sets rather than the first pod set's pod count (pr-18678 / pr-18679, v0.20.6 / v0.19.13).
 - **Ownership:** pr-18349 added a `kueueviz-reviewers` alias (akram, danylott, mykysha) for `cmd/kueueviz` and `test/e2e/kueueviz`. On main, the alias lists danylott and mykysha[^OWNERS_ALIASES]. KueueViz CI was trimmed to reuse test setup and race compilation (pr-18633, pr-18667); `cmd/kueueviz/backend` depends on `sigs.k8s.io/kueue`, which Dependabot bumps with each patch release.
@@ -432,7 +450,7 @@ Rule for new handlers: initialise result slices with `make([]T, 0)` (or a litera
 
 ## Workload → Pod matching
 
-The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handlers/workloads_dashboard.go`) indexes Pods by their `controller-uid` label and looks up each Workload by its `kueue.x-k8s.io/job-uid` label. Pods without `controller-uid` (anything not created by a batch Job) all shared the empty key, and Workloads without a job UID (pod groups, for example) looked up that same key, so they showed **every unlabelled Pod in the namespace**. Pods without `controller-uid` are now skipped when building the index[^pr-16696] (backports [PR #16702](https://github.com/kubernetes-sigs/kueue/pull/16702), [PR #16707](https://github.com/kubernetes-sigs/kueue/pull/16707)).
+The workloads dashboard (`buildWorkloadPodsIndex` in `cmd/kueueviz/backend/handlers/workloads_dashboard.go`) indexes Pods by their `controller-uid` label and looks up each Workload by its `kueue.x-k8s.io/job-uid` label. Pods without `controller-uid` (anything not created by a batch Job) all shared the empty key, and Workloads without a job UID (pod groups, for example) looked up that same key, so they showed **every unlabelled Pod in the namespace**. PR #16696 skipped Pods without `controller-uid` when it built the index. The pod-group change below replaced this rule[^pr-16696] (backports [PR #16702](https://github.com/kubernetes-sigs/kueue/pull/16702), [PR #16707](https://github.com/kubernetes-sigs/kueue/pull/16707)).
 
 **Pod-group Workloads now show their Pods** (feature, v0.20.2 / v0.19.9): `buildWorkloadPodsIndex` also indexes Pods by pod-group name, read from the `kueue.x-k8s.io/pod-group-name` annotation or label, and when no Pod matches a Workload's job UID it looks the Workload up **by its own name**. This covers plain pod groups and the StatefulSet and LeaderWorkerSet Workloads built on them[^pr-16849] (fixes [issue #16694](https://github.com/kubernetes-sigs/kueue/issues/16694); backports [PR #17186](https://github.com/kubernetes-sigs/kueue/pull/17186), [PR #17189](https://github.com/kubernetes-sigs/kueue/pull/17189)). On main, `podWorkloadName` reads the `kueue.x-k8s.io/prebuilt-workload-name` annotation, then the label of the same name, and then the pod-group name. A Pod without a `controller-uid` label and without a Workload name is skipped[^cmd-kueueviz-backend-handlers-workloads_dashboard.go].
 
@@ -452,8 +470,8 @@ After the move to the typed client (pr-7663) the handlers returned bare objects.
 | "N/A" links to `/cluster-queue/undefined`, "Unknown" to `/cluster-queue/Unknown`, a cohort-less ClusterQueue to `/cohort/` | missing names render as plain text (issue-17232) | pr-17235 | **v0.20.3 / v0.19.10** (#17405, #17406) |
 | ResourceFlavor detail shows "None" for node labels and taints | the backend sent `tolerations` and `taints`, but the page reads `nodeLabels`/`nodeTaints`; `fetchResourceFlavorDetails` now sends `nodeLabels`, `nodeTaints`, `tolerations` (the unused `taints` key was dropped) (issue-17270) | pr-17272 | **v0.20.3 / v0.19.10** (#17329, #17489) |
 | Preempted-Workload tooltip never links to the preemptor | Kueue writes `(UID: <uid>, JobUID: <job-uid>)` (`preemptionMessage` in `pkg/scheduler/preemption/preemption.go`) but the frontend matched `(UID: <uid>)`; and `workloads_by_uid` mapped a UID to the name only. The pattern now matches `(UID: <uid>`, `workloads_by_uid` maps to `<namespace>/<name>` (built with `ctrlclient.ObjectKeyFromObject`, pr-17491), and unknown UIDs stay unlinked (issue-17271) | pr-17273 | **v0.20.3 / v0.19.10** (#17428, #17490) |
-| Expanding a dashboard row expands same-named Workloads in other namespaces | rows (and the ClusterQueue detail's LocalQueue rows) are keyed by namespace and name via `workloadKey` (issue-17492) | pr-17493 | main |
-| Workload owner always "N/A" on the detail page and in the Workloads tooltip | the frontend read `workload.ownerReferences`; it now reads `metadata.ownerReferences`. The events table, which keyed rows by `event.name`, now keys them by `metadata.uid`. The tests are in `WorkloadDetail.test.jsx` and `Workloads.test.jsx`. The PR description names a `WorkloadDetailOwner.test.jsx` file, but review moved the test (issue-17532)[^pr-17536] | pr-17536 | release-0.20 / release-0.19 backports pr-17667 / pr-17669 merged 2026-10-23, **after v0.20.3 / v0.19.10** |
+| Expanding a dashboard row expands same-named Workloads in other namespaces | the dashboard rows are keyed by namespace and name via `workloadKey`. The LocalQueue rows of the ClusterQueue detail page also use `<namespace>/<name>`, but not `workloadKey`[^cmd-kueueviz-frontend-src-pages-ClusterQueueDetail.jsx] (issue-17492) | pr-17493 | v0.21.0[^CHANGELOG-CHANGELOG-0.21.md-L458] |
+| Workload owner always "N/A" on the detail page and in the Workloads tooltip | the frontend read `workload.ownerReferences`; it now reads `metadata.ownerReferences`. The events table, which keyed rows by `event.name`, now keys them by `metadata.uid`. The tests are in `WorkloadDetail.test.jsx` and `Workloads.test.jsx`. The PR description names a `WorkloadDetailOwner.test.jsx` file, but review moved the test (issue-17532)[^pr-17536] | pr-17536 | **v0.20.4 / v0.19.11** (pr-17667, pr-17669)[^CHANGELOG-CHANGELOG-0.20.md-L451][^CHANGELOG-CHANGELOG-0.19.md-L284] |
 | ResourceFlavor details fetched the flavor twice | `fetchResourceFlavorDetails` passes the node labels from its first read to `getNodesForFlavor`, which used to re-`Get` the flavor. `TestFetchResourceFlavorDetailsGetsFlavorOnce` counts the reads. The flavor and the nodes it matches now come from one read, so a flavor edited between the two reads can no longer show nodes that do not match it (issue-17533) | pr-17537 | backports pr-17555 / pr-17568 merged 2026-10-21, before the 2026-10-22 cut, so they are in v0.20.3 / v0.19.10. They are not in the changelog because the release note is `NONE` |
 
 Cleanup: the unused `WorkloadsList.jsx`, whose link lacked the namespace, was removed (pr-17236; issue-17233). Unit tests now cover the LocalQueue, namespace and flavor handlers, including per-namespace authorization, `hasClusterAccess` and `omittedPanels` (pr-16278; backports pr-17184, pr-17212).
@@ -572,3 +590,12 @@ The fix is picked to release-0.21 and release-0.20. These are the two release li
 [^hack-make-verify.mk]: [`hack/make/verify.mk#L509-L523`](https://github.com/kubernetes-sigs/kueue/blob/8b7997538b68123f0039f339fb33c8833a6cfacb/hack/make/verify.mk#L509-L523)
 [^pr-21446]: [PR #21446](https://github.com/kubernetes-sigs/kueue/pull/21446)
 [^pr-17536]: [PR #17536](https://github.com/kubernetes-sigs/kueue/pull/17536)
+[^issue-10105]: [Issue #10105](https://github.com/kubernetes-sigs/kueue/issues/10105)
+[^pr-14788]: [PR #14788](https://github.com/kubernetes-sigs/kueue/pull/14788)
+[^cmd-kueueviz-frontend-src-hooks-useWebSocket.ts]: [`cmd/kueueviz/frontend/src/hooks/useWebSocket.ts#L100-L144`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/cmd/kueueviz/frontend/src/hooks/useWebSocket.ts#L100-L144)
+[^cmd-kueueviz-backend-handlers-api_handlers.go]: [`cmd/kueueviz/backend/handlers/api_handlers.go#L49-L95`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/cmd/kueueviz/backend/handlers/api_handlers.go#L49-L95)
+[^charts-kueue-values.schema.json]: [`charts/kueue/values.schema.json#L26-L57`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/charts/kueue/values.schema.json#L26-L57)
+[^cmd-kueueviz-frontend-src-pages-ClusterQueueDetail.jsx]: [`cmd/kueueviz/frontend/src/pages/ClusterQueueDetail.jsx#L326-L330`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/cmd/kueueviz/frontend/src/pages/ClusterQueueDetail.jsx#L326-L330)
+[^CHANGELOG-CHANGELOG-0.19.md-L284]: [`CHANGELOG/CHANGELOG-0.19.md#L284`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.19.md#L284)
+[^CHANGELOG-CHANGELOG-0.20.md-L451]: [`CHANGELOG/CHANGELOG-0.20.md#L451-L452`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.20.md#L451-L452)
+[^CHANGELOG-CHANGELOG-0.21.md-L458]: [`CHANGELOG/CHANGELOG-0.21.md#L457-L458`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/CHANGELOG/CHANGELOG-0.21.md#L457-L458)
