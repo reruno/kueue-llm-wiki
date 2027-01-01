@@ -4,6 +4,11 @@ Entries are grouped by date, with the newest date first.
 
 ## 2027-01-01
 
+### Audit of integration-statefulset.md against kueue@7baadf04d: about 70 claims checked, 2 fixed.
+
+- [integration-statefulset](integration-statefulset.md): A change of the `priority-class` label now updates the existing Workload (PR #13846, fixes issue #13827). The old behaviour is now history.
+- [integration-statefulset](integration-statefulset.md): Corrected the `ValidateUpdate` link. The code map links moved to kueue@7baadf04d. Set `x-code-commit`.
+
 ### Audit of pod-group.md against kueue@7baadf04d: about 120 claims checked, 11 fixed.
 
 - [pod-group](pod-group.md): PR #14728 was closed without a merge. PR #21594 replaces it. The known limitation of issue #14533 stays.

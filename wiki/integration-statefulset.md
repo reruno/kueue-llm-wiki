@@ -5,11 +5,11 @@ description: "Kueue can manage `apps/v1 StatefulSet` jobs through queue-based ad
 tags: [integrations]
 sources:
   - id: pkg-controller-jobs-statefulset-statefulset_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_controller.go
   - id: pkg-controller-jobs-statefulset-statefulset_multikueue_adapter.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go
   - id: pkg-controller-jobs-statefulset-statefulset_webhook.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_webhook.go
   - id: pr-13316
     resource: https://github.com/kubernetes-sigs/kueue/pull/13316
   - id: pr-16399
@@ -55,7 +55,7 @@ sources:
   - id: pr-15412
     resource: https://github.com/kubernetes-sigs/kueue/pull/15412
   - id: pkg-controller-jobs-statefulset-statefulset_reconciler.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go
   - id: pkg-controller-jobframework-validation.go
     resource: https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobframework/validation.go
   - id: pkg-controller-core-workload_controller.go
@@ -100,8 +100,12 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/CHANGELOG/CHANGELOG-0.21.md
   - id: issue-3279
     resource: https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2934074953
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pr-13846
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13846
+  - id: pkg-controller-jobframework-reconciler.go-priority
+    resource: https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobframework/reconciler.go#L1812
+generated: { by: kueue-llm-wiki/claude, at: "2027-01-01T09:41:00Z" }
+x-code-commit: "7baadf04d934f0f6dc6862cbd63ba953c5fb85da"
 ---
 
 # Integration: StatefulSet
@@ -112,22 +116,22 @@ x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 
 The table lists the code that implements this integration.[^pkg-controller-jobs-statefulset-statefulset_reconciler.go][^pkg-controller-jobs-statefulset-statefulset_webhook.go][^pkg-controller-jobs-statefulset-statefulset_controller.go]
 
-All links are at commit `0d9e8990`.
+All links are at commit `7baadf04`.
 
 | Item | Code |
 | :--- | :--- |
 | Package | `pkg/controller/jobs/statefulset` (framework `statefulset`) |
-| Feature gate | None for the integration. It enables the `pod` integration implicitly ([`statefulset_controller.go:51`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_controller.go#L51)). |
-| Job type | No `GenericJob`. A custom reconciler ([`Reconcile`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L89)) manages the Workload, and the Pod integration manages the Pods as one pod group. See [pod-group](pod-group.md). |
-| Workload | One prebuilt group Workload, named from the StatefulSet name and UID ([`constructWorkload`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L486), [`createPrebuiltWorkload`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L472)). |
+| Feature gate | None for the integration. It enables the `pod` integration implicitly ([`statefulset_controller.go:51`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_controller.go#L51)). |
+| Job type | No `GenericJob`. A custom reconciler ([`Reconcile`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L90)) manages the Workload, and the Pod integration manages the Pods as one pod group. See [pod-group](pod-group.md). |
+| Workload | One prebuilt group Workload, named from the StatefulSet name and UID ([`constructWorkload`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L505), [`createPrebuiltWorkload`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L491)). |
 | PodSets | One PodSet `main` with `count = replicas` (default 1). With TAS, the Pod index label is `apps.kubernetes.io/pod-index`. |
-| Suspend | No suspend field. The webhook adds `kueue.x-k8s.io/pod-suspending-parent: statefulset` to the Pod template ([`Default`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_webhook.go#L78)). The Pod webhook then gates each Pod. |
-| Pod defaulting | [`setDefault`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L213) adds the managed label, queue and priority labels, the group name, the prebuilt Workload name, the total count (`replicas`), `pod-group-fast-admission`, `pod-group-serving`, the Pod index label annotation, and the role hash `main`. |
+| Suspend | No suspend field. The webhook adds `kueue.x-k8s.io/pod-suspending-parent: statefulset` to the Pod template ([`Default`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_webhook.go#L78)). The Pod webhook then gates each Pod. |
+| Pod defaulting | [`setDefault`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L214) adds the managed label, queue and priority labels, the group name, the prebuilt Workload name, the total count (`replicas`), `pod-group-fast-admission`, `pod-group-serving`, the Pod index label annotation, and the role hash `main`. |
 | Resume and stop | The Pod integration ungates and deletes the Pods. When the StatefulSet is deleted, the reconciler ungates its Pods. |
-| Workload name | [`findWorkload`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L263) falls back to the legacy name without the UID while `DisableStatefulSetWorkloadNameFallback` (Beta, on) is off. A `TODO(#17936)` removes the fallback when the gate is GA. |
-| Scale to zero | [`putWorkloadOnHold`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L454) after the owned Pods stop ([`hasActiveOwnedPods`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L405)). |
-| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go#L40) |
-| Elastic | Not supported. For a managed StatefulSet, the webhook rejects a change of `replicas`, except a scale down to zero and a scale up from zero (`TODO(#3279)`, [`ValidateUpdate`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_webhook.go#L240-L248)). On a scale up from zero, the reconciler sets the PodSet count to the new `replicas` before it clears `OnHold`. Issue #3279 is closed as "completed", but no resize support was added: the maintainer closed it in 2025 because there was no use case and the work is complex. The `TODO` in the code still points to it[^issue-3279]. |
+| Workload name | [`findWorkload`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L264) falls back to the legacy name without the UID while `DisableStatefulSetWorkloadNameFallback` (Beta, on) is off. A `TODO(#17936)` removes the fallback when the gate is GA. |
+| Scale to zero | [`putWorkloadOnHold`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L473) after the owned Pods stop ([`hasActiveOwnedPods`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L424)). |
+| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go#L40) |
+| Elastic | Not supported. For a managed StatefulSet, the webhook rejects a change of `replicas`, except a scale down to zero and a scale up from zero ([`ValidateUpdate`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_webhook.go#L168), [the `TODO(#3279)` check](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_webhook.go#L240-L248)). On a scale up from zero, the reconciler sets the PodSet count to the new `replicas` before it clears `OnHold`. Issue #3279 is closed as "completed", but no resize support was added: the maintainer closed it in 2025 because there was no use case and the work is complex. The `TODO` in the code still points to it[^issue-3279]. |
 
 ## What is StatefulSet?
 
@@ -249,7 +253,19 @@ With `WorkloadPriorityClassDefaulting`, the mutating webhook also runs on update
 
 ## WorkloadPriorityClass on StatefulSets
 
-The StatefulSet reconciler resolves `kueue.x-k8s.io/priority-class` only when it **creates** the Workload (`PrepareWorkloadPriority` in `createPrebuiltWorkload`). So the `WorkloadPriorityClassNotFound` Warning (v0.20.0) appears only on that path. Changing the label on a StatefulSet whose Workload already exists is accepted and ignored (#13827)[^pr-13775]. See [workload-priority: Missing WorkloadPriorityClass: Warning event](workload-priority.md#missing-workloadpriorityclass-warning-event).
+The StatefulSet reconciler resolves `kueue.x-k8s.io/priority-class` in two cases[^pkg-controller-jobs-statefulset-statefulset_reconciler.go]:
+
+- When it creates the Workload (`PrepareWorkloadPriority` in `createPrebuiltWorkload`).
+- When the label changes and the Workload exists (`UpdateWorkloadPriority` in `reconcileWorkload`). The reconciler then updates the class and the priority of the Workload.
+
+The `WorkloadPriorityClassNotFound` Warning (v0.20.0) can appear in both cases[^pr-13775]. `UpdateWorkloadPriority` does not change these Workloads[^pkg-controller-jobframework-reconciler.go-priority]:
+
+- A Workload whose priority comes from a Pod `PriorityClass`.
+- A Workload that reserved quota without a `priorityClassRef`.
+
+The reconciler does not call it for a MultiKueue remote StatefulSet. If the priority update fails on a scale up from zero, the Workload stays `OnHold`. On a scale down to zero, a failed priority update does not prevent the hold[^pkg-controller-jobs-statefulset-statefulset_reconciler.go].
+
+Before [PR #13846](https://github.com/kubernetes-sigs/kueue/pull/13846) (merged 2026-12-21, fixes [issue #13827](https://github.com/kubernetes-sigs/kueue/issues/13827)), Kueue accepted the label change but ignored it for an existing Workload[^pr-13846]. See [workload-priority: Missing WorkloadPriorityClass: Warning event](workload-priority.md#missing-workloadpriorityclass-warning-event).
 
 ## `DisableStatefulSetWorkloadNameFallback` (pr-17937)
 
@@ -281,10 +297,10 @@ The StatefulSet reconciler already treated `AlreadyExists` as created; LWS now m
 - [workload-priority](workload-priority.md)
 
 [^issue-3279]: [issue #3279 (closing comment)](https://github.com/kubernetes-sigs/kueue/issues/3279#issuecomment-2934074953)
-[^pkg-controller-jobs-statefulset-statefulset_controller.go]: [`pkg/controller/jobs/statefulset/statefulset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_controller.go)
+[^pkg-controller-jobs-statefulset-statefulset_controller.go]: [`pkg/controller/jobs/statefulset/statefulset_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_controller.go)
 [^pkg-controller-jobs-statefulset-statefulset_multikueue_adapter.go]: [`pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/jobs/statefulset/statefulset_multikueue_adapter.go)
-[^pkg-controller-jobs-statefulset-statefulset_webhook.go]: [`pkg/controller/jobs/statefulset/statefulset_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_webhook.go)
-[^pkg-controller-jobs-statefulset-statefulset_reconciler.go]: [`pkg/controller/jobs/statefulset/statefulset_reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/statefulset/statefulset_reconciler.go)
+[^pkg-controller-jobs-statefulset-statefulset_webhook.go]: [`pkg/controller/jobs/statefulset/statefulset_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_webhook.go)
+[^pkg-controller-jobs-statefulset-statefulset_reconciler.go]: [`pkg/controller/jobs/statefulset/statefulset_reconciler.go`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobs/statefulset/statefulset_reconciler.go)
 [^issue-14013]: [issue #14013](https://github.com/kubernetes-sigs/kueue/issues/14013)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^pr-15857]: [PR #15857](https://github.com/kubernetes-sigs/kueue/pull/15857)
@@ -310,6 +326,8 @@ The StatefulSet reconciler already treated `AlreadyExists` as created; LWS now m
 [^CHANGELOG-CHANGELOG-0.19.md]: [`CHANGELOG/CHANGELOG-0.19.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.19.md)
 [^pr-17541]: [PR #17541](https://github.com/kubernetes-sigs/kueue/pull/17541)
 [^pr-13775]: [PR #13775](https://github.com/kubernetes-sigs/kueue/pull/13775)
+[^pr-13846]: [PR #13846](https://github.com/kubernetes-sigs/kueue/pull/13846)
+[^pkg-controller-jobframework-reconciler.go-priority]: [`pkg/controller/jobframework/reconciler.go#L1812-L1931`](https://github.com/kubernetes-sigs/kueue/blob/7baadf04d934f0f6dc6862cbd63ba953c5fb85da/pkg/controller/jobframework/reconciler.go#L1812-L1931)
 [^pr-17937]: [PR #17937](https://github.com/kubernetes-sigs/kueue/pull/17937)
 [^pr-18412]: [PR #18412](https://github.com/kubernetes-sigs/kueue/pull/18412)
 [^pr-18868]: [PR #18868](https://github.com/kubernetes-sigs/kueue/pull/18868)
