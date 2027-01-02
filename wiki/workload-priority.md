@@ -79,8 +79,22 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/issues/19946
   - id: pkg-controller-jobframework-reconciler.go-updateprio-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/jobframework/reconciler.go#L1820-L1841
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pkg-workload-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/workload/workload.go#L417-L425
+  - id: apis-kueue-v1beta2-workload_types.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/apis/kueue/v1beta2/workload_types.go#L1361-L1364
+  - id: pkg-controller-core-workloadpriorityclass_controller.go-6fb1
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/core/workloadpriorityclass_controller.go
+  - id: pkg-controller-jobframework-validation.go-6fb1
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobframework/validation.go#L315-L339
+  - id: pkg-controller-jobs-statefulset-statefulset_reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L388-L391
+  - id: pkg-controller-jobs-disaggregatedset-disaggregatedset_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go#L80-L102
+  - id: pr-13846
+    resource: https://github.com/kubernetes-sigs/kueue/pull/13846
+generated: { by: kueue-llm-wiki/claude, at: "2027-01-02T09:33:20Z" }
+x-code-commit: "6fb14d21a590e0f8c0c0eaa94795cedf06e2947d"
 ---
 
 # Workload priority
@@ -104,17 +118,18 @@ Kubernetes has `PriorityClass` for Pod-level preemption (node-level). Kueue need
 
 ## Effective priority
 
-`priority.EffectivePriority` ([`pkg/util/priority/priority.go:54`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/priority/priority.go#L54)) is `spec.priority` plus `spec.priorityBoost`. Kueue adds the boost only when the Alpha `PriorityBoost` gate is on. A nil `spec.priority` counts as `0`. Kueue uses the effective priority in three places:
+`priority.EffectivePriority` ([`pkg/util/priority/priority.go:54`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/util/priority/priority.go#L54)) is `spec.priority` plus `spec.priorityBoost`. Kueue adds the boost only when the Alpha `PriorityBoost` gate is on. A nil `spec.priority` counts as `0`. Kueue uses the effective priority in these places:
 
 - The heap order of a ClusterQueue: a higher priority comes first ([queueing-strategy](queueing-strategy.md)).
 - The order of the heads in a scheduling cycle, with `PrioritySortingWithinCohort` (Beta, on) ([scheduler-internals: Phase 4](scheduler-internals.md#phase-4-order-the-entries)).
 - The choice of preemption candidates ([preemption](preemption.md)).
+- The scheduling equivalence hash of a Workload, when `SchedulingEquivalenceHashing` is on[^pkg-workload-workload.go].
 
 `spec.priorityClassRef` (group/kind; `priorityClassSource` in v1beta1) on the Workload distinguishes the two ([issue #7342](https://github.com/kubernetes-sigs/kueue/issues/7342) — v1beta2 API change for `priorityClassSource`). Metrics carry only `priority_class`; a `priority_class_source` label was requested ([issue #7291](https://github.com/kubernetes-sigs/kueue/issues/7291)) but not planned.
 
 ## Mutability
 
-`spec.priority` (int32) is mutable. `priorityClassRef` is frozen only while the Workload holds a quota reservation (see [workload](workload.md)). In earlier versions `priorityClassName` and `priorityClassSource` were immutable ([issue #2593](https://github.com/kubernetes-sigs/kueue/issues/2593), a user asked why). Today the WorkloadPriorityClass controller keeps `spec.priority` equal to the value of the class: it updates the Workloads when the class changes, and, with `WorkloadPriorityClassWatchesWorkloads` (Beta, on), also when a user edits `spec.priority` directly (see below).
+`spec.priority` (int32) is mutable. `priorityClassRef` is restricted only while the Workload holds a quota reservation. Even then, the name can change from one WorkloadPriorityClass to another[^apis-kueue-v1beta2-workload_types.go] (see [workload](workload.md)). In earlier versions `priorityClassName` and `priorityClassSource` were immutable ([issue #2593](https://github.com/kubernetes-sigs/kueue/issues/2593), a user asked why). Today the WorkloadPriorityClass controller keeps `spec.priority` equal to the value of the class, except for MultiKueue remote Workloads: it updates the Workloads when the class changes, and, with `WorkloadPriorityClassWatchesWorkloads` (Beta, on), also when a user edits `spec.priority` directly (see below).
 
 In-place updates were added for specific cases: the label-based update path ([issue #5004](https://github.com/kubernetes-sigs/kueue/issues/5004) — Update Workload priority based on update of `kueue.x-k8s.io/priority-class` label) and "mutate priority class while running without disruption" ([issue #7138](https://github.com/kubernetes-sigs/kueue/issues/7138)). Deployment-owned Pods have their own nuance ([issue #5148](https://github.com/kubernetes-sigs/kueue/issues/5148)). MultiKueue adds another wrinkle ([issue #7429](https://github.com/kubernetes-sigs/kueue/issues/7429)).
 
@@ -142,17 +157,19 @@ The shape before the fix also explains the failure signature: the `List` is unpa
 
 ### The sweep does not filter terminal Workloads
 
-`WorkloadPriorityClassKey` indexes **every** Workload referencing the class, including finished ones, so an installation that retains terminal Workloads (see [workload-garbage-collection](workload-garbage-collection.md)) walks and writes them too, even though the value written can no longer affect anything — a finished Workload has already been deleted from the scheduler cache on the workload controller's `StatusFinished` branch. The priority path is the only Workload-keyed writer that does **not** ask `workloadfinish.IsFinished`; the concurrent-admission controller, the MultiKueue workload group, the provisioning controller, the incremental dispatcher, the Pod and StatefulSet reconcilers, the elastic-job ungater and both the TAS indexer and node controller all do ([issue #13982](https://github.com/kubernetes-sigs/kueue/issues/13982) comment).
+`WorkloadPriorityClassKey` indexes **every** Workload referencing the class, including finished ones, so an installation that retains terminal Workloads (see [workload-garbage-collection](workload-garbage-collection.md)) walks and writes them too, even though the value written can no longer affect anything — a finished Workload has already been deleted from the scheduler cache on the workload controller's `StatusFinished` branch. The sweep does **not** ask `workload.IsFinished`[^pkg-controller-core-workloadpriorityclass_controller.go-6fb1]. Many other controllers do: the concurrent-admission controller, the MultiKueue workload group, the provisioning controller, the incremental dispatcher, the Pod and StatefulSet reconcilers, the elastic-job ungater, the TAS indexer and the TAS node controller ([issue #13982](https://github.com/kubernetes-sigs/kueue/issues/13982) comment).
 
 ### Worker-cluster classes must not re-price MultiKueue remote Workloads
 
-The same sweep is a [multikueue](multikueue.md) hazard. The manager cluster resolves `priorityClassRef` locally and copies both the ref and the resolved `spec.priority` to the worker, tagging the remote Workload with `kueue.x-k8s.io/multikueue-origin` — so the **manager owns that priority**. If the worker cluster defines a `WorkloadPriorityClass` with the *same name but a different value* (e.g. `high = 100` on the manager, `high = 999` on the worker) and that class is created, recreated or modified, the worker's sweep rewrites the remote Workload's priority to its own value, because it does not distinguish locally owned Workloads from remote ones. **Correction (2026-10-21)**: this was described as an open bug with a fix in review. [PR #14963](https://github.com/kubernetes-sigs/kueue/pull/14963) merged and shipped in **v0.20.0**: the WorkloadPriorityClass controller now skips MultiKueue remote Workloads during priority synchronization[^CHANGELOG-CHANGELOG-0.20.md].
+With [MultiKueue](multikueue.md), the manager cluster resolves `priorityClassRef` locally and copies both the ref and the resolved `spec.priority` to the worker. The remote Workload has the label `kueue.x-k8s.io/multikueue-origin`. Thus the **manager owns that priority**. The sweep and the Workload watch of the WorkloadPriorityClass controller skip Workloads with this label[^pkg-controller-core-workloadpriorityclass_controller.go-6fb1].
 
-Known related report: restarting the controller can overwrite `.spec.priority` with the WorkloadPriorityClass's priority ([issue #14698](https://github.com/kubernetes-sigs/kueue/issues/14698)). [PR #14699](https://github.com/kubernetes-sigs/kueue/pull/14699) proposes a fix. On main, the controller also rewrites a direct edit of `spec.priority` to the class value when `WorkloadPriorityClassWatchesWorkloads` is on (see below).
+History: before [PR #14963](https://github.com/kubernetes-sigs/kueue/pull/14963) (v0.20.0), the sweep did not skip them. The worker cluster could have a class with the *same name but a different value*, for example `high = 100` on the manager and `high = 999` on the worker. Then the sweep of the worker wrote its own value to the remote Workload[^CHANGELOG-CHANGELOG-0.20.md].
+
+**Known limitation: a direct edit of `spec.priority` does not last ([issue #14698](https://github.com/kubernetes-sigs/kueue/issues/14698)).** A controller restart reconciles each WorkloadPriorityClass and writes the class value again. With `WorkloadPriorityClassWatchesWorkloads` on, the controller also reverts the edit without a restart (see below). [PR #14699](https://github.com/kubernetes-sigs/kueue/pull/14699) proposed to ignore the class events of the initial list, but it was closed without a merge. In the issue, a maintainer said that a direct edit is not well supported. The maintainer recommended the priority boost, or a change of the priority label on the job.
 
 ## `WorkloadPriorityClassDefaulting` is Beta (v0.20)
 
-[PR #13719](https://github.com/kubernetes-sigs/kueue/pull/13719) (fixes #13689) graduated the gate from Alpha (since 0.18) to **Beta, on by default in v0.20**. When a WorkloadPriorityClass named `default` exists, jobs that set no class get `kueue.x-k8s.io/priority-class: default`. The **job-webhook** defaulting approach is kept for Beta, the same as `LocalQueueDefaulting`. Moving defaulting to the Workload level is left for later, if problems show up. That item was moved to the KEP's GA criteria at the reviewer's request. In 0.18/0.19 the gate is still off unless enabled[^pr-13719][^pkg-features-kube_features.go]. This is why the sweep below can now touch every Workload in the cluster.
+[PR #13719](https://github.com/kubernetes-sigs/kueue/pull/13719) (fixes #13689) graduated the gate from Alpha (since 0.18) to **Beta, on by default in v0.20**. When a WorkloadPriorityClass named `default` exists, jobs that set no class get `kueue.x-k8s.io/priority-class: default`. The **job-webhook** defaulting approach is kept for Beta, the same as `LocalQueueDefaulting`. Moving defaulting to the Workload level is left for later, if problems show up. That item was moved to the KEP's GA criteria at the reviewer's request. In 0.18/0.19 the gate is still off unless enabled[^pr-13719][^pkg-features-kube_features.go]. This is why the sweep above can now touch every Workload in the cluster.
 
 ## Missing WorkloadPriorityClass: Warning event
 
@@ -163,11 +180,12 @@ Warning  WorkloadPriorityClassNotFound  WorkloadPriorityClass "low" not found
 ```
 
 - `ExtractPriority` records the event (reason `WorkloadPriorityClassNotFound`) at the point where the label-driven lookup returns NotFound. The error is still returned, so the reconcile still fails and no Workload is created. One call site covers Workload creation, Workload update and a changed priority label. A Forbidden on the same lookup does **not** emit this event. A missing `scheduling.k8s.io` PriorityClass emits a different Warning event, `PriorityClassNotFound`[^pr-13775][^pkg-controller-jobframework-reconciler.go].
-- Paths that never resolve the label emit nothing: a prebuilt Workload; a StatefulSet whose Workload already exists (#13827, where a label change is ignored); a Workload whose priority came from a Pod `PriorityClass` (deliberate, #13781); and a Workload that reserved quota without a `priorityClassRef`.
+- Paths that never resolve the label emit nothing: a prebuilt Workload; the existing Workload of a StatefulSet that is a MultiKueue remote object; a Workload whose priority came from a Pod `PriorityClass` (deliberate, #13781); and a Workload that reserved quota without a `priorityClassRef`.
+- A label change on a StatefulSet with an existing Workload resolves the new class, so a missing class emits the event[^pkg-controller-jobs-statefulset-statefulset_reconciler.go]. Before PR #13846, Kueue ignored this label change ([issue #13827](https://github.com/kubernetes-sigs/kueue/issues/13827))[^pr-13846].
 - LeaderWorkerSet resolves the class one time for each component Workload that it creates, so it emits one event for each component (folded into one event with a count). The update path resolves the class one time for all components[^pkg-controller-jobs-leaderworkerset-leaderworkerset_reconciler.go][^pkg-controller-jobframework-reconciler.go].
 - **Recovery.** With `JobsWatchWorkloadPriorityClasses` (Beta, on by default), the job controllers watch WorkloadPriorityClass objects. When the missing class is created, Kueue reconciles the jobs that name it again. With the gate off, the job waits for the next backoff step. Before PR #20215 (fixes [issue #13779](https://github.com/kubernetes-sigs/kueue/issues/13779)), the backoff step was the only recovery[^pkg-controller-jobframework-workload_priority_class_handler.go][^issue-13779].
 - The lookup reads through the informer cache. A job created immediately after its class can briefly see NotFound and emit a spurious warning before the retry succeeds. Maintainers accepted this rather than adding a live API read[^pr-13775].
-- **Known limitation: a running job that changes to a missing class (issue-19946).** The job webhook forbids only adding the label to a running job, so a change from one class to another is allowed. `updateWorkloadPriority` then calls `ExtractPriority` for the new class. On NotFound it returns `prepare workload priority: ...`[^pkg-controller-jobframework-reconciler.go-updateprio-354e]. The error stops `ReconcileGenericJob` before it handles the finish or the eviction of the job. Thus the job can complete while its Workload never gets `Finished` and keeps its quota until the class exists. PR #19947 proposes a fix[^issue-19946].
+- **Known limitation: a running job that changes to a missing class (issue-19946).** The job webhook rejects adding the label to a running job, and it rejects removing the label. A change from one class to another is allowed[^pkg-controller-jobframework-validation.go-6fb1]. `updateWorkloadPriority` then calls `ExtractPriority` for the new class. On NotFound it returns `prepare workload priority: ...`[^pkg-controller-jobframework-reconciler.go-updateprio-354e]. The error stops `ReconcileGenericJob` before it handles the finish or the eviction of the job. Thus the job can complete while its Workload never gets `Finished` and keeps its quota until the class exists. PR #19947 proposes a fix[^issue-19946].
 
 ## Defaulting respects the namespace selector
 
@@ -183,7 +201,7 @@ With `WorkloadPriorityClassDefaulting` (on by default since v0.20), the defaulti
 
 This section covers the integration (webhook) side of defaulting.
 
-**The bug ([issue #16333](https://github.com/kubernetes-sigs/kueue/issues/16333)).** Only the Deployment, StatefulSet and LeaderWorkerSet mutating webhooks run on **update** as well as create. With `WorkloadPriorityClassDefaulting` on, they added `kueue.x-k8s.io/priority-class: default` on every update, even to objects with no queue-name that Kueue does not manage. The validating webhook rejects adding the label to a running object, so after someone created a WorkloadPriorityClass named `default`, every update to an older Ready Deployment, StatefulSet or LWS failed:
+**The bug ([issue #16333](https://github.com/kubernetes-sigs/kueue/issues/16333)).** The Deployment, StatefulSet and LeaderWorkerSet mutating webhooks run on **update** as well as create. On main, the DisaggregatedSet webhook does too, with the same guard as the fix below[^pkg-controller-jobs-disaggregatedset-disaggregatedset_webhook.go]. With `WorkloadPriorityClassDefaulting` on, they added `kueue.x-k8s.io/priority-class: default` on every update, even to objects with no queue-name that Kueue does not manage. The validating webhooks rejected adding the label to a running object, so after someone created a WorkloadPriorityClass named `default`, every update to an older Ready Deployment, StatefulSet or LWS failed:
 
 ```
 metadata.labels[kueue.x-k8s.io/priority-class]: Invalid value: "default": WorkloadPriorityClass cannot be added to a non-suspended workload
@@ -191,11 +209,11 @@ metadata.labels[kueue.x-k8s.io/priority-class]: Invalid value: "default": Worklo
 
 Batch Job and the other integrations were not affected, because their mutating webhooks run on create only[^issue-16333].
 
-**The fix ([PR #16474](https://github.com/kubernetes-sigs/kueue/pull/16474)).** `Default` reads the old object from the admission request (`webhook.OldObjectFromContext`). It calls `ApplyDefaultWorkloadPriorityClass` only on create, or when `jobframework.CanSetWorkloadPriorityClassName(old.status.readyReplicas == 0, old)` is true. That helper is the same predicate `ValidateUpdateForWorkloadPriorityClassName` uses, so defaulting is skipped in exactly the case validation would reject: a running object (Ready replicas on the old object) that did not already have the label. Readiness comes from the **old** object, as in the validators[^pkg-controller-jobframework-validation.go][^pkg-controller-jobs-deployment-deployment_webhook.go][^pr-16474].
+**The fix ([PR #16474](https://github.com/kubernetes-sigs/kueue/pull/16474)).** `Default` reads the old object from the admission request (`webhook.OldObjectFromContext`). It calls `ApplyDefaultWorkloadPriorityClass` only on create, or when `jobframework.CanSetWorkloadPriorityClassName(old.status.readyReplicas == 0, old)` is true. `ValidateUpdateForWorkloadPriorityClassName` uses the same helper. Defaulting is skipped for a running object (Ready replicas on the old object) that did not already have the label. For a StatefulSet and a LeaderWorkerSet, validation rejects that same case. Deployment validation no longer does (PR #18287, see below), but the Deployment webhook still skips the default. Readiness comes from the **old** object, as in the validators[^pkg-controller-jobframework-validation.go][^pkg-controller-jobs-deployment-deployment_webhook.go][^pr-16474].
 
 Consequences:
 
-- A running object created before the `default` class keeps no priority label. By the predicate, the next update after it has no Ready replicas (for example scaled to zero) adds the default. It still cannot have a class added while running, and a class cannot be removed once set.
+- A running object created before the `default` class keeps no priority label. By the predicate, the next update after it has no Ready replicas (for example scaled to zero) adds the default. A user still cannot add a class to a running StatefulSet or LeaderWorkerSet. A user can add one to a running Deployment (see [below](#deployments-adding-the-priority-class-to-a-running-deployment)). A class cannot be removed once set.
 - A suspended object (no Ready replicas) still gets the default on update.
 
 Releases: `main` (merged 2026-10-16), release-0.20 ([PR #17309](https://github.com/kubernetes-sigs/kueue/pull/17309)) and release-0.19 ([PR #17313](https://github.com/kubernetes-sigs/kueue/pull/17313)). All merged after v0.20.2 / v0.19.9; shipped in **v0.20.3 (#17309) and v0.19.10 (#17313)**. On release-0.19 the gate is Alpha and off by default, so the bug only appears there if you enabled it. That backport calls `jobframework.ApplyDefaultWorkloadPriorityClassWithManagedJobsNamespaceSelector` instead of the `integrationManager` method[^pr-17313]. **Correction (2026-10-21)**: this page listed issue-16333 as an open bug.
@@ -235,6 +253,13 @@ A job can name a `WorkloadPriorityClass` (label `kueue.x-k8s.io/priority-class`)
 - [job-framework-interface](job-framework-interface.md)
 
 [^pr-14411]: [PR #14411](https://github.com/kubernetes-sigs/kueue/pull/14411)
+[^pr-13846]: [PR #13846](https://github.com/kubernetes-sigs/kueue/pull/13846)
+[^pkg-workload-workload.go]: [`pkg/workload/workload.go#L417-L425`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/workload/workload.go#L417-L425)
+[^apis-kueue-v1beta2-workload_types.go]: [`apis/kueue/v1beta2/workload_types.go#L1361-L1364`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/apis/kueue/v1beta2/workload_types.go#L1361-L1364)
+[^pkg-controller-core-workloadpriorityclass_controller.go-6fb1]: [`pkg/controller/core/workloadpriorityclass_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/core/workloadpriorityclass_controller.go)
+[^pkg-controller-jobframework-validation.go-6fb1]: [`pkg/controller/jobframework/validation.go#L315-L339`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobframework/validation.go#L315-L339)
+[^pkg-controller-jobs-statefulset-statefulset_reconciler.go]: [`pkg/controller/jobs/statefulset/statefulset_reconciler.go#L388-L391`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/statefulset/statefulset_reconciler.go#L388-L391)
+[^pkg-controller-jobs-disaggregatedset-disaggregatedset_webhook.go]: [`pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go#L80-L102`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/disaggregatedset/disaggregatedset_webhook.go#L80-L102)
 [^issue-13982]: [issue #13982](https://github.com/kubernetes-sigs/kueue/issues/13982)
 [^CHANGELOG-CHANGELOG-0.20.md]: [`CHANGELOG/CHANGELOG-0.20.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/CHANGELOG/CHANGELOG-0.20.md)
 [^pr-13719]: [PR #13719](https://github.com/kubernetes-sigs/kueue/pull/13719)

@@ -2,6 +2,21 @@
 
 Entries are grouped by date, with the newest date first.
 
+## 2027-01-02
+
+### Audit of workload-priority.md against kueue@6fb14d21a: about 80 claims checked, 10 fixed.
+
+- [workload-priority](workload-priority.md): A `priority-class` label change on a StatefulSet now updates the existing Workload, and a missing class emits the event (PR #13846, fixes issue #13827). The old behaviour is now history.
+- [workload-priority](workload-priority.md): PR #14699 was closed without a merge. Issue #14698 is now a known limitation: a direct edit of `spec.priority` does not last.
+- [workload-priority](workload-priority.md): The effective priority is also part of the scheduling equivalence hash. The page named three places only.
+- [workload-priority](workload-priority.md): While quota is reserved, the name in `priorityClassRef` can still change from one WorkloadPriorityClass to another.
+- [workload-priority](workload-priority.md): The WorkloadPriorityClass controller skips MultiKueue remote Workloads. The behaviour before PR #14963 is now history.
+- [workload-priority](workload-priority.md): The function is `workload.IsFinished`, not `workloadfinish.IsFinished`. Removed the claim that the priority path is the only writer without this check.
+- [workload-priority](workload-priority.md): The job webhook also rejects the removal of the priority label.
+- [workload-priority](workload-priority.md): The DisaggregatedSet mutating webhook also runs on update.
+- [workload-priority](workload-priority.md): A user can add a class to a running Deployment (PR #18287). The section about defaulting on updates said the opposite.
+- [workload-priority](workload-priority.md): The sweep section is above the defaulting section, not below it. Set `x-code-commit`.
+
 ## 2027-01-01
 
 ### Audit of dashboard.md against kueue@7baadf04d: about 130 claims checked, 12 fixed.
