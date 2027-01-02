@@ -50,8 +50,22 @@ sources:
     resource: https://github.com/kubernetes-sigs/kueue/pull/9651#discussion_r2878253139
   - id: pkg-controller-failurerecovery-pod_termination_controller.go-354e
     resource: https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/failurerecovery/pod_termination_controller.go#L184-L219
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-21T09:44:51Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-L251
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/failurerecovery/pod_termination_controller.go#L251
+  - id: pkg-controller-failurerecovery-pod_termination_controller.go-48a2
+    resource: https://github.com/kubernetes-sigs/kueue/blob/48a2c7d3dca3f347268566c76608f712ebe41a7d/pkg/controller/failurerecovery/pod_termination_controller.go
+  - id: pr-10853
+    resource: https://github.com/kubernetes-sigs/kueue/pull/10853
+  - id: pkg-controller-core-leader_aware_reconciler.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/core/leader_aware_reconciler.go#L45
+  - id: pkg-controller-core-workload_controller.go-L2263
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/core/workload_controller.go#L2263
+  - id: apis-config-v1beta2-configuration_types.go-L353
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/apis/config/v1beta2/configuration_types.go#L353
+  - id: pkg-controller-jobframework-reconciler.go-L794
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobframework/reconciler.go#L794
+generated: { by: kueue-llm-wiki/claude, at: "2027-01-02T09:39:21Z" }
+x-code-commit: "6fb14d21a590e0f8c0c0eaa94795cedf06e2947d"
 ---
 
 # Failure Recovery
@@ -98,7 +112,7 @@ flowchart TD
     S --> D["Delete with GracePeriodSeconds 0"]
 ```
 
-1. The Pod watch enqueues a Pod on create, or on an update that makes the Pod eligible. The Node watch enqueues the eligible Pods of a node when the node gets the `unreachable` taint[^pkg-controller-failurerecovery-pod_termination_controller.go-L119][^pkg-controller-failurerecovery-pod_termination_controller.go-L221].
+1. The Pod watch enqueues a Pod on create, or on an update that makes the Pod eligible. The Node watch enqueues the eligible Pods of a node when the node gets the `unreachable` taint. It also does this on a create event for a node that already has the taint, for example when Kueue starts[^pkg-controller-failurerecovery-pod_termination_controller.go-L119][^pkg-controller-failurerecovery-pod_termination_controller.go-L221][^pkg-controller-failurerecovery-pod_termination_controller.go-L251].
 2. `Reconcile` reads the Pod again and checks that it is still eligible.
 3. If the threshold (`deletionTimestamp` + `forcefulTerminationGracePeriod`) is in the future, it requeues the Pod for the remaining time.
 4. It reads the node. If the node is not found, or has no `unreachable` taint, it stops.
@@ -113,7 +127,7 @@ History: PR #10463 (milestone v0.18) added the Node watch. Before it, the contro
 ### Wiring and RBAC
 
 - `cmd/kueue/app/server.go` calls `failurerecovery.SetupControllers` only when the `FailureRecoveryPolicy` gate is on[^cmd-kueue-app-server.go-L470][^pkg-controller-failurerecovery-failurerecovery.go].
-- The controller has `NeedLeaderElection: false`, and `core.WithLeadingManager` wraps it. Thus, only the leader acts. `MaxConcurrentReconciles` comes from the Pod entry of `GroupKindConcurrency`[^pkg-controller-failurerecovery-pod_termination_controller.go-L270].
+- The controller has `NeedLeaderElection: false`, and `core.WithLeadingManager` wraps it. Thus, when leader election is on, only the leader acts. The other replicas requeue the request after the lease duration. When leader election is off, `core.WithLeadingManager` does not wrap the controller[^pkg-controller-core-leader_aware_reconciler.go]. `MaxConcurrentReconciles` comes from the Pod entry of `GroupKindConcurrency`[^pkg-controller-failurerecovery-pod_termination_controller.go-L270].
 - The RBAC markers give `get`, `list`, `watch` and `delete` on Pods, `get` and `patch` on `pods/status`, and `get`, `list` and `watch` on Nodes[^pkg-controller-failurerecovery-pod_termination_controller.go-L50].
 
 ### Dependency on the TAS index (latent)
@@ -130,10 +144,10 @@ The original implementation only handled pods still in `Running` (or `Pending`) 
 
 ### History: from phase change to forced delete (PR #7312, PR #9651)
 
-- PR #7312 (milestone v0.15, fixes issue #6757) added the controller behind the Alpha `FailureRecoveryPolicy` gate. That version only moved a stuck Pod to the `Failed` phase. Its annotation was `kueue.x-k8s.io/safe-to-forcefully-terminate`[^pr-7312].
+- PR #7312 (milestone v0.15, fixes issue #6757) added the controller behind the Alpha `FailureRecoveryPolicy` gate. That version only moved a stuck Pod to the `Failed` phase. Its annotation was `kueue.x-k8s.io/safe-to-forcefully-terminate`, which PR #9651 renamed[^pr-7312].
 - PR #9651 (milestone v0.17, fixes issue #9649) added the `Delete` call with `GracePeriodSeconds: 0` and the `delete` verb in the RBAC markers. Without it, a stuck Pod in `Failed` phase still blocked a foreground (propagating) deletion of its owner[^pr-9651].
 - The same PR renamed the annotation to `kueue.x-k8s.io/safe-to-forcefully-delete`, because the controller now deletes the Pod from etcd. The reviewers accepted the rename because the gate is Alpha[^pr-9651-rename]. A Pod with only the old annotation is not eligible on main: `podEligibleForTermination` reads only `SafeToForcefullyDeleteAnnotationKey`[^pkg-controller-failurerecovery-pod_termination_controller.go-354e].
-- The same PR also let `Failed` Pods reach the reconcile again, so that a failed `Delete` call is retried[^pr-9651-retry]. On main, `podEligibleForTermination` checks only the annotation and the `deletionTimestamp`, not the phase. The status patch sets `Failed` only if the Pod is not terminated, and `Delete` ignores `NotFound`[^pkg-controller-failurerecovery-pod_termination_controller.go-354e].
+- The same PR also let some terminated Pods reach the reconcile again, so that a failed `Delete` call is retried. The merged code accepted a terminated Pod only if it already had the `KueueFailureRecovery` condition[^pkg-controller-failurerecovery-pod_termination_controller.go-48a2]. A review comment describes a wider change, for all `Failed` Pods[^pr-9651-retry]. PR #10853 removed the phase check[^pr-10853]. On main, `podEligibleForTermination` checks only the annotation and the `deletionTimestamp`, not the phase. The status patch sets `Failed` only if the Pod is not terminated, and `Delete` ignores `NotFound`[^pkg-controller-failurerecovery-pod_termination_controller.go-354e].
 
 ## Opt-in: the safe-to-forcefully-delete annotation
 
@@ -157,7 +171,7 @@ The controller force-deletes a pod 1 minute after its `deletionTimestamp` (the e
 
 ## Interaction with gang scheduling
 
-For gang-scheduled workloads (e.g. JobSet with `WaitForPodsReady`), a single zombie pod can block the entire job from completing. Force-deleting it unblocks the replacement, but the job may still need to re-queue depending on the restart policy. The re-queue is handled by [gang-scheduling](gang-scheduling.md) and [admission](admission.md) logic: if the workload's `PodsReady` condition times out, the workload is evicted and goes back to the pending queue.[^keps-6757-failure-recovery-README.md]
+For gang-scheduled workloads (e.g. JobSet with `WaitForPodsReady`), a single zombie pod can block the entire job from completing. Force-deleting it unblocks the replacement, but Kueue can still evict the Workload. When a running Workload loses a ready Pod, `PodsReady` changes to `False` with reason `WaitForRecovery`. If the Pods are not ready again within `recoveryTimeout`, Kueue evicts and requeues the Workload[^pkg-controller-core-workload_controller.go-L2263]. The default of `recoveryTimeout` is the value of `timeout`, and `0s` turns the check off[^apis-config-v1beta2-configuration_types.go-L353]. The failure recovery controller does not read or change these timers. See [gang-scheduling](gang-scheduling.md) and [admission](admission.md).
 
 ## Risk: premature replacement
 
@@ -169,7 +183,7 @@ With `FailureRecoveryPolicy` enabled, every reconcile of a Pod still stuck in te
 
 ## Related: quota held by stuck-terminating pod-group Pods
 
-Separately from forced deletion, the Pod integration stops counting a Running but terminating Pod as *active* for quota once its `deletionTimestamp` (already the end of the grace period) has passed. Since #16076, the grace period is no longer added a second time. A pod group stuck on a lost node therefore releases its quota at the next reconcile after the deadline. See [integration-plain-pod: PodGroup activity at the Pod deletion deadline](integration-plain-pod.md#podgroup-activity-at-the-pod-deletion-deadline)[^pr-17087].
+Separately from forced deletion, the Pod integration stops counting a Running but terminating Pod as *active* for quota once its `deletionTimestamp` (already the end of the grace period) has passed. Since #16076, the grace period is no longer added a second time. If the Workload of a pod group is evicted and the last active Pods are stuck on a lost node, the group releases its quota at the next reconcile after the deadline. Without an eviction, the deadline alone does not release the quota: `reconcileEvicted` clears the admission only for a Workload with the `Evicted` condition[^pkg-controller-jobframework-reconciler.go-L794]. See [pod-group: PodGroup activity at the Pod deletion deadline](pod-group.md#podgroup-activity-at-the-pod-deletion-deadline)[^pr-17087].
 
 ## Reported grace period is correct (pr-18032)
 
@@ -191,6 +205,13 @@ The `KueueFailureRecovery` condition and the Warning event reported the wrong gr
 [^pr-9651-rename]: [PR #9651 comment by mimowo](https://github.com/kubernetes-sigs/kueue/pull/9651#issuecomment-3992747679)
 [^pr-9651-retry]: [PR #9651 review thread](https://github.com/kubernetes-sigs/kueue/pull/9651#discussion_r2878253139)
 [^pkg-controller-failurerecovery-pod_termination_controller.go-354e]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L184-L219`](https://github.com/kubernetes-sigs/kueue/blob/354e0027ed279b81d332a8688f1045f579cae25e/pkg/controller/failurerecovery/pod_termination_controller.go#L184-L219)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-L251]: [`pkg/controller/failurerecovery/pod_termination_controller.go#L251`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/failurerecovery/pod_termination_controller.go#L251)
+[^pkg-controller-failurerecovery-pod_termination_controller.go-48a2]: [`pkg/controller/failurerecovery/pod_termination_controller.go` at the merge of PR #9651](https://github.com/kubernetes-sigs/kueue/blob/48a2c7d3dca3f347268566c76608f712ebe41a7d/pkg/controller/failurerecovery/pod_termination_controller.go)
+[^pr-10853]: [PR #10853](https://github.com/kubernetes-sigs/kueue/pull/10853)
+[^pkg-controller-core-leader_aware_reconciler.go]: [`pkg/controller/core/leader_aware_reconciler.go#L45`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/core/leader_aware_reconciler.go#L45)
+[^pkg-controller-core-workload_controller.go-L2263]: [`pkg/controller/core/workload_controller.go#L2263`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/core/workload_controller.go#L2263)
+[^apis-config-v1beta2-configuration_types.go-L353]: [`apis/config/v1beta2/configuration_types.go#L353`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/apis/config/v1beta2/configuration_types.go#L353)
+[^pkg-controller-jobframework-reconciler.go-L794]: [`pkg/controller/jobframework/reconciler.go#L794`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobframework/reconciler.go#L794)
 [^keps-6757-failure-recovery-README.md]: [`keps/6757-failure-recovery/README.md`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/keps/6757-failure-recovery/README.md)
 [^pkg-controller-failurerecovery-pod_termination_controller.go]: [`pkg/controller/failurerecovery/pod_termination_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/aa00a0998da23adec342d11458b302b8c270c213/pkg/controller/failurerecovery/pod_termination_controller.go)
 [^pr-16033]: [PR #16033](https://github.com/kubernetes-sigs/kueue/pull/16033)

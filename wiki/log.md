@@ -4,6 +4,16 @@ Entries are grouped by date, with the newest date first.
 
 ## 2027-01-02
 
+### Audit of failure-recovery.md against kueue@6fb14d21a: about 60 claims checked, 7 fixed.
+
+- [failure-recovery](failure-recovery.md): The merged code of PR #9651 accepted a terminated Pod only if it already had the `KueueFailureRecovery` condition. The page said that it accepted all `Failed` Pods. PR #10853 removed the phase check.
+- [failure-recovery](failure-recovery.md): The eviction of a running Workload that loses a Pod uses `recoveryTimeout`. The page cited the KEP, which does not describe this, and named the restart policy.
+- [failure-recovery](failure-recovery.md): A pod group with stuck Pods releases its quota after the deadline only if its Workload is evicted.
+- [failure-recovery](failure-recovery.md): The Node watch also enqueues Pods on a create event for a node that already has the `unreachable` taint.
+- [failure-recovery](failure-recovery.md): Only the leader acts when leader election is on. Without leader election, `core.WithLeadingManager` does not wrap the controller.
+- [failure-recovery](failure-recovery.md): The text about the old annotation `safe-to-forcefully-terminate` now says that PR #9651 renamed it.
+- [failure-recovery](failure-recovery.md): The link about the Pod deletion deadline now goes to `pod-group.md`. Set `x-code-commit`.
+
 ### Audit of integration-batchjob.md against kueue@6fb14d21a: about 75 claims checked, 8 fixed.
 
 - [integration-batchjob](integration-batchjob.md): The `batch/v1` Job webhook checks `max-exec-time-seconds` on each update, also when the value did not change. The page said that Jobs with an older invalid value stay updatable.
