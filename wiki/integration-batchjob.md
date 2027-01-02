@@ -1,7 +1,7 @@
 ---
 type: Integration
 title: "Integration: batch/v1 Job"
-description: "The integration for Kubernetes' built-in `batch/v1.Job`. It's the simplest and most mature — a Job has one PodSet (or one plus a `parallelism`/`completions` count). Kueue suspends the Job at creation and unsuspends on admission."
+description: "The integration for Kubernetes' built-in `batch/v1.Job`. A Job has one PodSet, with a count from `parallelism` and `completions`. Kueue suspends the Job at creation and unsuspends on admission."
 tags: [integrations]
 sources:
   - id: kueue-github
@@ -42,17 +42,21 @@ sources:
   - id: issue-20446
     resource: https://github.com/kubernetes-sigs/kueue/issues/20446
   - id: pkg-controller-jobs-job-job_controller.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go
   - id: pkg-features-kube_features.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/features/kube_features.go
   - id: issue-6161
     resource: https://github.com/kubernetes-sigs/kueue/issues/6161
   - id: pkg-controller-jobframework-validation.go
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobframework/validation.go
   - id: pkg-controller-jobs-job-job_multikueue_adapter.go-0d9e
-    resource: https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/job/job_multikueue_adapter.go
-generated: { by: kueue-llm-wiki/claude, at: "2026-12-14T14:40:15Z" }
-x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_multikueue_adapter.go
+  - id: pkg-controller-jobs-job-job_webhook.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_webhook.go
+  - id: pkg-controller-admissionchecks-multikueue-workload.go
+    resource: https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/admissionchecks/multikueue/workload.go
+generated: { by: kueue-llm-wiki/claude, at: "2027-01-02T09:36:53Z" }
+x-code-commit: "6fb14d21a590e0f8c0c0eaa94795cedf06e2947d"
 ---
 
 # Integration: batch/v1 Job
@@ -61,21 +65,21 @@ x-code-commit: "0d9e89905562e440c7d9bd2e6c784a57ea82238d"
 
 The table lists the code that implements this integration.[^pkg-controller-jobs-job-job_controller.go][^pkg-features-kube_features.go]
 
-All links are at commit `272f3f31`.
+All links are at commit `6fb14d21`.
 
 | Item | Code |
 | :--- | :--- |
 | Package | `pkg/controller/jobs/job` (framework `batch/job`). It is the only framework in the default `integrations.frameworks` list. |
 | Feature gate | None for the integration. |
-| Interfaces | `GenericJob`, `JobWithReclaimablePods`, `JobWithCustomStop`, `JobWithManagedBy` ([`job_controller.go:151`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L151)) |
-| PodSets | One PodSet `main` ([`PodSets`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L366)). `count` is [`podsCount`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L476): `min(parallelism, completions)`. `minCount` comes from the `kueue.x-k8s.io/job-min-parallelism` annotation (partial admission), or is `count` for an elastic partial scale-up ([`job_controller.go:497`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L497)). With TAS, the Pod index label is `batch.kubernetes.io/job-completion-index`. |
-| Suspend | `spec.suspend: true`. `IsSuspended` is false while the `kueue.x-k8s.io/stopping: "true"` annotation is set ([`job_controller.go:164`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L164)). |
-| Resume | [`RunWithPodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L390) sets `suspend: false` and merges the PodSetInfo into the template. With partial admission it sets `parallelism` to the admitted count, and also `completions` if `kueue.x-k8s.io/job-completions-equal-parallelism` is `"true"`. |
-| Stop | [`Stop`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L176): suspend and set `kueue.x-k8s.io/stopping`, then clear `status.startTime` so that the scheduling directives can change, then restore the PodSetInfo and remove the annotation. |
-| Finished | The `Complete` or `Failed` condition is `True` ([`job_controller.go:431`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L431)). |
-| PodsReady | `ready + succeeded + uncounted succeeded >= podsCount`. For an admitted elastic Job, the target is at most the granted count and the partial preemption target ([`job_controller.go:441`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L441)). |
-| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_multikueue_adapter.go#L50). `spec.managedBy` is defaulted when the `MultiKueue` gate is on ([`job_controller.go:462`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L462)). |
-| Elastic | WorkloadSlices with `ElasticJobsViaWorkloadSlices` ([`Beta, on since 0.18`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go#L1259)) and the `kueue.x-k8s.io/elastic-job: "true"` annotation. Partial preemption (`PartialPreemption`, Alpha, off) reads `kueue.x-k8s.io/podset-partial-preemption-min-retained-count` from the Pod template ([`job_controller.go:507`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go#L507)). |
+| Interfaces | `GenericJob`, `JobWithReclaimablePods`, `JobWithCustomStop`, `JobWithManagedBy` ([`job_controller.go:151`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L151)), and `JobWithPartialPreemption` ([`PodsToReclaim`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L558)) |
+| PodSets | One PodSet `main` ([`PodSets`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L366)). `count` is [`podsCount`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L485): `min(parallelism, completions)`. `minCount` comes from the `kueue.x-k8s.io/job-min-parallelism` annotation (partial admission), or is `count` for an elastic partial scale-up ([`job_controller.go:506`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L506)). With TAS, the Pod index label is `batch.kubernetes.io/job-completion-index`. |
+| Suspend | `spec.suspend: true`. `IsSuspended` is false while the `kueue.x-k8s.io/stopping: "true"` annotation is set ([`job_controller.go:164`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L164)). |
+| Resume | [`RunWithPodSetsInfo`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L390) sets `suspend: false` and merges the PodSetInfo into the template. With partial admission it sets `parallelism` to the admitted count, and also `completions` if `kueue.x-k8s.io/job-completions-equal-parallelism` is `"true"`. |
+| Stop | [`Stop`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L176): suspend and set `kueue.x-k8s.io/stopping`, then clear `status.startTime` so that the scheduling directives can change, then restore the PodSetInfo and remove the annotation. |
+| Finished | The `Complete` or `Failed` condition is `True` ([`job_controller.go:440`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L440)). |
+| PodsReady | `ready + succeeded + uncounted succeeded >= podsCount`. For an admitted elastic Job, the target is at most the granted count and the partial preemption target ([`job_controller.go:450`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L450)). |
+| MultiKueue | [`multiKueueAdapter.SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_multikueue_adapter.go#L51). `spec.managedBy` is defaulted when the `MultiKueue` gate is on ([`job_controller.go:471`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L471)) and the ClusterQueue of the Job has a MultiKueue AdmissionCheck ([`ApplyDefaultForManagedBy`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobframework/defaults.go#L156)). |
+| Elastic | WorkloadSlices with `ElasticJobsViaWorkloadSlices` ([`Beta, on since 0.18`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/features/kube_features.go#L1266)) and the `kueue.x-k8s.io/elastic-job: "true"` annotation. Partial preemption (`PartialPreemption`, Alpha, off) reads `kueue.x-k8s.io/podset-partial-preemption-min-retained-count` from the Pod template ([`job_controller.go:516`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go#L516)). |
 
 ## Mechanics
 
@@ -87,7 +91,7 @@ All links are at commit `272f3f31`.
 
 ## Elastic parallelism
 
-With the `ElasticJobsViaWorkloadSlices` feature gate (see [elastic-jobs](elastic-jobs.md)), `parallelism` can be changed on an admitted Job. The integration observes the change and adjusts the Workload via WorkloadSlices. [Issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161) reported a flaky integration test for the scale-down and scale-up of an elastic Job. The issue is closed.[^issue-6161]
+With the `ElasticJobsViaWorkloadSlices` feature gate (see [elastic-jobs](elastic-jobs.md)), `parallelism` can be changed on an admitted Job that has the `kueue.x-k8s.io/elastic-job: "true"` annotation. The integration observes the change and adjusts the Workload via WorkloadSlices. [Issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161) reported a flaky integration test for the scale-down and scale-up of an elastic Job. The issue is closed.[^issue-6161]
 
 ## MultiKueue
 
@@ -97,7 +101,7 @@ The batch/v1 Job adapter is the canonical MultiKueue adapter: the manager create
 
 **The manager `status.startTime` is kept.** While the manager Job is unsuspended, the adapter keeps its `startTime` and does not copy the new worker value. Otherwise the API server rejects the sync after a quick worker-side preempt and re-admit. If the manager value is nil, the worker value is used. The adapter clamps `completionTime` up to `startTime`. Details: [multikueue: the manager's `status.startTime` is kept](multikueue.md#batchjob-the-managers-statusstarttime-is-kept-pr-20451-fixes-issue-20446)[^pr-20451].
 
-**The copied `active` count is reset when the remote is gone.** No job controller updates the manager Job. If the remote Job is removed before its final status is copied back, `status.active` stays above zero, and an evicted Workload keeps its quota. Since PR #20298 the adapter implements `ResetLocalStatus`. It sets `active` to 0, and `ready` to 0 when it is set. It does not change a finished Job or a Job with a deletion timestamp. The reconciler skips the reset for elastic Workloads, and it waits while any worker cluster cannot be read. Details: [multikueue: batch/Job: the copied `active` count is reset](multikueue.md#batchjob-the-copied-active-count-is-reset-pr-20298-fixes-issue-20267)[^pr-20298][^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4].
+**The copied `active` count is reset when the remote is gone.** No job controller updates the manager Job. If the remote Job is removed before its final status is copied back, `status.active` stays above zero, and an evicted Workload keeps its quota. Since PR #20298 the adapter implements `ResetLocalStatus`. It sets `active` to 0, and `ready` to 0 when it is set. It does not change a finished Job or a Job with a deletion timestamp. The reconciler skips the reset for elastic Workloads. While the Workload holds quota, the reset waits until every worker cluster can be read. When the Workload has no quota reservation, the reset does not wait.[^pkg-controller-admissionchecks-multikueue-workload.go] Details: [multikueue: batch/Job: the copied `active` count is reset](multikueue.md#batchjob-the-copied-active-count-is-reset-pr-20298-fixes-issue-20267)[^pr-20298][^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4].
 
 ## MultiKueue does not copy `spec.ttlSecondsAfterFinished`
 
@@ -117,7 +121,7 @@ Two quick reconciles of one Job can race: the second reads an informer cache tha
 
 ## `max-exec-time-seconds` label is bounded by int32 (pr-18218)
 
-`kueue.x-k8s.io/max-exec-time-seconds` is validated at creation for every job integration (shared `validateCreateForMaxExecTime`). The reader `MaximumExecutionTimeSecondsForObject` parses the label as 32 bits and `Workload.spec.maximumExecutionTimeSeconds` is an `int32`, but the webhook used `strconv.Atoi` only, so a value above 2147483647 was admitted and then silently dropped, giving a Workload with no limit. Creation now fails with `should be less than or equal to 2147483647`[^pr-18218][^issue-18217]. On update, the webhook rejects a change of the label unless the old and the new Job are suspended. A changed value on a suspended Job gets the same checks as at creation. The webhook does not check an unchanged value again, so objects with an older invalid value stay updatable.[^pkg-controller-jobframework-validation.go] See [workload-max-execution-time](workload-max-execution-time.md).
+`kueue.x-k8s.io/max-exec-time-seconds` is validated at creation for each integration whose webhook calls `ValidateJobOnCreate` (shared `validateCreateForMaxExecTime`). The StatefulSet and LeaderWorkerSet webhooks do not call it. The reader `MaximumExecutionTimeSecondsForObject` parses the label as 32 bits and `Workload.spec.maximumExecutionTimeSeconds` is an `int32`, but the webhook used `strconv.Atoi` only, so a value above 2147483647 was admitted and then silently dropped, giving a Workload with no limit. Creation now fails with `should be less than or equal to 2147483647`[^pr-18218][^issue-18217]. On update, the webhook rejects a change of the label unless the old and the new Job are suspended. A changed value on a suspended Job gets the same checks as at creation.[^pkg-controller-jobframework-validation.go] The shared update check skips an unchanged value. But the `batch/v1` Job webhook also runs `ValidateJobOnCreate` on each update. Thus, it rejects each update of a Job that keeps an older invalid value.[^pkg-controller-jobs-job-job_webhook.go] See [workload-max-execution-time](workload-max-execution-time.md).
 
 ## Gotcha: TAS rollback does not stop Jobs admitted without TAS (pr-18503)
 
@@ -142,8 +146,10 @@ The Job-to-Workload equivalence check added in #14585 compares the topology requ
 [^pr-20451]: [PR #20451](https://github.com/kubernetes-sigs/kueue/pull/20451)
 [^pr-20298]: [PR #20298](https://github.com/kubernetes-sigs/kueue/pull/20298)
 [^pkg-controller-jobs-job-job_multikueue_adapter.go-68f4]: [`pkg/controller/jobs/job/job_multikueue_adapter.go`](https://github.com/kubernetes-sigs/kueue/blob/68f405c260572a8b28ed433bc545282287fe7688/pkg/controller/jobs/job/job_multikueue_adapter.go#L236-L262)
-[^pkg-controller-jobs-job-job_controller.go]: [`pkg/controller/jobs/job/job_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/controller/jobs/job/job_controller.go)
-[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/272f3f31d96bb09592f285fb2b36d5b6f29e3fb5/pkg/features/kube_features.go)
+[^pkg-controller-jobs-job-job_controller.go]: [`pkg/controller/jobs/job/job_controller.go`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_controller.go)
+[^pkg-features-kube_features.go]: [`pkg/features/kube_features.go`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/features/kube_features.go)
 [^issue-6161]: [issue #6161](https://github.com/kubernetes-sigs/kueue/issues/6161)
-[^pkg-controller-jobframework-validation.go]: [`validateUpdateForMaxExecTime`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobframework/validation.go#L362-L374)
-[^pkg-controller-jobs-job-job_multikueue_adapter.go-0d9e]: [`SyncJob`](https://github.com/kubernetes-sigs/kueue/blob/0d9e89905562e440c7d9bd2e6c784a57ea82238d/pkg/controller/jobs/job/job_multikueue_adapter.go#L95-L101)
+[^pkg-controller-jobframework-validation.go]: [`validateUpdateForMaxExecTime`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobframework/validation.go#L362-L374)
+[^pkg-controller-jobs-job-job_multikueue_adapter.go-0d9e]: [`MultiKueueBatchJobClearingTTLSecondsAfterFinishedOnWorkerCluster`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_multikueue_adapter.go#L96-L102)
+[^pkg-controller-jobs-job-job_webhook.go]: [`pkg/controller/jobs/job/job_webhook.go`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/jobs/job/job_webhook.go#L307-L313)
+[^pkg-controller-admissionchecks-multikueue-workload.go]: [`pkg/controller/admissionchecks/multikueue/workload.go`](https://github.com/kubernetes-sigs/kueue/blob/6fb14d21a590e0f8c0c0eaa94795cedf06e2947d/pkg/controller/admissionchecks/multikueue/workload.go#L789-L852)

@@ -4,6 +4,17 @@ Entries are grouped by date, with the newest date first.
 
 ## 2027-01-02
 
+### Audit of integration-batchjob.md against kueue@6fb14d21a: about 75 claims checked, 8 fixed.
+
+- [integration-batchjob](integration-batchjob.md): The `batch/v1` Job webhook checks `max-exec-time-seconds` on each update, also when the value did not change. The page said that Jobs with an older invalid value stay updatable.
+- [integration-batchjob](integration-batchjob.md): The StatefulSet and LeaderWorkerSet webhooks do not check `max-exec-time-seconds`. The page said "every job integration".
+- [integration-batchjob](integration-batchjob.md): The reset of the copied `active` count waits for unreadable worker clusters only while the Workload holds quota.
+- [integration-batchjob](integration-batchjob.md): The default for `spec.managedBy` also needs a MultiKueue AdmissionCheck on the ClusterQueue.
+- [integration-batchjob](integration-batchjob.md): A `parallelism` change through WorkloadSlices also needs the `elastic-job` annotation.
+- [integration-batchjob](integration-batchjob.md): Added `JobWithPartialPreemption` to the list of interfaces.
+- [integration-batchjob](integration-batchjob.md): The description now says that a Job always has one PodSet.
+- [integration-batchjob](integration-batchjob.md): Corrected the link for the TTL code. The code map links moved to kueue@6fb14d21a. Set `x-code-commit`.
+
 ### Audit of workload-priority.md against kueue@6fb14d21a: about 80 claims checked, 10 fixed.
 
 - [workload-priority](workload-priority.md): A `priority-class` label change on a StatefulSet now updates the existing Workload, and a missing class emits the event (PR #13846, fixes issue #13827). The old behaviour is now history.
