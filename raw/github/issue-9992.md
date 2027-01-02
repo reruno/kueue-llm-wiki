@@ -7,11 +7,11 @@ state: open
 author: "SeungjinYang"
 author_association: NONE
 created: 2026-03-19T00:48:47Z
-updated: 2026-12-29T06:35:45Z
+updated: 2027-01-02T03:57:59Z
 closed: null
 labels: ["kind/feature"]
 milestone: null
-assignees: ["TheWor1d877"]
+assignees: []
 participants: ["amy", "apullo777", "Huang-Wei", "islewis", "mimowo", "SeungjinYang", "TheWor1d877"]
 mentioned: ["amy", "apullo777", "huang-wei", "islewis", "jzhaojieh", "mimowo", "seungjinyang", "tenzen-y", "thewor1d877"]
 issue_type: null
@@ -19,7 +19,7 @@ parent: null
 sub_issues: []
 closed_by: []
 reactions: 3
-comments: 23
+comments: 24
 ---
 
 # Issue #9992: Allow TAS to ignore pods that have lower priority than workload trying to be scheduled
@@ -284,3 +284,9 @@ AI disclosure: drafted with an AI assistant, reviewed by me.
 Thanks @apullo777. I checked #21135: it handles unmanaged Pods with the `podset-unconstrained-topology` annotation and simulates preempting the lower-priority ones when quota fits but placement fails. #9992 is about plain non-TAS Pods, whose usage is aggregated per node without priority, so #21135 does not solve it directly. Still, its pattern (store Pod priority in the cache, simulate at fit time, respect `PreemptionPolicy: Never`, and use the lowest priority across PodSets) is a good reference for Option 1. Suggested split: #21135 covers annotated unmanaged Pods (#20964); #9992 covers plain non-TAS Pods.
 
 @mimowo @Huang-Wei could you confirm which option you prefer: Option 1 (feature gate comparing against the Pod being scheduled), Option 2 (global threshold in the Configuration API), or Option 3 (negative-priority-only gate)? And a short KEP first, or an implementation PR behind a feature gate? If Option 1, should I follow the #21135 pattern and wait for #21135 to merge?
+
+### 2027-01-02T03:57:56Z · @TheWor1d877 commented · [link](https://github.com/kubernetes-sigs/kueue/issues/9992#issuecomment-8298308590)
+
+/unassign
+
+- 2027-01-02T03:57:59Z · @kubernetes-prow unassigned @TheWor1d877
