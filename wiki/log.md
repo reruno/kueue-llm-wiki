@@ -4,6 +4,21 @@ Entries are grouped by date, with the newest date first.
 
 ## 2027-01-02
 
+### Audit of kueue-overview.md against kueue@6fb14d21a: about 90 claims checked, 12 fixed.
+
+- [kueue-overview](kueue-overview.md): `JobReconciler.handleJobWithNoWorkload` creates the Workload. The page named `ensureOneWorkload`, which only finds, updates or deletes Workloads. LeaderWorkerSet, StatefulSet and DisaggregatedSet have their own reconcilers.
+- [kueue-overview](kueue-overview.md): Kueue limits the nodes of a Pod with flavor labels and TAS domains. The page said that Kueue makes no placement decisions.
+- [kueue-overview](kueue-overview.md): Pod-based integrations use a scheduling gate. The page said that the webhook suspends each job.
+- [kueue-overview](kueue-overview.md): The default LocalQueue label also needs a managed namespace and a job without a managed owner.
+- [kueue-overview](kueue-overview.md): `Admitted=True` also waits for a pending TAS topology assignment.
+- [kueue-overview](kueue-overview.md): A LeaderWorkerSet has one Workload for each replica. The page said one Workload for each job.
+- [kueue-overview](kueue-overview.md): SparkApplication, DisaggregatedSet and CapacityBuffer need Alpha feature gates.
+- [kueue-overview](kueue-overview.md): Added the missing reconcilers in `pkg/controller/core`.
+- [kueue-overview](kueue-overview.md): Only the objects in the table are all `v1beta2`. The page said all Kueue objects.
+- [kueue-overview](kueue-overview.md): Issue #10438 is a flaky test and PR #3071 was closed without a merge. Issues #13243 and #2941 replace them as examples.
+- [kueue-overview](kueue-overview.md): The "Production readiness" section of the README is not collapsible.
+- [kueue-overview](kueue-overview.md): PR #17718 kept 110 earlier links. The number 146 is the total after the PR. The code links moved to kueue@6fb14d21a. Set `x-code-commit`.
+
 ### Audit of failure-recovery.md against kueue@6fb14d21a: about 60 claims checked, 7 fixed.
 
 - [failure-recovery](failure-recovery.md): The merged code of PR #9651 accepted a terminated Pod only if it already had the `KueueFailureRecovery` condition. The page said that it accepted all `Failed` Pods. PR #10853 removed the phase check.
